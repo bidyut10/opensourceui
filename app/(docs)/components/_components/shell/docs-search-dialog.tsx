@@ -138,7 +138,8 @@ export function DocsSearchDialog({ categories }: DocsSearchDialogProps) {
   }, [isOpen, inputRef]);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: 0 });
+    const list = listRef.current;
+    if (list) list.scrollTop = 0;
   }, [trimmed, showSuggestions]);
 
   function finishWithQuery(next: string) {
