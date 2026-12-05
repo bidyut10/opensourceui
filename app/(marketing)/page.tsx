@@ -117,8 +117,8 @@ export default function Home() {
           <Heading>
             Premium{" "}
             <AnnotatedText variant="arrow" color="text-rose-300">
-              Finishes,
-            </AnnotatedText>
+              Finishes,{" "}
+            </AnnotatedText>{" "}
             Endless Possibilities.
           </Heading>
           <Paragraph>
@@ -345,9 +345,9 @@ export default function Home() {
 
         <div className="my-10 max-w-xl px-4 md:px-0">
           <Heading>
-            A Developer Experience{" "}
+            Developer Experience,{" "}
             <AnnotatedText variant="highlight" color="text-yellow-100">
-              You&apos;ll Love.
+              Done Right.
             </AnnotatedText>
           </Heading>
           <Paragraph>
