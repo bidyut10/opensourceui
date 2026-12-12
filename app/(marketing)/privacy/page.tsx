@@ -178,7 +178,11 @@ export default function PrivacyPage() {
           </div>
 
           <div className="mt-10">
-            <AdSlot label="Privacy · Pre-Footer" variant="banner" />
+            <AdSlot
+              label="Privacy · Pre-Footer"
+              variant="banner"
+              slotId="2632203935"
+            />
           </div>
         </article>
       </div>

@@ -57,7 +57,11 @@ export function ComponentsBrowseAll({
       <DocsMobileSponsor />
 
       <div className="mt-4 xl:hidden">
-        <AdSlot label="Components All · Mobile Top" variant="mobile-banner" />
+        <AdSlot
+          label="Components All · Mobile Top"
+          variant="mobile-banner"
+          slotId="3154627311"
+        />
       </div>
 
       <section id="components" className="mt-16 min-w-0 scroll-mt-8 md:mt-10">
@@ -74,7 +78,11 @@ export function ComponentsBrowseAll({
       </section>
 
       <div className="mt-10">
-        <AdSlot label="Components All · Bottom" variant="banner" />
+        <AdSlot
+          label="Components All · Bottom"
+          variant="banner"
+          slotId="2632203935"
+        />
       </div>
     </div>
   );

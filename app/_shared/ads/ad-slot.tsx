@@ -28,17 +28,17 @@ const VARIANT_META: Record<
   banner: {
     sizeLabel: "Responsive Horizontal · max 728×90px",
     containerClass: "w-full min-h-[90px]",
-    format: "horizontal",
+    format: "auto",
   },
   "mobile-banner": {
     sizeLabel: "Mobile Leaderboard · 320×100px",
     containerClass: "w-full min-h-[100px]",
-    format: "horizontal",
+    format: "auto",
   },
   rectangle: {
     sizeLabel: "Medium Rectangle · ~272×250px",
     containerClass: "w-full min-h-[250px]",
-    format: "rectangle",
+    format: "auto",
   },
   "in-article": {
     sizeLabel: "In-Article / Multiplex · full width × 250px",

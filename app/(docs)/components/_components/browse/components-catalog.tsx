@@ -61,7 +61,11 @@ export function ComponentsCatalog({
       <DocsMobileSponsor />
 
       <div className="mt-4 xl:hidden">
-        <AdSlot label="Category · Mobile Top" variant="mobile-banner" />
+        <AdSlot
+          label="Category · Mobile Top"
+          variant="mobile-banner"
+          slotId="3154627311"
+        />
       </div>
 
       <div id="components" className="mt-10 scroll-mt-8">
@@ -103,7 +107,11 @@ export function ComponentsCatalog({
       </div>
 
       <div className="mt-10">
-        <AdSlot label="Category · Bottom" variant="banner" />
+        <AdSlot
+          label="Category · Bottom"
+          variant="banner"
+          slotId="2632203935"
+        />
       </div>
     </div>
   );

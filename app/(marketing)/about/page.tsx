@@ -233,7 +233,11 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10">
-            <AdSlot label="About · Pre-Footer" variant="banner" />
+            <AdSlot
+              label="About · Pre-Footer"
+              variant="banner"
+              slotId="2632203935"
+            />
           </div>
         </article>
       </div>

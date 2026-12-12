@@ -142,7 +142,11 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
             <DocsMobileSponsor />
 
             <div className="mt-4 xl:hidden">
-              <AdSlot label="Component · Mobile Top" variant="mobile-banner" />
+              <AdSlot
+                label="Component · Mobile Top"
+                variant="mobile-banner"
+                slotId="3154627311"
+              />
             </div>
           </div>
 
@@ -174,6 +178,7 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
             <AdSlot
               label="Component · Between Preview & Setup"
               variant="banner"
+              slotId="2632203935"
             />
           </div>
 
@@ -208,7 +213,11 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
           </section>
 
           <div className="mt-10">
-            <AdSlot label="Component · Below Setup" variant="in-article" />
+            <AdSlot
+              label="Component · Below Setup"
+              variant="banner"
+              slotId="5157974124"
+            />
           </div>
 
           <nav

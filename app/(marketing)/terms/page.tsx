@@ -272,7 +272,11 @@ export default function TermsPage() {
           </div>
 
           <div className="mt-10">
-            <AdSlot label="Terms · Pre-Footer" variant="banner" />
+            <AdSlot
+              label="Terms · Pre-Footer"
+              variant="banner"
+              slotId="2632203935"
+            />
           </div>
         </article>
       </div>

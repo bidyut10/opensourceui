@@ -236,7 +236,11 @@ export default function Home() {
         </LinkedBlock>
 
         <div className="my-6 w-full max-w-xl px-4 md:px-0">
-          <AdSlot label="Landing · Above Clocks" variant="banner" />
+          <AdSlot
+            label="Landing · Above Clocks"
+            variant="banner"
+            slotId="2632203935"
+          />
         </div>
 
         <LinkedBlock
@@ -397,7 +401,11 @@ export default function Home() {
         </div>
 
         <div className="mt-16 w-full max-w-xl px-4 md:px-0">
-          <AdSlot label="Landing · Mid-Page" variant="banner" />
+          <AdSlot
+            label="Landing · Mid-Page"
+            variant="banner"
+            slotId="2632203935"
+          />
         </div>
 
         <div className="relative mt-36 max-w-xl px-4 md:px-0">
@@ -420,7 +428,11 @@ export default function Home() {
         <HomeSeoFaq />
 
         <div className="mt-10 w-full max-w-xl px-4 md:px-0">
-          <AdSlot label="Landing · Pre-Footer" variant="banner" />
+          <AdSlot
+            label="Landing · Pre-Footer"
+            variant="banner"
+            slotId="2632203935"
+          />
         </div>
       </div>
 

@@ -173,7 +173,11 @@ export default function CareersPage() {
           </div>
 
           <div className="mt-10">
-            <AdSlot label="Careers · Pre-Footer" variant="banner" />
+            <AdSlot
+              label="Careers · Pre-Footer"
+              variant="banner"
+              slotId="2632203935"
+            />
           </div>
         </article>
       </div>

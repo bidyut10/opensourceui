@@ -228,7 +228,11 @@ export function DocsToc({
 
       <div ref={sponsorRef}>
         <div className="shrink-0 border-t border-neutral-100 px-6 pt-5">
-          <AdSlot label="Docs Right Rail · Sticky" variant="rectangle" />
+          <AdSlot
+            label="Docs Right Rail · Sticky"
+            variant="rectangle"
+            slotId="8172964369"
+          />
         </div>
         <DocsSponsorCard />
       </div>
