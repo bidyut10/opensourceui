@@ -50,7 +50,7 @@ export function DocsSidebar({ categories }: DocsSidebarProps) {
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="flex max-h-full min-h-0 flex-1 flex-col overflow-hidden">
           <DocsSidebarNav categories={categories} onNavigate={closeSidebar} />
         </div>
         <DocsSidebarFooter />

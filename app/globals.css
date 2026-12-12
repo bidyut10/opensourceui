@@ -47,6 +47,38 @@
       padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
+
+  /* Prevent Google AdSense's inline `height: auto !important` on ancestors from breaking docs scroll.
+     Use viewport units (not %) because % max-height/height resolves to `auto` when a parent has `height: auto`. */
+  [data-docs-shell] {
+    max-height: 100dvh !important;
+  }
+
+  [data-docs-shell] [data-docs-body],
+  [data-docs-shell] [data-docs-content],
+  [data-docs-scroll] {
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+  }
+
+  [data-docs-shell] aside {
+    min-height: 0 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  @media (min-width: 768px) {
+    [data-docs-shell] [data-docs-body],
+    [data-docs-shell] [data-docs-content],
+    [data-docs-scroll] {
+      max-height: calc(100dvh - 57px) !important;
+    }
+
+    [data-docs-shell] aside {
+      height: calc(100dvh - 57px) !important;
+      max-height: calc(100dvh - 57px) !important;
+    }
+  }
 }
 
 @layer utilities {

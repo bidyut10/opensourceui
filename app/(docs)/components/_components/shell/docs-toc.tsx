@@ -10,7 +10,6 @@ import { AnnotatedText } from "@/components/underlines/annotated-text";
 import { cn } from "@/lib/cn";
 
 import { DocsSponsorCard } from "./docs-sponsor-card";
-import { AdSlot } from "@/app/_shared/ads/ad-slot";
 
 export type DocsTocItem = Readonly<{
   id: string;
@@ -227,13 +226,6 @@ export function DocsToc({
       </div>
 
       <div ref={sponsorRef}>
-        <div className="shrink-0 border-t border-neutral-100 px-6 pt-5">
-          <AdSlot
-            label="Docs Right Rail · Sticky"
-            variant="rectangle"
-            slotId="8172964369"
-          />
-        </div>
         <DocsSponsorCard />
       </div>
     </aside>

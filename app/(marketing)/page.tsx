@@ -235,7 +235,7 @@ export default function Home() {
           </Paragraph>
         </LinkedBlock>
 
-        <div className="my-6 w-full max-w-xl px-4 md:px-0">
+        <div className="my-6 w-full max-w-3xl px-4 md:px-0">
           <AdSlot
             label="Landing · Above Clocks"
             variant="banner"
@@ -400,7 +400,7 @@ export default function Home() {
           <HomeTestimonials />
         </div>
 
-        <div className="mt-16 w-full max-w-xl px-4 md:px-0">
+        <div className="mt-16 w-full max-w-3xl px-4 md:px-0">
           <AdSlot
             label="Landing · Mid-Page"
             variant="banner"
@@ -427,7 +427,7 @@ export default function Home() {
 
         <HomeSeoFaq />
 
-        <div className="mt-10 w-full max-w-xl px-4 md:px-0">
+        <div className="mt-10 w-full max-w-3xl px-4 md:px-0">
           <AdSlot
             label="Landing · Pre-Footer"
             variant="banner"

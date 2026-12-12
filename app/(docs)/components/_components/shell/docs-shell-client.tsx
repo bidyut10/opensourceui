@@ -78,13 +78,22 @@ export function DocsShellClient({
 
   return (
     <DocsShellProvider value={shellValue}>
-      <div className="relative flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-white selection:bg-neutral-800 selection:text-white">
+      <div
+        data-docs-shell
+        className="relative flex h-dvh max-h-dvh w-full min-w-0 flex-col overflow-hidden bg-white selection:bg-neutral-800 selection:text-white"
+      >
         <DocsHeader />
-        <div className="flex min-h-0 flex-1 overflow-hidden">
+        <div
+          data-docs-body
+          className="flex max-h-full min-h-0 flex-1 overflow-hidden"
+        >
           <Suspense fallback={<DocsSidebarFallback />}>
             <DocsSidebar categories={categories} />
           </Suspense>
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <div
+            data-docs-content
+            className="flex max-h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+          >
             {children}
           </div>
         </div>

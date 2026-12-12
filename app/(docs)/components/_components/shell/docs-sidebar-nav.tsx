@@ -101,7 +101,7 @@ export function DocsSidebarNav({
     <nav
       ref={navRef}
       aria-label="Component documentation"
-      className="scrollbar-hover data-docs-panel-scroll h-full min-h-0 overflow-y-auto overscroll-y-contain px-5 py-5"
+      className="scrollbar-hover data-docs-panel-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-5 py-5"
     >
       <p className="mt-4 mb-2 font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">
         Getting started
