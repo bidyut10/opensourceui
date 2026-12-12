@@ -20,6 +20,7 @@ import type { Props } from "@/types/types";
 
 import { DocsPreviewStage } from "../_components/detail";
 import { DocsToc, DocsMobileSponsor } from "../_components/shell";
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 
 export const dynamicParams = false;
 
@@ -139,6 +140,10 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
             </header>
 
             <DocsMobileSponsor />
+
+            <div className="mt-4 xl:hidden">
+              <AdSlot label="Component · Mobile Top" variant="mobile-banner" />
+            </div>
           </div>
 
           <section id="preview" className="mt-10 scroll-mt-8 md:mt-12">
@@ -164,6 +169,13 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
               </DocsPreviewStage>
             </div>
           </section>
+
+          <div className="mt-10">
+            <AdSlot
+              label="Component · Between Preview & Setup"
+              variant="banner"
+            />
+          </div>
 
           <section id="setup" className="mt-10 scroll-mt-8 space-y-5 md:mt-12">
             <div>
@@ -194,6 +206,10 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
               />
             </div>
           </section>
+
+          <div className="mt-10">
+            <AdSlot label="Component · Below Setup" variant="in-article" />
+          </div>
 
           <nav
             aria-label="Component navigation"

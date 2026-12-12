@@ -33,6 +33,7 @@ import { Vercel } from "@/icons/brands/vercel";
 import { MarketingSiteNav } from "./_components/marketing-site-nav";
 import { PhoneCustomizeDemo } from "./_components/phone-customize-demo";
 import { HomeSeoFaq } from "./_components/home-seo-faq";
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 
 export const metadata: Metadata = createPageMetadata({
   title: siteConfig.title,
@@ -234,6 +235,10 @@ export default function Home() {
           </Paragraph>
         </LinkedBlock>
 
+        <div className="my-6 w-full max-w-xl px-4 md:px-0">
+          <AdSlot label="Landing · Above Clocks" variant="banner" />
+        </div>
+
         <LinkedBlock
           className="relative mx-auto my-10 max-w-xl px-4 pb-14 md:px-0"
           link="view more variants"
@@ -391,6 +396,10 @@ export default function Home() {
           <HomeTestimonials />
         </div>
 
+        <div className="mt-16 w-full max-w-xl px-4 md:px-0">
+          <AdSlot label="Landing · Mid-Page" variant="banner" />
+        </div>
+
         <div className="relative mt-36 max-w-xl px-4 md:px-0">
           <Badge className="-top-7 -left-1 -rotate-3 text-green-500 max-[499px]:left-4">
             built with
@@ -409,6 +418,10 @@ export default function Home() {
         </div>
 
         <HomeSeoFaq />
+
+        <div className="mt-10 w-full max-w-xl px-4 md:px-0">
+          <AdSlot label="Landing · Pre-Footer" variant="banner" />
+        </div>
       </div>
 
       <SiteFooter />

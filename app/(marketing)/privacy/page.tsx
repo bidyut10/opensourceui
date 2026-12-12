@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
 import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { CopyEmail } from "@/components/contact/copy-email";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -174,6 +175,10 @@ export default function PrivacyPage() {
             >
               Terms
             </Link>
+          </div>
+
+          <div className="mt-10">
+            <AdSlot label="Privacy · Pre-Footer" variant="banner" />
           </div>
         </article>
       </div>

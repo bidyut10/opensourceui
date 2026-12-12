@@ -3,6 +3,7 @@ import type { ShowcaseCategoryGroup } from "@/lib/showcase";
 
 import { ComponentListRow } from "./component-list-row";
 import { DocsMobileSponsor } from "../shell/docs-mobile-sponsor";
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 
 type ComponentsBrowseAllProps = Readonly<{
   categories: ShowcaseCategoryGroup[];
@@ -55,6 +56,10 @@ export function ComponentsBrowseAll({
 
       <DocsMobileSponsor />
 
+      <div className="mt-4 xl:hidden">
+        <AdSlot label="Components All · Mobile Top" variant="mobile-banner" />
+      </div>
+
       <section id="components" className="mt-16 min-w-0 scroll-mt-8 md:mt-10">
         <ul className="mt-6 flex flex-col gap-2">
           {allComponents.map((item, index) => (
@@ -67,6 +72,10 @@ export function ComponentsBrowseAll({
           ))}
         </ul>
       </section>
+
+      <div className="mt-10">
+        <AdSlot label="Components All · Bottom" variant="banner" />
+      </div>
     </div>
   );
 }
