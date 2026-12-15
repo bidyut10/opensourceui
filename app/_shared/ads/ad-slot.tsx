@@ -56,11 +56,19 @@ const VARIANT_META: Record<
   },
 };
 
+/** Push queue; adsbygoogle.js sets `loaded` once it has taken over the queue. */
+type AdsByGoogleQueue = Record<string, unknown>[] & { loaded?: boolean };
+
 declare global {
   interface Window {
-    adsbygoogle?: Record<string, unknown>[];
+    adsbygoogle?: AdsByGoogleQueue;
   }
 }
+
+/** How often to check whether adsbygoogle.js has loaded before requesting an ad. */
+const ADSENSE_READY_POLL_MS = 250;
+/** Stop waiting after ~60s (e.g. script blocked by an ad blocker). */
+const ADSENSE_READY_MAX_ATTEMPTS = 240;
 
 /**
  * Renders nothing until AdSense `slotId` is ready (or `NEXT_PUBLIC_ADSENSE_PREVIEW=true`
@@ -74,15 +82,56 @@ export function AdSlot({
 }: AdSlotProps) {
   const meta = VARIANT_META[variant];
   const pushedRef = useRef(false);
+  const insRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
     if (!slotId || pushedRef.current) return;
-    pushedRef.current = true;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // Ignore ad-blocker or script-load errors so the UI never breaks.
-    }
+
+    // `adsbygoogle.push({})` is not tied to a specific <ins>: AdSense fills the
+    // next unfilled slot when it processes the queue. Pushing before the script
+    // has loaded queues a request that can outlive this component (e.g. after a
+    // client-side navigation), leaving more pushes than <ins> elements and
+    // triggering AdSense's "already have ads in them" TagError. So only push
+    // once the script is ready and while this slot is still mounted and empty.
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let attempts = 0;
+
+    const tryPush = () => {
+      if (cancelled || pushedRef.current) return;
+
+      const ins = insRef.current;
+      if (
+        !ins ||
+        !ins.isConnected ||
+        ins.hasAttribute("data-adsbygoogle-status")
+      ) {
+        return;
+      }
+
+      const queue = window.adsbygoogle;
+      if (!queue || queue.loaded !== true) {
+        if (attempts < ADSENSE_READY_MAX_ATTEMPTS) {
+          attempts += 1;
+          timer = setTimeout(tryPush, ADSENSE_READY_POLL_MS);
+        }
+        return;
+      }
+
+      pushedRef.current = true;
+      try {
+        queue.push({});
+      } catch {
+        // Ignore ad-blocker or script-load errors so the UI never breaks.
+      }
+    };
+
+    tryPush();
+
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, [slotId]);
 
   if (!slotId) {
@@ -117,6 +166,7 @@ export function AdSlot({
       style={{ contain: "layout" }}
     >
       <ins
+        ref={insRef}
         className="adsbygoogle block w-full"
         style={{ display: "block" }}
         data-ad-client={ADSENSE_CLIENT_ID}
