@@ -490,9 +490,8 @@ export const showcaseRows = [
       {
         title: "Add to Cart",
         description:
-          "Raised 3D add-to-cart key that sinks in while adding, with gentle label crossfades, then pops back up in a solid emerald added state before resetting.",
-        usage:
-          '<AddToCartButton label="Add to cart" onAddToCart={async () => addItem(id)} />',
+          "Raised 3D add-to-cart key that sinks in while adding, with gentle label crossfades, then pops back up in a solid emerald added state before resetting. Loading and success states are timer-based demo feedback, not confirmation of a cart request.",
+        usage: '<AddToCartButton label="Add to cart" />',
       },
     ),
     c(
