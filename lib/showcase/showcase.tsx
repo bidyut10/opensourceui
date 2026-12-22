@@ -217,7 +217,7 @@ import {
   AnnotatedTextShowcase,
   ANNOTATED_TEXT_USAGE,
 } from "@/components/underlines/annotated-text-showcase";
-import { OtpBoxedInput } from "@/components/otp/otp-boxed-input";
+import { OtpBoxedInputShowcase } from "@/components/otp/otp-boxed-input-showcase";
 import { OtpUnderlineInput } from "@/components/otp/otp-underline-input";
 
 type ShowcaseOpts = {
@@ -2150,7 +2150,7 @@ export const showcaseRows = [
   [
     c(
       "otp-boxed-input",
-      <OtpBoxedInput autoFocus={false} destination="s•••@icloud.com" />,
+      <OtpBoxedInputShowcase />,
       "components/otp/otp-boxed-input.tsx",
       "OtpBoxedInput",
       {

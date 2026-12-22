@@ -16,6 +16,17 @@ describe("showcase registry", () => {
     }
   });
 
+  it("passes no function props to previews from the server registry", () => {
+    for (const slug of getAllShowcaseSlugs()) {
+      const preview = getShowcaseEntry(slug)?.preview as
+        { props?: Record<string, unknown> } | undefined;
+      const fnProps = Object.entries(preview?.props ?? {})
+        .filter(([, value]) => typeof value === "function")
+        .map(([key]) => key);
+      expect(fnProps, slug).toEqual([]);
+    }
+  });
+
   it("keeps featured demos available", () => {
     for (const slug of [
       "phone",
