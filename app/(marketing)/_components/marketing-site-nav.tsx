@@ -97,7 +97,7 @@ export function MarketingSiteNav() {
             transition={prefersReducedMotion ? { duration: 0.01 } : PILL_SPRING}
             className="inline-flex shrink-0"
           >
-            <LogoIcon className="w-6 shrink-0" />
+            <LogoIcon className="size-6 shrink-0" />
           </motion.span>
 
           <motion.span

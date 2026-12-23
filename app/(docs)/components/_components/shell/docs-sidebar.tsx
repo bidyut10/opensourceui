@@ -78,7 +78,7 @@ export function DocsSidebar({
                 aria-label="Opensource UI home"
                 className="inline-flex min-w-0 cursor-pointer items-center gap-2 py-0.5"
               >
-                <LogoIcon className="w-6 shrink-0" />
+                <LogoIcon className="size-6 shrink-0" />
               </Link>
 
               <Tooltip

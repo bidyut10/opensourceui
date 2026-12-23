@@ -223,9 +223,9 @@ export function SponsorSection({
 
   return (
     <motion.section
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.34, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
       aria-label="Sponsors"
       className={`mx-auto mt-10 flex w-full justify-center px-4 ${className}`.trim()}
     >

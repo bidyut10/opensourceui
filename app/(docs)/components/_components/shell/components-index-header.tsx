@@ -28,7 +28,7 @@ export function ComponentsIndexHeader({
           aria-label="Opensource UI home"
           className="inline-flex shrink-0 cursor-pointer items-center gap-2 py-1"
         >
-          <LogoIcon className="w-6 shrink-0" />
+          <LogoIcon className="size-6 shrink-0" />
           <span className="hidden font-sans text-lg font-medium tracking-tighter whitespace-nowrap text-stone-900 md:inline">
             {`${siteConfig.displayName}`}
           </span>

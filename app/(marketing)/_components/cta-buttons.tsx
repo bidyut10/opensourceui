@@ -130,9 +130,9 @@ export function CtaButtons({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
       className={joinClasses(
         "mt-9 flex w-full flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row sm:gap-5",
         className,
@@ -145,9 +145,9 @@ export function CtaButtons({
           aria-hidden="true"
         >
           <motion.span
-            initial={prefersReducedMotion ? false : { opacity: 0, x: -4 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.38, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
             className="font-handwriting mt-0.5 text-[17px] leading-none whitespace-nowrap text-black italic"
           >
             {pointerNote}

@@ -36,7 +36,7 @@ export function StatusPageShell({
               aria-label="Opensource UI home"
               className="mx-auto mb-6 inline-flex items-center justify-center"
             >
-              <LogoIcon className="w-7" />
+              <LogoIcon className="size-7 shrink-0" />
             </Link>
           ) : null}
           <p className="sr-only">{mark}</p>

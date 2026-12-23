@@ -285,7 +285,7 @@ export function PixelFadeBackground({
       const rect = container.getBoundingClientRect();
       width = Math.max(320, Math.round(rect.width || window.innerWidth));
       height = Math.max(320, Math.round(rect.height || window.innerHeight));
-      dpr = Math.min(window.devicePixelRatio || 1, 4);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvasW = Math.max(1, Math.round(width * dpr));
       canvasH = Math.max(1, Math.round(height * dpr));

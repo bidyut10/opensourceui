@@ -266,7 +266,7 @@ export function HeroComponentPreviewDemo() {
         <div className="min-h-0 flex-1 overflow-hidden">
           <div className="flex items-center justify-between px-1.5 pt-0.5 pb-2.5">
             <div className="inline-flex items-center gap-1.5">
-              <LogoIcon className="w-5 shrink-0" />
+              <LogoIcon className="size-5 shrink-0" />
             </div>
             <span className="inline-flex size-6 items-center justify-center text-neutral-500">
               <DuotoneSidebarIcon size={17} />

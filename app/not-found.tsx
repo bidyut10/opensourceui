@@ -16,7 +16,7 @@ export default function NotFound() {
         title={
           <span className="inline-flex items-center justify-center">
             Page n
-            <LogoIcon className="mx-0.5 inline-flex w-5 translate-y-[1px] md:w-6" />
+            <LogoIcon className="mx-0.5 inline-flex size-5 shrink-0 translate-y-[1px] md:size-6" />
             t found
           </span>
         }

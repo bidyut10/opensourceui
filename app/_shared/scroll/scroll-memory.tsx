@@ -31,29 +31,25 @@ export function ScrollMemory() {
 
   useEffect(() => {
     const saved = readScrollPosition(key);
-    let frames = 0;
     let raf = 0;
+    let saveTimer: number | undefined;
 
-    const restore = () => {
-      const y = saved ?? 0;
-      if (y > 0) writeCurrentScroll(y);
-      frames += 1;
-      if (frames < 6) raf = requestAnimationFrame(restore);
-    };
-
-    pauseScrollSaves(500);
-    raf = requestAnimationFrame(restore);
-
-    let ticking = false;
-    const onScroll = () => {
-      if (scrollSavesPaused() || frames < 6) return;
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        if (scrollSavesPaused()) return;
-        saveScrollPosition(key, readCurrentScroll());
+    pauseScrollSaves(350);
+    if (saved !== null && saved > 0) {
+      raf = requestAnimationFrame(() => {
+        writeCurrentScroll(saved);
       });
+    }
+
+    const onScroll = () => {
+      if (scrollSavesPaused()) return;
+      if (saveTimer !== undefined) window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        saveTimer = undefined;
+        if (!scrollSavesPaused()) {
+          saveScrollPosition(key, readCurrentScroll());
+        }
+      }, 200);
     };
 
     const scroller = getPageScroller();
@@ -61,7 +57,8 @@ export function ScrollMemory() {
     target.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      if (saveTimer !== undefined) window.clearTimeout(saveTimer);
       target.removeEventListener("scroll", onScroll);
     };
   }, [key]);

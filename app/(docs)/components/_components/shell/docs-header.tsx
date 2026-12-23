@@ -15,7 +15,7 @@ export function DocsHeader() {
       <div className="flex h-14 items-center gap-3 px-3 md:gap-4 md:px-6">
         <Link href="/" className="inline-flex min-w-0 shrink-0 items-center">
           <div className="flex items-center gap-2">
-            <LogoIcon className="w-5 md:w-6" />
+            <LogoIcon className="size-5 shrink-0 md:size-6" />
             <span className="truncate font-sans text-base font-medium tracking-tighter md:text-lg">
               {siteConfig.displayName}
             </span>

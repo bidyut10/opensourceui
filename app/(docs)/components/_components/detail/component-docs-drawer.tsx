@@ -107,68 +107,81 @@ export function ComponentDocsDrawer({
   return (
     <>
       {!isOpen ? (
-        <div className="fixed bottom-5 left-1/2 z-40 flex h-9 -translate-x-1/2 items-center gap-1 rounded-xl bg-stone-100/85 p-1 backdrop-blur-xl md:top-6 md:right-6 md:bottom-auto md:left-auto md:translate-x-0">
+        <div className="fixed inset-x-3 bottom-4 z-40 flex h-12 items-center justify-between gap-1.5 rounded-2xl bg-stone-100/90 p-1.5 backdrop-blur-xl md:inset-x-auto md:top-6 md:right-6 md:bottom-auto md:left-auto md:h-9 md:justify-start md:gap-1 md:rounded-xl md:bg-stone-100/85 md:p-1">
           <Tooltip
             label="Search components"
             side="top-mobile-bottom-desktop"
-            className="md:hidden"
+            className="shrink-0 md:hidden"
           >
             <button
               type="button"
               onClick={() => shell?.openSidebarWithSearch()}
               aria-label="Search components"
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-lg bg-white/85 text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950"
+              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl bg-white/85 text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950 md:size-7 md:rounded-lg"
             >
-              <DuotoneSearchIcon size={14} />
+              <DuotoneSearchIcon size={16} className="md:size-3.5" />
             </button>
           </Tooltip>
           {previousHref ? (
             <Tooltip
               label="Previous component"
               side="top-mobile-bottom-desktop"
+              className="shrink-0"
             >
               <SaveScrollLink
                 href={previousHref}
                 prefetch
                 aria-label="Previous component"
-                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-lg bg-white/85 text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950"
+                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl bg-white/85 text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950 md:size-7 md:rounded-lg"
               >
-                <DuotoneChevronLeftIcon size={14} />
+                <DuotoneChevronLeftIcon size={16} className="md:size-3.5" />
               </SaveScrollLink>
             </Tooltip>
           ) : (
-            <Tooltip label="First component" side="top-mobile-bottom-desktop">
+            <Tooltip
+              label="First component"
+              side="top-mobile-bottom-desktop"
+              className="shrink-0"
+            >
               <button
                 type="button"
                 disabled
                 aria-label="No previous component"
-                className="inline-flex size-7 cursor-not-allowed items-center justify-center rounded-lg bg-white/55 text-neutral-400 opacity-50"
+                className="inline-flex size-9 cursor-not-allowed items-center justify-center rounded-xl bg-white/55 text-neutral-400 opacity-50 md:size-7 md:rounded-lg"
               >
-                <DuotoneChevronLeftIcon size={14} />
+                <DuotoneChevronLeftIcon size={16} className="md:size-3.5" />
               </button>
             </Tooltip>
           )}
 
           {nextHref ? (
-            <Tooltip label="Next component" side="top-mobile-bottom-desktop">
+            <Tooltip
+              label="Next component"
+              side="top-mobile-bottom-desktop"
+              className="shrink-0"
+            >
               <SaveScrollLink
                 href={nextHref}
                 prefetch
                 aria-label="Next component"
-                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-lg bg-white/85 text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950"
+                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl bg-white/85 text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950 md:size-7 md:rounded-lg"
               >
-                <DuotoneChevronRightIcon size={14} />
+                <DuotoneChevronRightIcon size={16} className="md:size-3.5" />
               </SaveScrollLink>
             </Tooltip>
           ) : (
-            <Tooltip label="Last component" side="top-mobile-bottom-desktop">
+            <Tooltip
+              label="Last component"
+              side="top-mobile-bottom-desktop"
+              className="shrink-0"
+            >
               <button
                 type="button"
                 disabled
                 aria-label="No next component"
-                className="inline-flex size-7 cursor-not-allowed items-center justify-center rounded-lg bg-white/55 text-neutral-400 opacity-50"
+                className="inline-flex size-9 cursor-not-allowed items-center justify-center rounded-xl bg-white/55 text-neutral-400 opacity-50 md:size-7 md:rounded-lg"
               >
-                <DuotoneChevronRightIcon size={14} />
+                <DuotoneChevronRightIcon size={16} className="md:size-3.5" />
               </button>
             </Tooltip>
           )}
@@ -180,15 +193,15 @@ export function ComponentDocsDrawer({
                   href={liveHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-white/85 px-2.5 font-sans text-xs font-medium whitespace-nowrap text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950"
+                  className="inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white/85 px-3 font-sans text-[13px] font-medium whitespace-nowrap text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950 md:h-7 md:flex-none md:rounded-lg md:px-2.5 md:text-xs"
                 >
-                  <DuotoneBrowserIcon size={13} />
+                  <DuotoneBrowserIcon size={15} className="md:size-[13px]" />
                   <span>Live</span>
                 </a>
               ) : null}
               <Link
                 href={contactHref}
-                className="inline-flex h-7 cursor-pointer items-center justify-center rounded-lg bg-linear-to-b from-[#4F92FF] via-[#3982FE] to-[#256AE8] px-3 font-sans text-xs font-medium whitespace-nowrap text-white shadow-[0_1px_2px_rgba(37,106,232,0.22)] inset-ring inset-ring-white/20 transition-all hover:from-[#5D9BFF] hover:via-[#4389FF] hover:to-[#2D72F0]"
+                className="inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded-xl bg-linear-to-b from-[#4F92FF] via-[#3982FE] to-[#256AE8] px-3 font-sans text-[13px] font-medium whitespace-nowrap text-white shadow-[0_1px_2px_rgba(37,106,232,0.22)] inset-ring inset-ring-white/20 transition-all hover:from-[#5D9BFF] hover:via-[#4389FF] hover:to-[#2D72F0] md:h-7 md:flex-none md:rounded-lg md:px-3 md:text-xs"
               >
                 {contactLabel}
               </Link>
@@ -203,7 +216,7 @@ export function ComponentDocsDrawer({
                     ? "Copied component code"
                     : "Copy component code"
                 }
-                className="inline-flex h-7 w-[78px] cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-white/85 px-2 font-sans text-xs font-medium text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950"
+                className="inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white/85 px-3 font-sans text-[13px] font-medium text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950 md:h-7 md:w-[78px] md:flex-none md:rounded-lg md:px-2 md:text-xs"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {copiedQuickCode ? (
@@ -215,7 +228,7 @@ export function ComponentDocsDrawer({
                       transition={{ duration: 0.16 }}
                       className="inline-flex shrink-0 text-emerald-600"
                     >
-                      <DuotoneCheckIcon size={13} />
+                      <DuotoneCheckIcon size={14} className="md:size-[13px]" />
                     </motion.span>
                   ) : (
                     <motion.span
@@ -226,7 +239,7 @@ export function ComponentDocsDrawer({
                       transition={{ duration: 0.16 }}
                       className="inline-flex shrink-0"
                     >
-                      <DuotoneCopyIcon size={13} />
+                      <DuotoneCopyIcon size={14} className="md:size-[13px]" />
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -263,9 +276,9 @@ export function ComponentDocsDrawer({
                 type="button"
                 onClick={openDrawer}
                 aria-label="Open component docs and code"
-                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-blue-500 px-2.5 font-sans text-xs font-medium text-white transition-colors hover:bg-blue-600"
+                className="inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-blue-500 px-3 font-sans text-[13px] font-medium text-white transition-colors hover:bg-blue-600 md:h-7 md:flex-none md:rounded-lg md:px-2.5 md:text-xs"
               >
-                <DuotoneDocsIcon size={15} />
+                <DuotoneDocsIcon size={16} className="md:size-[15px]" />
                 <span>Docs</span>
               </button>
             </>

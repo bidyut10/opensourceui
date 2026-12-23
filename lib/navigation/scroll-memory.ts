@@ -1,6 +1,7 @@
 const STORAGE_KEY = "osui-scroll-memory";
 
 let suspendSavesUntil = 0;
+let memoryCache: Record<string, number> | null = null;
 
 export function scrollMemoryKey(pathname: string, search = "") {
   return search ? `${pathname}?${search}` : pathname;
@@ -17,13 +18,19 @@ export function scrollSavesPaused() {
 
 function readAll(): Record<string, number> {
   if (typeof window === "undefined") return {};
+  if (memoryCache) return memoryCache;
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
+    if (!raw) {
+      memoryCache = {};
+      return memoryCache;
+    }
     const parsed = JSON.parse(raw) as Record<string, number>;
-    return parsed && typeof parsed === "object" ? parsed : {};
+    memoryCache = parsed && typeof parsed === "object" ? parsed : {};
+    return memoryCache;
   } catch {
-    return {};
+    memoryCache = {};
+    return memoryCache;
   }
 }
 
@@ -32,8 +39,14 @@ export function saveScrollPosition(key: string, y: number) {
   if (!Number.isFinite(y) || y < 0) return;
 
   const all = readAll();
-  all[key] = Math.round(y);
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  const rounded = Math.round(y);
+  if (all[key] === rounded) return;
+  all[key] = rounded;
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Ignore quota/storage errors
+  }
 }
 
 export function readScrollPosition(key: string): number | null {

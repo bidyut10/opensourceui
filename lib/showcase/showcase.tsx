@@ -9,105 +9,444 @@
  * Category comes from that path. Verify with: npm run check:showcase
  */
 import { cloneElement, type ReactElement, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 
-import { AsciiFieldBackground } from "@/components/background/AsciiFieldBackground";
-import { DarkCarbonSpotlightBackground } from "@/components/background/dark-carbon-spotlight-background";
-import { GardenButterfliesBackground } from "@/components/background/garden-butterflies-background";
-import { KoiPondBackground } from "@/components/background/KoiPondBackground";
-import { PixelFadeBackground } from "@/components/background/pixel-fade-background";
-import { DndFaceWidget } from "@/components/widgets/dnd-face-widget";
-import { AudioRecorderWidget } from "@/components/widgets/audio-recorder-widget";
-import { IosEarbudsWidget } from "@/components/widgets/ios-earbuds-widget";
-import { RecorderFaceWidget } from "@/components/widgets/recorder-face-widget";
-import { VoiceAssistantWidget } from "@/components/widgets/voice-assistant-widget";
-import { BatteryFaceWidget } from "@/components/widgets/battery-face-widget";
-import { SunriseHorizonBackground } from "@/components/background/sunrise-horizon-background";
-import { CopyButton } from "@/components/buttons/copy-button";
-import { DimpleSwitch } from "@/components/buttons/dimple-switch";
-import { TextLoader } from "@/components/loaders/text-loader";
-import { QuantityStepperButton } from "@/components/buttons/quantity-stepper-button";
-import { GlossyActionButton } from "@/components/buttons/glossy-action-button";
-import { SlideToConfirmButton } from "@/components/buttons/slide-to-confirm-button";
-import { ThreeDIconButton } from "@/components/buttons/three-d-icon-button";
-import { BluetoothFaceWidget } from "@/components/widgets/bluetooth-face-widget";
-import { DailyActivityCalendarWidget } from "@/components/widgets/daily-activity-calendar-widget";
-import { DateRangePickerCard } from "@/components/calender/date-range-picker-card";
-import { EventCountdownCard } from "@/components/calender/event-countdown-card";
-import { IosCalenderWidget } from "@/components/widgets/ios-calender-widget";
-import { AppDock } from "@/components/docks/app-dock";
-import { AvatarStack } from "@/components/avatar/avatar-stack";
-import { MacDock } from "@/components/docks/mac-dock";
-import { SpotlightBar } from "@/components/docks/spotlight-bar";
-import { ResourceLinksPanel } from "@/components/resources/resource-links-panel";
-import { FacebookPostCard } from "@/components/socials/facebook-post-card";
-import { CircleCutFrame } from "@/components/frames/circle-cut-frame";
-import { HardShadowPolaroidFrame } from "@/components/frames/hard-shadow-polaroid-frame";
-import { StickyNotePolaroidFrame } from "@/components/frames/sticky-note-polaroid-frame";
-import { TransformBoxFrame } from "@/components/frames/transform-box-frame";
-import { TransformPlusFrame } from "@/components/frames/transform-plus-frame";
-import { GitHubRepoCard } from "@/components/socials/github-repo-card";
-import { ComboboxFieldInput } from "@/components/inputs/combobox-field-input";
-import { DateFieldInput } from "@/components/inputs/date-field-input";
-import { FileUploadFieldInput } from "@/components/inputs/file-upload-field-input";
-import { FloatingLabelFieldInput } from "@/components/inputs/floating-label-field-input";
-import { ContactForm } from "@/components/forms/contact-form";
-import { ForgotPasswordForm } from "@/components/forms/forgot-password-form";
-import { LoginForm } from "@/components/forms/login-form";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
-import { SignupForm } from "@/components/forms/signup-form";
-import { CheckboxFieldInput } from "@/components/inputs/checkbox-field-input";
-import { InputGroupField } from "@/components/inputs/input-group-field";
-import { PasswordFieldInput } from "@/components/inputs/password-field-input";
-import { PhoneFieldInput } from "@/components/inputs/phone-field-input";
-import { RadioGroupFieldInput } from "@/components/inputs/radio-group-field-input";
-import { SearchInput } from "@/components/inputs/search-input";
-import { SelectFieldInput } from "@/components/inputs/select-field-input";
-import { SwitchFieldInput } from "@/components/inputs/switch-field-input";
-import { TextFieldInput } from "@/components/inputs/text-field-input";
-import { TextareaFieldInput } from "@/components/inputs/textarea-field-input";
-import { InstagramPostCard } from "@/components/socials/instagram-post-card";
-import { JournalWritingCard } from "@/components/text/journal-writing-card";
-import { LinkedInPostCard } from "@/components/socials/linked-in-post-card";
-import { LinkedInProfileCard } from "@/components/socials/linked-in-profile-card";
-import { NotepadCard } from "@/components/text/notepad-card";
-import { ThermalReceiptCard } from "@/components/text/thermal-receipt-card";
-import { ThreadsPostCard } from "@/components/socials/threads-post-card";
-import { TwitterPostCard } from "@/components/socials/twitter-post-card";
-import { TwitterProfileCard } from "@/components/socials/twitter-profile-card";
-import { AnalogClockWidget } from "@/components/widgets/analog-clock-widget";
-import { IosDigitalClockWidget } from "@/components/widgets/ios-digital-clock-widget";
-import { CompassWidget } from "@/components/widgets/compass-widget";
-import { FilterSortDropdown } from "@/components/dropdowns/filter-sort-dropdown";
-import { NotificationDropdown } from "@/components/dropdowns/notification-dropdown";
-import { UserMenuDropdown } from "@/components/dropdowns/user-menu-dropdown";
-import { GithubContributionCard } from "@/components/socials/github-contribution";
-import { IosMapLocationWidget } from "@/components/widgets/ios-map-location-widget";
-import { AppleWatchMockupCard } from "@/components/mockups/apple-watch-mockup-card";
-import { BrowserMockupCard } from "@/components/mockups/browser-mockup-card";
-import { IpodMockupCard } from "@/components/mockups/apple-ipod-mockup-card";
-import { IpadMockupCard } from "@/components/mockups/tablet-mockup-card";
-import { LaptopMockupCard } from "@/components/mockups/laptop-mockup-card";
-import { PhoneMockupCard } from "@/components/mockups/phone-mockup-card";
-import { AppleNotificationBanner } from "@/components/notifications/apple-notification-banner";
-import { CalendarReminderNotificationBanner } from "@/components/notifications/calendar-reminder-notification-banner";
-import { ChatBubbleNotificationBanner } from "@/components/notifications/chat-bubble-notification-banner";
-import { DeliveryNotificationBanner } from "@/components/notifications/delivery-notification-banner";
-import { DeployNotificationBanner } from "@/components/notifications/deploy-notification-banner";
-import { EmailNotificationBanner } from "@/components/notifications/email-notification-banner";
-import { IncomingCallNotificationBanner } from "@/components/notifications/incoming-call-notification-banner";
-import { PaymentNotificationBanner } from "@/components/notifications/payment-notification-banner";
-import { SystemAlertBanner } from "@/components/notifications/system-alert-banner";
-import { TorchFaceWidget } from "@/components/widgets/torch-face-widget";
-import { ElectricScooterWidget } from "@/components/widgets/electric-scooter-widget";
-import { FlightArrivalWidget } from "@/components/widgets/flight-arrival-widget";
-import { MinimalAgendaWidget } from "@/components/widgets/minimal-agenda-widget";
-import { WiFiToggleWidget } from "@/components/widgets/wifi-toggle-widget";
-import {
-  AnnotatedTextShowcase,
-  ANNOTATED_TEXT_USAGE,
-} from "@/components/text/annotated-text-showcase";
-import { OtpBoxedInput } from "@/components/otp/otp-boxed-input";
-import { OtpUnderlineInput } from "@/components/otp/otp-underline-input";
+const AsciiFieldBackground = dynamic(() =>
+  import("@/components/background/AsciiFieldBackground").then(
+    (m) => m.AsciiFieldBackground,
+  ),
+);
+const DarkCarbonSpotlightBackground = dynamic(() =>
+  import("@/components/background/dark-carbon-spotlight-background").then(
+    (m) => m.DarkCarbonSpotlightBackground,
+  ),
+);
+const GardenButterfliesBackground = dynamic(() =>
+  import("@/components/background/garden-butterflies-background").then(
+    (m) => m.GardenButterfliesBackground,
+  ),
+);
+const KoiPondBackground = dynamic(() =>
+  import("@/components/background/KoiPondBackground").then(
+    (m) => m.KoiPondBackground,
+  ),
+);
+const PixelFadeBackground = dynamic(() =>
+  import("@/components/background/pixel-fade-background").then(
+    (m) => m.PixelFadeBackground,
+  ),
+);
+const DndFaceWidget = dynamic(() =>
+  import("@/components/widgets/dnd-face-widget").then((m) => m.DndFaceWidget),
+);
+const AudioRecorderWidget = dynamic(() =>
+  import("@/components/widgets/audio-recorder-widget").then(
+    (m) => m.AudioRecorderWidget,
+  ),
+);
+const IosEarbudsWidget = dynamic(() =>
+  import("@/components/widgets/ios-earbuds-widget").then(
+    (m) => m.IosEarbudsWidget,
+  ),
+);
+const RecorderFaceWidget = dynamic(() =>
+  import("@/components/widgets/recorder-face-widget").then(
+    (m) => m.RecorderFaceWidget,
+  ),
+);
+const VoiceAssistantWidget = dynamic(() =>
+  import("@/components/widgets/voice-assistant-widget").then(
+    (m) => m.VoiceAssistantWidget,
+  ),
+);
+const BatteryFaceWidget = dynamic(() =>
+  import("@/components/widgets/battery-face-widget").then(
+    (m) => m.BatteryFaceWidget,
+  ),
+);
+const SunriseHorizonBackground = dynamic(() =>
+  import("@/components/background/sunrise-horizon-background").then(
+    (m) => m.SunriseHorizonBackground,
+  ),
+);
+const CopyButton = dynamic(() =>
+  import("@/components/buttons/copy-button").then((m) => m.CopyButton),
+);
+const DimpleSwitch = dynamic(() =>
+  import("@/components/buttons/dimple-switch").then((m) => m.DimpleSwitch),
+);
+const TextLoader = dynamic(() =>
+  import("@/components/loaders/text-loader").then((m) => m.TextLoader),
+);
+const QuantityStepperButton = dynamic(() =>
+  import("@/components/buttons/quantity-stepper-button").then(
+    (m) => m.QuantityStepperButton,
+  ),
+);
+const GlossyActionButton = dynamic(() =>
+  import("@/components/buttons/glossy-action-button").then(
+    (m) => m.GlossyActionButton,
+  ),
+);
+const SlideToConfirmButton = dynamic(() =>
+  import("@/components/buttons/slide-to-confirm-button").then(
+    (m) => m.SlideToConfirmButton,
+  ),
+);
+const ThreeDIconButton = dynamic(() =>
+  import("@/components/buttons/three-d-icon-button").then(
+    (m) => m.ThreeDIconButton,
+  ),
+);
+const BluetoothFaceWidget = dynamic(() =>
+  import("@/components/widgets/bluetooth-face-widget").then(
+    (m) => m.BluetoothFaceWidget,
+  ),
+);
+const DailyActivityCalendarWidget = dynamic(() =>
+  import("@/components/widgets/daily-activity-calendar-widget").then(
+    (m) => m.DailyActivityCalendarWidget,
+  ),
+);
+const DateRangePickerCard = dynamic(() =>
+  import("@/components/calender/date-range-picker-card").then(
+    (m) => m.DateRangePickerCard,
+  ),
+);
+const EventCountdownCard = dynamic(() =>
+  import("@/components/calender/event-countdown-card").then(
+    (m) => m.EventCountdownCard,
+  ),
+);
+const IosCalenderWidget = dynamic(() =>
+  import("@/components/widgets/ios-calender-widget").then(
+    (m) => m.IosCalenderWidget,
+  ),
+);
+const AppDock = dynamic(() =>
+  import("@/components/docks/app-dock").then((m) => m.AppDock),
+);
+const AvatarStack = dynamic(() =>
+  import("@/components/avatar/avatar-stack").then((m) => m.AvatarStack),
+);
+const MacDock = dynamic(() =>
+  import("@/components/docks/mac-dock").then((m) => m.MacDock),
+);
+const SpotlightBar = dynamic(() =>
+  import("@/components/docks/spotlight-bar").then((m) => m.SpotlightBar),
+);
+const ResourceLinksPanel = dynamic(() =>
+  import("@/components/resources/resource-links-panel").then(
+    (m) => m.ResourceLinksPanel,
+  ),
+);
+const FacebookPostCard = dynamic(() =>
+  import("@/components/socials/facebook-post-card").then(
+    (m) => m.FacebookPostCard,
+  ),
+);
+const CircleCutFrame = dynamic(() =>
+  import("@/components/frames/circle-cut-frame").then((m) => m.CircleCutFrame),
+);
+const HardShadowPolaroidFrame = dynamic(() =>
+  import("@/components/frames/hard-shadow-polaroid-frame").then(
+    (m) => m.HardShadowPolaroidFrame,
+  ),
+);
+const StickyNotePolaroidFrame = dynamic(() =>
+  import("@/components/frames/sticky-note-polaroid-frame").then(
+    (m) => m.StickyNotePolaroidFrame,
+  ),
+);
+const TransformBoxFrame = dynamic(() =>
+  import("@/components/frames/transform-box-frame").then(
+    (m) => m.TransformBoxFrame,
+  ),
+);
+const TransformPlusFrame = dynamic(() =>
+  import("@/components/frames/transform-plus-frame").then(
+    (m) => m.TransformPlusFrame,
+  ),
+);
+const GitHubRepoCard = dynamic(() =>
+  import("@/components/socials/github-repo-card").then((m) => m.GitHubRepoCard),
+);
+const ComboboxFieldInput = dynamic(() =>
+  import("@/components/inputs/combobox-field-input").then(
+    (m) => m.ComboboxFieldInput,
+  ),
+);
+const DateFieldInput = dynamic(() =>
+  import("@/components/inputs/date-field-input").then((m) => m.DateFieldInput),
+);
+const FileUploadFieldInput = dynamic(() =>
+  import("@/components/inputs/file-upload-field-input").then(
+    (m) => m.FileUploadFieldInput,
+  ),
+);
+const FloatingLabelFieldInput = dynamic(() =>
+  import("@/components/inputs/floating-label-field-input").then(
+    (m) => m.FloatingLabelFieldInput,
+  ),
+);
+const ContactForm = dynamic(() =>
+  import("@/components/forms/contact-form").then((m) => m.ContactForm),
+);
+const ForgotPasswordForm = dynamic(() =>
+  import("@/components/forms/forgot-password-form").then(
+    (m) => m.ForgotPasswordForm,
+  ),
+);
+const LoginForm = dynamic(() =>
+  import("@/components/forms/login-form").then((m) => m.LoginForm),
+);
+const NewsletterForm = dynamic(() =>
+  import("@/components/forms/newsletter-form").then((m) => m.NewsletterForm),
+);
+const SignupForm = dynamic(() =>
+  import("@/components/forms/signup-form").then((m) => m.SignupForm),
+);
+const CheckboxFieldInput = dynamic(() =>
+  import("@/components/inputs/checkbox-field-input").then(
+    (m) => m.CheckboxFieldInput,
+  ),
+);
+const InputGroupField = dynamic(() =>
+  import("@/components/inputs/input-group-field").then(
+    (m) => m.InputGroupField,
+  ),
+);
+const PasswordFieldInput = dynamic(() =>
+  import("@/components/inputs/password-field-input").then(
+    (m) => m.PasswordFieldInput,
+  ),
+);
+const PhoneFieldInput = dynamic(() =>
+  import("@/components/inputs/phone-field-input").then(
+    (m) => m.PhoneFieldInput,
+  ),
+);
+const RadioGroupFieldInput = dynamic(() =>
+  import("@/components/inputs/radio-group-field-input").then(
+    (m) => m.RadioGroupFieldInput,
+  ),
+);
+const SearchInput = dynamic(() =>
+  import("@/components/inputs/search-input").then((m) => m.SearchInput),
+);
+const SelectFieldInput = dynamic(() =>
+  import("@/components/inputs/select-field-input").then(
+    (m) => m.SelectFieldInput,
+  ),
+);
+const SwitchFieldInput = dynamic(() =>
+  import("@/components/inputs/switch-field-input").then(
+    (m) => m.SwitchFieldInput,
+  ),
+);
+const TextFieldInput = dynamic(() =>
+  import("@/components/inputs/text-field-input").then((m) => m.TextFieldInput),
+);
+const TextareaFieldInput = dynamic(() =>
+  import("@/components/inputs/textarea-field-input").then(
+    (m) => m.TextareaFieldInput,
+  ),
+);
+const InstagramPostCard = dynamic(() =>
+  import("@/components/socials/instagram-post-card").then(
+    (m) => m.InstagramPostCard,
+  ),
+);
+const JournalWritingCard = dynamic(() =>
+  import("@/components/text/journal-writing-card").then(
+    (m) => m.JournalWritingCard,
+  ),
+);
+const LinkedInPostCard = dynamic(() =>
+  import("@/components/socials/linked-in-post-card").then(
+    (m) => m.LinkedInPostCard,
+  ),
+);
+const LinkedInProfileCard = dynamic(() =>
+  import("@/components/socials/linked-in-profile-card").then(
+    (m) => m.LinkedInProfileCard,
+  ),
+);
+const NotepadCard = dynamic(() =>
+  import("@/components/text/notepad-card").then((m) => m.NotepadCard),
+);
+const ThermalReceiptCard = dynamic(() =>
+  import("@/components/text/thermal-receipt-card").then(
+    (m) => m.ThermalReceiptCard,
+  ),
+);
+const ThreadsPostCard = dynamic(() =>
+  import("@/components/socials/threads-post-card").then(
+    (m) => m.ThreadsPostCard,
+  ),
+);
+const TwitterPostCard = dynamic(() =>
+  import("@/components/socials/twitter-post-card").then(
+    (m) => m.TwitterPostCard,
+  ),
+);
+const TwitterProfileCard = dynamic(() =>
+  import("@/components/socials/twitter-profile-card").then(
+    (m) => m.TwitterProfileCard,
+  ),
+);
+const AnalogClockWidget = dynamic(() =>
+  import("@/components/widgets/analog-clock-widget").then(
+    (m) => m.AnalogClockWidget,
+  ),
+);
+const IosDigitalClockWidget = dynamic(() =>
+  import("@/components/widgets/ios-digital-clock-widget").then(
+    (m) => m.IosDigitalClockWidget,
+  ),
+);
+const CompassWidget = dynamic(() =>
+  import("@/components/widgets/compass-widget").then((m) => m.CompassWidget),
+);
+const FilterSortDropdown = dynamic(() =>
+  import("@/components/dropdowns/filter-sort-dropdown").then(
+    (m) => m.FilterSortDropdown,
+  ),
+);
+const NotificationDropdown = dynamic(() =>
+  import("@/components/dropdowns/notification-dropdown").then(
+    (m) => m.NotificationDropdown,
+  ),
+);
+const UserMenuDropdown = dynamic(() =>
+  import("@/components/dropdowns/user-menu-dropdown").then(
+    (m) => m.UserMenuDropdown,
+  ),
+);
+const GithubContributionCard = dynamic(() =>
+  import("@/components/socials/github-contribution").then(
+    (m) => m.GithubContributionCard,
+  ),
+);
+const IosMapLocationWidget = dynamic(() =>
+  import("@/components/widgets/ios-map-location-widget").then(
+    (m) => m.IosMapLocationWidget,
+  ),
+);
+const AppleWatchMockupCard = dynamic(() =>
+  import("@/components/mockups/apple-watch-mockup-card").then(
+    (m) => m.AppleWatchMockupCard,
+  ),
+);
+const BrowserMockupCard = dynamic(() =>
+  import("@/components/mockups/browser-mockup-card").then(
+    (m) => m.BrowserMockupCard,
+  ),
+);
+const IpodMockupCard = dynamic(() =>
+  import("@/components/mockups/apple-ipod-mockup-card").then(
+    (m) => m.IpodMockupCard,
+  ),
+);
+const IpadMockupCard = dynamic(() =>
+  import("@/components/mockups/tablet-mockup-card").then(
+    (m) => m.IpadMockupCard,
+  ),
+);
+const LaptopMockupCard = dynamic(() =>
+  import("@/components/mockups/laptop-mockup-card").then(
+    (m) => m.LaptopMockupCard,
+  ),
+);
+const PhoneMockupCard = dynamic(() =>
+  import("@/components/mockups/phone-mockup-card").then(
+    (m) => m.PhoneMockupCard,
+  ),
+);
+const AppleNotificationBanner = dynamic(() =>
+  import("@/components/notifications/apple-notification-banner").then(
+    (m) => m.AppleNotificationBanner,
+  ),
+);
+const CalendarReminderNotificationBanner = dynamic(() =>
+  import("@/components/notifications/calendar-reminder-notification-banner").then(
+    (m) => m.CalendarReminderNotificationBanner,
+  ),
+);
+const ChatBubbleNotificationBanner = dynamic(() =>
+  import("@/components/notifications/chat-bubble-notification-banner").then(
+    (m) => m.ChatBubbleNotificationBanner,
+  ),
+);
+const DeliveryNotificationBanner = dynamic(() =>
+  import("@/components/notifications/delivery-notification-banner").then(
+    (m) => m.DeliveryNotificationBanner,
+  ),
+);
+const DeployNotificationBanner = dynamic(() =>
+  import("@/components/notifications/deploy-notification-banner").then(
+    (m) => m.DeployNotificationBanner,
+  ),
+);
+const EmailNotificationBanner = dynamic(() =>
+  import("@/components/notifications/email-notification-banner").then(
+    (m) => m.EmailNotificationBanner,
+  ),
+);
+const IncomingCallNotificationBanner = dynamic(() =>
+  import("@/components/notifications/incoming-call-notification-banner").then(
+    (m) => m.IncomingCallNotificationBanner,
+  ),
+);
+const PaymentNotificationBanner = dynamic(() =>
+  import("@/components/notifications/payment-notification-banner").then(
+    (m) => m.PaymentNotificationBanner,
+  ),
+);
+const SystemAlertBanner = dynamic(() =>
+  import("@/components/notifications/system-alert-banner").then(
+    (m) => m.SystemAlertBanner,
+  ),
+);
+const TorchFaceWidget = dynamic(() =>
+  import("@/components/widgets/torch-face-widget").then(
+    (m) => m.TorchFaceWidget,
+  ),
+);
+const ElectricScooterWidget = dynamic(() =>
+  import("@/components/widgets/electric-scooter-widget").then(
+    (m) => m.ElectricScooterWidget,
+  ),
+);
+const FlightArrivalWidget = dynamic(() =>
+  import("@/components/widgets/flight-arrival-widget").then(
+    (m) => m.FlightArrivalWidget,
+  ),
+);
+const MinimalAgendaWidget = dynamic(() =>
+  import("@/components/widgets/minimal-agenda-widget").then(
+    (m) => m.MinimalAgendaWidget,
+  ),
+);
+const WiFiToggleWidget = dynamic(() =>
+  import("@/components/widgets/wifi-toggle-widget").then(
+    (m) => m.WiFiToggleWidget,
+  ),
+);
+import { ANNOTATED_TEXT_USAGE } from "@/components/text/annotated-text-showcase";
+const AnnotatedTextShowcase = dynamic(() =>
+  import("@/components/text/annotated-text-showcase").then(
+    (m) => m.AnnotatedTextShowcase,
+  ),
+);
+const OtpBoxedInput = dynamic(() =>
+  import("@/components/otp/otp-boxed-input").then((m) => m.OtpBoxedInput),
+);
+const OtpUnderlineInput = dynamic(() =>
+  import("@/components/otp/otp-underline-input").then(
+    (m) => m.OtpUnderlineInput,
+  ),
+);
 
 type ShowcaseOpts = {
   title?: string;

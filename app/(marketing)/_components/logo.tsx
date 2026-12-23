@@ -26,11 +26,11 @@ export function LogoIcon({ className }: { className?: string } = {}) {
   return (
     <span
       className={cn(
-        "flex aspect-square w-7 shrink-0 items-center justify-center rounded-lg border border-blue-600 bg-linear-to-br from-blue-400 via-blue-600 to-[#3982FE] p-1 text-white",
+        "flex size-7 shrink-0 items-center justify-center rounded-lg border border-blue-600 bg-linear-to-br from-blue-400 via-blue-600 to-[#3982FE] p-1 text-white",
         className,
       )}
     >
-      <Logo width={24} height={24} className="h-full w-full" />
+      <Logo width={24} height={24} className="size-full shrink-0" />
     </span>
   );
 }

@@ -1,20 +1,42 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { CtaButtons } from "./_components/cta-buttons";
-import { SiteFooter } from "./_components/site-footer";
-import { HomeTestimonials } from "./_components/home-testimonials";
 import { ShowcaseScrollRestoration } from "@/app/_shared/scroll/showcase-scroll-restoration";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { MarketingSiteNav } from "./_components/marketing-site-nav";
-import { HomeSeoFaq } from "./_components/home-seo-faq";
 import { PixelFadeBackground } from "@/components/background/pixel-fade-background";
 import { HeroHeadline } from "./_components/hero-headline";
-import { HeroComponentPreviewDemo } from "./_components/hero-component-preview-demo";
 import { SponsorSection } from "./_components/sponsor-section";
 import { MacbookBrowserFrame } from "./_components/macbook-browser-frame";
-import { CategoryBentoSection } from "./_components/category-bento-section";
-import { TemplatesBentoSection } from "./_components/templates-bento-section";
-import { HomeCtaBanner } from "./_components/home-cta-banner";
+
+const HeroComponentPreviewDemo = dynamic(() =>
+  import("./_components/hero-component-preview-demo").then(
+    (m) => m.HeroComponentPreviewDemo,
+  ),
+);
+const CategoryBentoSection = dynamic(() =>
+  import("./_components/category-bento-section").then(
+    (m) => m.CategoryBentoSection,
+  ),
+);
+const TemplatesBentoSection = dynamic(() =>
+  import("./_components/templates-bento-section").then(
+    (m) => m.TemplatesBentoSection,
+  ),
+);
+const HomeTestimonials = dynamic(() =>
+  import("./_components/home-testimonials").then((m) => m.HomeTestimonials),
+);
+const HomeCtaBanner = dynamic(() =>
+  import("./_components/home-cta-banner").then((m) => m.HomeCtaBanner),
+);
+const HomeSeoFaq = dynamic(() =>
+  import("./_components/home-seo-faq").then((m) => m.HomeSeoFaq),
+);
+const SiteFooter = dynamic(() =>
+  import("./_components/site-footer").then((m) => m.SiteFooter),
+);
 
 export const metadata: Metadata = createPageMetadata({
   title: siteConfig.title,
