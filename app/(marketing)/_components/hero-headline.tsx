@@ -378,7 +378,7 @@ export function HeroHeadline({ intervalMs = 2400 }: HeroHeadlineProps) {
   const inMaskId = `${baseId}-in-mask-${morph?.id ?? 0}`;
 
   return (
-    <div className="mt-36 flex flex-col items-center justify-center px-4 text-center">
+    <div className="mt-24 flex flex-col items-center justify-center px-4 text-center md:mt-36">
       <h1 className="flex flex-col items-center gap-2.5 text-3xl leading-[1.12] font-light tracking-tighter text-stone-900 sm:text-5xl">
         {/* Line 1: UI + straight axis-aligned 3D surface badge + Components */}
         <span className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">

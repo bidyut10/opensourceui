@@ -81,12 +81,12 @@ export function ComponentsGridBrowser({
     // Focus search input cleanly on first open without scrolling the page.
     searchInputRef.current?.focus({ preventScroll: true });
 
-    const frame = requestAnimationFrame(() => {
+    const timer = window.setTimeout(() => {
       startTransition(() => {
         setRenderAll(true);
       });
-    });
-    return () => cancelAnimationFrame(frame);
+    }, 180);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {

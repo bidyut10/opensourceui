@@ -74,7 +74,6 @@ export function DocsSidebar({
             <div className="flex shrink-0 items-center justify-between gap-2 px-5 pt-4 pb-2">
               <Link
                 href="/"
-                prefetch
                 onClick={closeSidebar}
                 aria-label="Opensource UI home"
                 className="inline-flex min-w-0 cursor-pointer items-center gap-2 py-0.5"

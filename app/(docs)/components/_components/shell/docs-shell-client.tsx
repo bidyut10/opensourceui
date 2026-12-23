@@ -168,7 +168,7 @@ export function DocsShellClient({
                       }
                     }}
                     aria-label="Open sidebar"
-                    className="inline-flex size-9 cursor-pointer items-center justify-center text-white mix-blend-difference transition-opacity hover:opacity-75"
+                    className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl bg-stone-100/85 text-neutral-700 backdrop-blur-xl transition-colors hover:bg-stone-200/75 hover:text-neutral-950"
                   >
                     <DuotoneSidebarIcon size={22} collapsed />
                   </button>

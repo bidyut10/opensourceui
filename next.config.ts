@@ -3,8 +3,6 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-
   devIndicators: false,
 
   images: {
@@ -41,6 +39,8 @@ if (process.env.NODE_ENV === "development") {
   ];
 }
 
+const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
+
 const sentryConfig = withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
@@ -48,6 +48,8 @@ const sentryConfig = withSentryConfig(nextConfig, {
   org: "open-source-ui",
 
   project: "javascript-nextjs",
+
+  authToken: sentryAuthToken,
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
@@ -57,6 +59,14 @@ const sentryConfig = withSentryConfig(nextConfig, {
 
   // Upload a larger set of source maps for prettier stack traces (increases build time)
   widenClientFileUpload: true,
+
+  sourcemaps: {
+    disable: !sentryAuthToken,
+  },
+
+  release: {
+    create: Boolean(sentryAuthToken),
+  },
 
   // No tunnelRoute — this project uses `output: "export"` (static). A /monitoring
   // rewrite needs a server; the browser talks to ingest.us.sentry.io directly (see CSP).

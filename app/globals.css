@@ -14,6 +14,9 @@
 
 @layer base {
   html {
+    color-scheme: light;
+    background-color: #ffffff;
+    color: #171717;
     scrollbar-gutter: stable;
   }
 

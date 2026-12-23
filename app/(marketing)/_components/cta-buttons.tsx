@@ -181,7 +181,6 @@ export function CtaButtons({
 
         <Button
           href={href}
-          prefetch
           variant={buttonVariant}
           size={buttonSize}
           withArrow

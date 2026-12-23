@@ -171,7 +171,6 @@ export function MarketingSiteNav() {
               >
                 <Button
                   href="/components"
-                  prefetch
                   variant="secondary"
                   size="sm"
                   withArrow

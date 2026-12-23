@@ -25,7 +25,6 @@ export function ComponentsIndexHeader({
       <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
         <Link
           href="/"
-          prefetch
           aria-label="Opensource UI home"
           className="inline-flex shrink-0 cursor-pointer items-center gap-2 py-1"
         >
@@ -82,7 +81,6 @@ export function ComponentsIndexHeader({
 
           <Button
             href={mode === "templates" ? "/components" : "/templates"}
-            prefetch
             variant="primary"
             size="sm"
             withArrow

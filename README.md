@@ -19,7 +19,7 @@ Most kits ask you to learn a system before one button is usable. These pieces ar
 
 ## Quick start
 
-Node.js **22.x**.
+Node.js **24.x**.
 
 ```bash
 git clone https://github.com/bidyut10/opensourceui.git

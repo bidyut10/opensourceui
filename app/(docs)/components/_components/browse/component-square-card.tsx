@@ -58,7 +58,7 @@ export const ComponentSquareCard = memo(function ComponentSquareCard({
         // Mount near viewport and unmount far off-screen so canvas/animation loops never pile up.
         setShouldMount(entry.isIntersecting);
       },
-      { rootMargin: "150px 0px" },
+      { rootMargin: "80px 0px" },
     );
 
     observer.observe(node);

@@ -47,7 +47,7 @@
     ]
   },
   "engines": {
-    "node": "22.x"
+    "node": "24.x"
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.3.0",

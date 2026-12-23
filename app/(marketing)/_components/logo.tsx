@@ -30,7 +30,7 @@ export function LogoIcon({ className }: { className?: string } = {}) {
         className,
       )}
     >
-      <Logo />
+      <Logo width={24} height={24} className="h-full w-full" />
     </span>
   );
 }
