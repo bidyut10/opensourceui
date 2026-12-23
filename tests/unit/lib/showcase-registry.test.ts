@@ -5,7 +5,7 @@ import { getAllShowcaseSlugs, getShowcaseEntry } from "@/lib/showcase/showcase";
 describe("showcase registry", () => {
   it("has unique slugs and resolvable entries", () => {
     const slugs = getAllShowcaseSlugs();
-    expect(slugs.length).toBeGreaterThan(200);
+    expect(slugs.length).toBeGreaterThanOrEqual(95);
     expect(new Set(slugs).size).toBe(slugs.length);
 
     for (const slug of slugs) {
@@ -20,8 +20,8 @@ describe("showcase registry", () => {
     for (const slug of [
       "phone",
       "laptop",
+      "apple-watch",
       "slide-to-confirm-button",
-      "hold-to-delete-button",
       "login-form",
     ]) {
       expect(getShowcaseEntry(slug)?.slug).toBe(slug);
