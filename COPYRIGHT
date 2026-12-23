@@ -1,0 +1,21 @@
+COPYRIGHT NOTICE
+
+Copyright (c) 2026 Bidyut Kundu (OpenSourceUI)
+Website: https://opensourceui.in
+Contact: bidyut.kundu.dev@gmail.com
+Legal Entity / Address: [INSERT LEGAL ENTITY NAME AND PHYSICAL ADDRESS]
+
+All rights reserved, except as expressly permitted under the OpenSourceUI Personal & Non-Commercial License (see ./LICENSE and https://opensourceui.in/license).
+
+Protected Original Materials include:
+- Original React, TypeScript, and Tailwind CSS component source code under components/ and icons/
+- Original website design, layout, typography pairings, and UI implementation under app/
+- Documentation, guides, and written content across the website and repository
+- Original illustrations, SVG graphics, and interactive motion compositions
+- OpenSourceUI branding, name, and logo marks
+
+Third-Party Materials:
+Third-party libraries, brand logos (such as Vercel, Sentry, GitHub, and Product Hunt), and external dependencies remain the property of their respective owners and are subject to their own licenses.
+
+Prior MIT Releases:
+Commits published prior to the adoption of the OpenSourceUI Personal & Non-Commercial License remain subject to the MIT License for copies previously obtained under those terms.

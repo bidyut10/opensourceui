@@ -6,7 +6,7 @@ import {
   useForwardWheelToDocsMain,
   usePanelWheelScroll,
 } from "@/app/_shared/scroll/docs-scroll";
-import { AnnotatedText } from "@/components/underlines/annotated-text";
+import { AnnotatedText } from "@/components/text/annotated-text";
 import { cn } from "@/lib/cn";
 
 import { DocsSponsorCard } from "./docs-sponsor-card";

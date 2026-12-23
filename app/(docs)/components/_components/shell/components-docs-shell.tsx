@@ -11,12 +11,8 @@ type ComponentsDocsShellProps = Readonly<{
 
 function DocsShellFallback() {
   return (
-    <div className="flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-white">
-      <div className="h-14 shrink-0 border-b border-neutral-200" />
-      <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-80 shrink-0 border-r border-neutral-100 bg-white md:flex" />
-        <div className="min-h-0 min-w-0 flex-1" />
-      </div>
+    <div className="flex h-dvh w-full min-w-0 overflow-hidden bg-white">
+      <div className="min-h-0 min-w-0 flex-1" />
     </div>
   );
 }

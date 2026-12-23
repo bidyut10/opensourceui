@@ -3,7 +3,6 @@
 import { forwardRef, useState, type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/cn";
-import { Wifi } from "lucide-react";
 
 // iOS-style Wi-Fi card with a status dot, network label, and on/off switch.
 export type WiFiToggleWidgetProps = Readonly<
@@ -59,13 +58,39 @@ export const WiFiToggleWidget = forwardRef<
               on ? "bg-neutral-100" : "bg-neutral-50",
             )}
           >
-            <Wifi
-              size={22}
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
               className={cn(
                 "transition-colors",
                 on ? "text-neutral-900" : "text-neutral-300",
               )}
-            />
+            >
+              <path
+                d="M2 8.82a15 15 0 0 1 20 0"
+                stroke="currentColor"
+                strokeOpacity={0.35}
+                strokeWidth={2}
+                strokeLinecap="round"
+              />
+              <path
+                d="M5 12.86a10 10 0 0 1 14 0"
+                stroke="currentColor"
+                strokeOpacity={0.65}
+                strokeWidth={2}
+                strokeLinecap="round"
+              />
+              <path
+                d="M8.5 16.43a5 5 0 0 1 7 0"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+              />
+              <circle cx="12" cy="20" r="1.4" fill="currentColor" />
+            </svg>
           </div>
           <p
             className={cn(

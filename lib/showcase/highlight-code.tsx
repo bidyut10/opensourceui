@@ -66,6 +66,22 @@ type TokenType =
 
 type Token = Readonly<{ type: TokenType; value: string }>;
 
+const LIGHT_TOKEN_CLASS: Record<TokenType, string> = {
+  comment: "text-neutral-400",
+  string: "text-emerald-700",
+  keyword: "text-sky-700",
+  type: "text-rose-700",
+  function: "text-cyan-700",
+  jsx: "text-amber-700",
+  attr: "text-amber-800",
+  path: "text-emerald-700",
+  number: "text-orange-700",
+  punctuation: "text-neutral-400",
+  plain: "text-neutral-800",
+};
+
+type HighlightTheme = "dark" | "light";
+
 const TOKEN_CLASS: Record<TokenType, string> = {
   comment: "text-neutral-500",
   string: "text-lime-400/90",
@@ -249,10 +265,16 @@ function renderLineContent(
   line: string,
   lineNumber: number,
   tone: HighlightTone = "color",
+  theme: HighlightTheme = "dark",
 ) {
   if (line.length === 0) return "\u00a0";
 
-  const classes = tone === "dual" ? DUAL_TONE_CLASS : TOKEN_CLASS;
+  const classes =
+    theme === "light"
+      ? LIGHT_TOKEN_CLASS
+      : tone === "dual"
+        ? DUAL_TONE_CLASS
+        : TOKEN_CLASS;
   let offset = 0;
   return tokenizeLine(line).map((token) => {
     const key = tokenKey(lineNumber, token, offset);
@@ -284,11 +306,14 @@ export function HighlightedPartialLine({
 type CodeLineProps = Readonly<{
   line: string;
   lineNumber: number;
+  theme?: HighlightTheme;
 }>;
 
-function CodeLine({ line, lineNumber }: CodeLineProps) {
+function CodeLine({ line, lineNumber, theme = "dark" }: CodeLineProps) {
   return (
-    <div className="whitespace-pre">{renderLineContent(line, lineNumber)}</div>
+    <div className="whitespace-pre">
+      {renderLineContent(line, lineNumber, "color", theme)}
+    </div>
   );
 }
 
@@ -301,15 +326,33 @@ function GutterLine({ lineNumber, minWidthCh }: GutterLineProps) {
   return <div style={{ minWidth: `${minWidthCh}ch` }}>{lineNumber}</div>;
 }
 
-export function HighlightedCode({ code }: Readonly<{ code: string }>) {
+export function HighlightedCode({
+  code,
+  theme = "dark",
+  borderless = false,
+}: Readonly<{
+  code: string;
+  theme?: HighlightTheme;
+  borderless?: boolean;
+}>) {
   const lines = parseCodeLines(code);
   const gutterWidth = String(lines.length).length;
 
   return (
-    <div className="flex min-w-0 font-mono text-xs leading-[1.65] tracking-tight select-none md:min-w-max md:text-[13px] md:leading-[1.7]">
+    <div
+      className={`flex min-w-0 font-mono tracking-tight select-none md:min-w-max ${
+        theme === "light"
+          ? "text-[11px] leading-[1.6] md:text-xs md:leading-[1.65]"
+          : "text-xs leading-[1.65] md:text-[13px] md:leading-[1.7]"
+      }`}
+    >
       <div
         aria-hidden
-        className="sticky left-0 hidden shrink-0 border-r border-neutral-700/60 bg-neutral-900 py-3 pr-2 pl-1.5 text-right text-neutral-600 tabular-nums select-none md:block md:py-4 md:pr-3 md:pl-2"
+        className={`sticky left-0 hidden shrink-0 py-3 pr-2 pl-1.5 text-right tabular-nums select-none md:block md:py-4 md:pr-3 md:pl-2 ${
+          theme === "light"
+            ? `bg-white text-neutral-400 ${borderless ? "" : "border-r border-neutral-100"}`
+            : `bg-neutral-900 text-neutral-600 ${borderless ? "" : "border-r border-neutral-700/60"}`
+        }`}
       >
         {lines.map(({ lineNumber, key }) => (
           <GutterLine
@@ -321,7 +364,12 @@ export function HighlightedCode({ code }: Readonly<{ code: string }>) {
       </div>
       <code className="block min-w-0 py-3 pr-3 pl-3 md:py-4 md:pr-4 md:pl-4">
         {lines.map(({ line, lineNumber, key }) => (
-          <CodeLine key={key} line={line} lineNumber={lineNumber} />
+          <CodeLine
+            key={key}
+            line={line}
+            lineNumber={lineNumber}
+            theme={theme}
+          />
         ))}
       </code>
     </div>

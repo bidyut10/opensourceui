@@ -101,7 +101,7 @@ const SERIES_META = [
   {
     id: "unique-users",
     label: "Unique users",
-    stroke: "#0891b2",
+    stroke: "#3982FE",
     strokeWidth: 2.25,
     shape: {
       earlyFloor: 0.16,
@@ -114,7 +114,7 @@ const SERIES_META = [
   {
     id: "avg-active",
     label: "Avg active users",
-    stroke: "#f59e0b",
+    stroke: "#10b981",
     strokeWidth: 2,
     dash: "5 4",
     shape: {
@@ -165,108 +165,140 @@ export function SponsorTrafficChart() {
     {
       meta: SERIES_META[1],
       values: dailyAvgActive,
-      total: `~${Math.round(dailyAvgActive.reduce((a, b) => a + b, 0) / daysLive).toLocaleString()}/d`,
+      total: siteConfig.stats.avgActiveUsers,
     },
   ];
 
+  const primaryPoints = polylinePoints(
+    dailyUniqueUsers,
+    chartMax,
+    width,
+    height,
+    pad,
+  );
+  const areaPath = `M ${pad},${height - pad} L ${primaryPoints
+    .split(" ")
+    .join(" L ")} L ${width - pad},${height - pad} Z`;
+
   return (
-    <figure className="rounded-2xl border border-neutral-100 bg-white p-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">
-            Launched {launchLabel}
-          </p>
-          <p className="mt-1 font-sans text-sm text-neutral-900">
-            <span className="font-medium">
-              ~{avgPageVisits.toLocaleString()}
-            </span>
-            <span className="text-neutral-500"> avg page visits / day</span>
-          </p>
-        </div>
-        <ul className="flex flex-wrap gap-x-3 gap-y-1">
-          {SERIES_META.map((s) => (
-            <li
-              key={s.id}
-              className="inline-flex items-center gap-1.5 font-sans text-[11px] text-neutral-600"
-            >
-              <span
-                className="inline-block h-0.5 w-3 rounded-full"
-                style={{ backgroundColor: s.stroke }}
-                aria-hidden
-              />
-              {s.label}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="mt-3 h-36 w-full"
-        role="img"
-        aria-label="Unique users and average active users growing after a quiet first two weeks"
-      >
-        {[0.33, 0.66].map((t) => {
-          const y = pad + (height - pad * 2) * t;
-          return (
-            <line
-              key={t}
-              x1={pad}
-              x2={width - pad}
-              y1={y}
-              y2={y}
-              stroke="rgb(245 245 245)"
-              strokeWidth="1"
-            />
-          );
-        })}
-        {(() => {
-          const earlyDays = Math.min(14, Math.floor(daysLive * 0.25));
-          const x =
-            pad + (earlyDays / Math.max(daysLive - 1, 1)) * (width - pad * 2);
-          return (
-            <line
-              x1={x}
-              x2={x}
-              y1={pad}
-              y2={height - pad}
-              stroke="rgb(229 229 229)"
-              strokeWidth="1"
-              strokeDasharray="3 3"
-            />
-          );
-        })()}
-        {series.map(({ meta, values }) => (
-          <polyline
-            key={meta.id}
-            points={polylinePoints(values, chartMax, width, height, pad)}
-            fill="none"
-            stroke={meta.stroke}
-            strokeWidth={meta.strokeWidth}
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            strokeDasharray={"dash" in meta ? meta.dash : undefined}
-          />
-        ))}
-      </svg>
-
-      <figcaption className="mt-3 grid grid-cols-2 gap-3 border-t border-neutral-100 pt-3">
-        {series.map(({ meta, total }) => (
-          <div key={meta.id}>
-            <p className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-neutral-400 uppercase">
-              <span
-                className="inline-block size-1.5 rounded-full"
-                style={{ backgroundColor: meta.stroke }}
-                aria-hidden
-              />
-              {meta.label}
+    <figure className="rounded-3xl bg-stone-100/70 p-2">
+      <div className="rounded-[18px] bg-white p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="font-sans text-xs text-stone-400">
+              Launched {launchLabel}
             </p>
-            <p className="mt-0.5 font-sans text-sm font-medium text-neutral-900">
-              {total}
+            <p className="mt-1 font-sans text-sm text-neutral-900">
+              <span className="font-medium tabular-nums">
+                ~{avgPageVisits.toLocaleString()}
+              </span>
+              <span className="text-neutral-500"> avg page visits / day</span>
             </p>
           </div>
-        ))}
-      </figcaption>
+          <ul className="flex flex-wrap gap-x-3.5 gap-y-1">
+            {SERIES_META.map((s) => (
+              <li
+                key={s.id}
+                className="inline-flex items-center gap-1.5 font-sans text-[11px] text-neutral-600"
+              >
+                <span
+                  className="inline-block h-0.5 w-3 rounded-full"
+                  style={{ backgroundColor: s.stroke }}
+                  aria-hidden
+                />
+                {s.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="mt-4 h-40 w-full"
+          role="img"
+          aria-label="Unique users and average active users growing after a quiet first two weeks"
+        >
+          <defs>
+            <linearGradient
+              id="sponsor-traffic-area"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+              <stop offset="0%" stopColor="#3982FE" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#3982FE" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0.33, 0.66].map((t) => {
+            const y = pad + (height - pad * 2) * t;
+            return (
+              <line
+                key={t}
+                x1={pad}
+                x2={width - pad}
+                y1={y}
+                y2={y}
+                stroke="rgb(245 245 245)"
+                strokeWidth="1"
+              />
+            );
+          })}
+          {(() => {
+            const earlyDays = Math.min(14, Math.floor(daysLive * 0.25));
+            const x =
+              pad + (earlyDays / Math.max(daysLive - 1, 1)) * (width - pad * 2);
+            return (
+              <line
+                x1={x}
+                x2={x}
+                y1={pad}
+                y2={height - pad}
+                stroke="rgb(229 229 229)"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+            );
+          })()}
+          <path d={areaPath} fill="url(#sponsor-traffic-area)" />
+          {series.map(({ meta, values }) => (
+            <polyline
+              key={meta.id}
+              points={polylinePoints(values, chartMax, width, height, pad)}
+              fill="none"
+              stroke={meta.stroke}
+              strokeWidth={meta.strokeWidth}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              strokeDasharray={"dash" in meta ? meta.dash : undefined}
+            />
+          ))}
+        </svg>
+
+        <figcaption className="mt-4 grid grid-cols-1 gap-2.5 rounded-xl bg-stone-50/90 p-3.5 md:grid-cols-3">
+          <div>
+            <p className="font-sans text-xs text-stone-400">Page views</p>
+            <p className="mt-0.5 font-sans text-sm font-medium text-neutral-900 tabular-nums">
+              {siteConfig.stats.pageViews}
+            </p>
+          </div>
+          {series.map(({ meta, total }) => (
+            <div key={meta.id}>
+              <p className="flex items-center gap-1.5 font-sans text-xs text-stone-400">
+                <span
+                  className="inline-block size-1.5 rounded-full"
+                  style={{ backgroundColor: meta.stroke }}
+                  aria-hidden
+                />
+                {meta.label}
+              </p>
+              <p className="mt-0.5 font-sans text-sm font-medium text-neutral-900 tabular-nums">
+                {total}
+              </p>
+            </div>
+          ))}
+        </figcaption>
+      </div>
     </figure>
   );
 }

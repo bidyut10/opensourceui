@@ -11,6 +11,9 @@
 /favicon.ico
   Cache-Control: public, max-age=86400
 
+/images/elements/opensourceui-banner.webp
+  Cache-Control: public, max-age=0, must-revalidate
+
 /*.webp
   Cache-Control: public, max-age=604800
 

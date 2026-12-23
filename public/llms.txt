@@ -33,7 +33,7 @@ People search for: free UI library, React UI library, Next.js UI library, free R
 
 ## Catalog size
 
-200+ copy-paste components across 30 categories (Audio, Buttons, Forms, Mockups, Widgets, and more).
+100+ copy-paste components across 30 categories (Audio, Buttons, Forms, Mockups, Widgets, and more).
 
 ## FAQ
 
@@ -94,7 +94,7 @@ Search components: https://opensourceui.in/components?q={query}
 - Next.js
 - TypeScript
 - Tailwind CSS v4
-- Lucide icons
+- Motion (`motion/react`) & custom SVG icons
 
 ## Author
 

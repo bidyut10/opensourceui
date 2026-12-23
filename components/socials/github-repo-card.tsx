@@ -1,11 +1,133 @@
 "use client";
 
-import { forwardRef, useState, type ComponentPropsWithoutRef } from "react";
+import {
+  forwardRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type SVGProps,
+} from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/cn";
-
 import { Github } from "@/icons/brands/github";
-import { Star } from "lucide-react";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+function MorphText({
+  text,
+  direction = 1,
+  reducedMotion,
+  className,
+}: {
+  text: string;
+  direction?: number;
+  reducedMotion: boolean;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "relative inline-grid items-center justify-items-center overflow-hidden",
+        className,
+      )}
+    >
+      <AnimatePresence mode="sync" initial={false}>
+        <motion.span
+          key={text}
+          initial={
+            reducedMotion
+              ? false
+              : { opacity: 0, y: direction >= 0 ? 5 : -5, filter: "blur(3px)" }
+          }
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={
+            reducedMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: direction >= 0 ? -5 : 5, filter: "blur(3px)" }
+          }
+          transition={{ duration: reducedMotion ? 0 : 0.22, ease: EASE_OUT }}
+          className="col-start-1 row-start-1 whitespace-nowrap"
+        >
+          {text}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+function StarDuotoneIcon({
+  active = false,
+  className,
+}: {
+  active?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path
+        d="M9 2.35L11.02 6.45L15.55 7.11L12.27 10.3L13.05 14.81L9 12.68L4.95 14.81L5.73 10.3L2.45 7.11L6.98 6.45L9 2.35Z"
+        fill="currentColor"
+        fillOpacity={active ? 1 : 0.14}
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinejoin="round"
+        className="transition-[fill-opacity] duration-250 ease-out"
+      />
+    </svg>
+  );
+}
+
+function ForkDuotoneIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <circle
+        cx="4.5"
+        cy="3.75"
+        r="1.6"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <circle
+        cx="11.5"
+        cy="3.75"
+        r="1.6"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <circle
+        cx="8"
+        cy="12.25"
+        r="1.6"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <path
+        d="M4.5 5.35V6.5C4.5 7.6 5.4 8.25 8 8.25C10.6 8.25 11.5 7.6 11.5 6.5V5.35M8 8.25V10.65"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export type GitHubRepoCardProps = Readonly<
   {
@@ -20,7 +142,7 @@ export type GitHubRepoCardProps = Readonly<
   } & ComponentPropsWithoutRef<"div">
 >;
 
-// Production-ready Git Hub Repo component — styled with Tailwind CSS.
+// Production-ready GitHub Repo component — styled with Tailwind CSS.
 export const GitHubRepoCard = forwardRef<HTMLDivElement, GitHubRepoCardProps>(
   (
     {
@@ -38,12 +160,13 @@ export const GitHubRepoCard = forwardRef<HTMLDivElement, GitHubRepoCardProps>(
     ref,
   ) => {
     const [starred, setStarred] = useState(false);
-    const [count, setCount] = useState(stars);
+    const reducedMotion = Boolean(useReducedMotion());
+
+    const count = stars + (starred ? 1 : 0);
 
     const toggleStar = () => {
       const next = !starred;
       setStarred(next);
-      setCount(next ? count + 1 : count - 1);
       onStar?.(next);
     };
 
@@ -52,36 +175,47 @@ export const GitHubRepoCard = forwardRef<HTMLDivElement, GitHubRepoCardProps>(
         ref={ref}
         data-slot="github-repo-card"
         className={cn(
-          "w-72 rounded-xl border border-neutral-100 bg-white p-4 font-sans shadow-lg",
+          "w-72 max-w-full rounded-[20px] bg-white p-4 font-sans select-none",
+          "shadow-[0_18px_42px_-16px_rgba(15,23,42,0.11),0_4px_12px_-3px_rgba(15,23,42,0.05),0_1px_2px_rgba(15,23,42,0.03)]",
           className,
         )}
         {...props}
       >
-        <div className="mb-2 flex items-start justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <Github size={16} className="shrink-0 text-neutral-800" />
-            <span className="truncate text-[13px] text-neutral-600">
-              <span className="font-semibold text-neutral-900">{owner}</span>
-              <span className="text-neutral-400"> / </span>
-              <span className="font-semibold text-neutral-900">{name}</span>
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Github size={16} className="shrink-0 text-neutral-900" />
+            <span className="truncate text-[13px] tracking-[-0.01em] text-neutral-500">
+              <span className="font-medium text-neutral-700">{owner}</span>
+              <span className="mx-0.5 text-neutral-300">/</span>
+              <span className="font-semibold text-neutral-950">{name}</span>
             </span>
           </div>
-          <span className="shrink-0 rounded-full border border-neutral-200 px-2 py-0.5 text-[9px] font-medium text-neutral-500">
+
+          <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-medium tracking-[0.01em] text-neutral-500">
             Public
           </span>
         </div>
 
-        <p className="mb-3 text-[12px] leading-relaxed text-neutral-600">
+        <p className="mb-4 text-[12.5px] leading-[1.55] text-neutral-600">
           {description}
         </p>
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3 text-[11px] text-neutral-500">
-            <span className="flex items-center gap-1">
-              <span className={cn("h-2.5 w-2.5 rounded-full", languageColor)} />
-              {language}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3.5 text-[11.5px] text-neutral-500">
+            <span className="flex items-center gap-1.5">
+              <span
+                className={cn(
+                  "h-2.5 w-2.5 shrink-0 rounded-full",
+                  languageColor,
+                )}
+              />
+              <span>{language}</span>
             </span>
-            <span>{forks} forks</span>
+
+            <span className="flex items-center gap-1 text-neutral-500 tabular-nums">
+              <ForkDuotoneIcon className="h-3.5 w-3.5 text-neutral-400" />
+              <span>{forks.toLocaleString()}</span>
+            </span>
           </div>
 
           <button
@@ -90,17 +224,27 @@ export const GitHubRepoCard = forwardRef<HTMLDivElement, GitHubRepoCardProps>(
             aria-pressed={starred}
             data-slot="github-repo-card-star"
             className={cn(
-              "flex cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors",
+              "inline-flex min-w-[74px] cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-2.5 py-1.5 text-[11.5px] font-medium transition-[background-color,color,opacity] duration-200 focus-visible:outline-none active:opacity-80",
               starred
-                ? "bg-amber-50 text-amber-700"
-                : "bg-neutral-50 text-neutral-700",
+                ? "bg-amber-500/[0.12] text-amber-700"
+                : "bg-neutral-100/90 text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950",
             )}
           >
-            <Star
-              size={12}
-              className={starred ? "fill-amber-500 text-amber-500" : ""}
+            <span
+              className={cn(
+                "flex shrink-0 items-center justify-center transition-colors duration-200",
+                starred ? "text-amber-500" : "text-neutral-500",
+              )}
+            >
+              <StarDuotoneIcon active={starred} className="h-3.5 w-3.5" />
+            </span>
+
+            <MorphText
+              text={count.toLocaleString()}
+              direction={starred ? 1 : -1}
+              reducedMotion={reducedMotion}
+              className="tabular-nums"
             />
-            {count.toLocaleString()}
           </button>
         </div>
       </div>

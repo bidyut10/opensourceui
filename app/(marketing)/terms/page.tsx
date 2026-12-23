@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
-import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { CopyEmail } from "@/components/contact/copy-email";
@@ -24,18 +22,20 @@ export default function TermsPage() {
         <article className="w-full max-w-xl">
           <MarketingSiteNav />
 
-          <MarketingGoBack>
-            <h1 className="font-serif text-3xl text-neutral-900">
+          <div className="mt-20">
+            <h1 className="font-sans text-xl leading-[1.2] font-normal tracking-tighter text-stone-900 md:text-2xl">
               Terms of Use
             </h1>
             <p className="mt-2 text-sm text-neutral-500">
-              Last updated: September 2026
+              Last updated: December 2026
             </p>
-          </MarketingGoBack>
+          </div>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700">
             <section>
-              <h2 className="font-semibold text-neutral-900">1. Overview</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                1. Overview
+              </h2>
               <p className="mt-2">
                 These Terms govern your use of {displayName} ({url}) and any
                 paid sponsorship or placement purchased through our site
@@ -44,38 +44,57 @@ export default function TermsPage() {
                 do not use the site or purchase a placement.
               </p>
               <p className="mt-2">
-                {`${displayName} is an open-source component library and marketing site operated by ${author.name}.`}{" "}
-                These Terms protect the project, visitors, and the maintainer
-                from misuse, fraud, and harmful content.
+                {`${displayName} is a source-available UI component library and website operated by ${author.name}.`}{" "}
+                These Terms protect the project, intellectual property,
+                visitors, and the maintainer from misuse, unauthorized
+                commercial exploitation, fraud, and harmful content.
               </p>
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
-                2. The site &amp; components
+              <h2 className="font-medium tracking-tight text-stone-900">
+                2. Intellectual property, license &amp; components
               </h2>
               <p className="mt-2">
-                Components and code on {`${displayName} are offered under the `}
-                <a
-                  href={siteConfig.license.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                All original component code, website design, layout,
+                documentation, graphics, and {displayName} branding are owned by{" "}
+                {author.name} ({displayName}). Individual components on{" "}
+                {displayName} are offered under the{" "}
+                <Link
+                  href="/license"
                   className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
                 >
-                  {`${siteConfig.license.name} License`}
-                </a>{" "}
-                unless a file says otherwise. You are responsible for how you
-                use copied code in your own projects.
+                  OpenSourceUI Personal &amp; Non-Commercial License
+                </Link>{" "}
+                unless a file states otherwise.
               </p>
               <p className="mt-2">
-                The site is provided “as is.” We do not guarantee uninterrupted
-                availability, specific traffic numbers, or that any sponsorship
-                will produce sales or leads.
+                Free usage is limited to personal, learning, portfolio, and
+                non-commercial hobby projects with visible attribution to{" "}
+                {displayName} ({url}). Unauthorized copying, full-collection
+                redistribution, rebranding, or commercial, client, company, and
+                SaaS exploitation without separate written permission is
+                prohibited and may constitute breach of license and copyright
+                infringement. See{" "}
+                <Link
+                  href="/dmca"
+                  className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
+                >
+                  Copyright &amp; DMCA
+                </Link>
+                .
+              </p>
+              <p className="mt-2">
+                Third-party libraries, tools, and services linked from this site
+                remain subject to their own terms and licenses. The site is
+                provided “as is” without warranties, and we do not guarantee
+                uninterrupted availability, specific traffic numbers, or that
+                any sponsorship will produce sales or leads.
               </p>
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 3. Sponsorships
               </h2>
               <p className="mt-2">
@@ -99,7 +118,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 4. Prohibited content &amp; destinations
               </h2>
               <p className="mt-2">
@@ -139,7 +158,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 5. Review &amp; verification
               </h2>
               <p className="mt-2">
@@ -157,7 +176,9 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">6. Refunds</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                6. Refunds
+              </h2>
               <p className="mt-2">
                 <span className="font-medium text-neutral-900">
                   Policy violations are non-refundable.
@@ -181,7 +202,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 7. Your promises
               </h2>
               <p className="mt-2">You represent that:</p>
@@ -202,7 +223,9 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">8. Our rights</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                8. Our rights
+              </h2>
               <p className="mt-2">
                 We may change sponsorship prices, inventory, or placement
                 designs. We may update these Terms; continued use or renewal
@@ -217,7 +240,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 9. Limitation of liability
               </h2>
               <p className="mt-2">
@@ -229,7 +252,9 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">10. Contact</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                10. Contact
+              </h2>
               <p className="mt-2">
                 Questions about these Terms or sponsorships: <CopyEmail />. See
                 also our{" "}
@@ -252,6 +277,24 @@ export default function TermsPage() {
 
           <div className="mt-10 mb-8 flex flex-wrap gap-4">
             <Link
+              href="/license"
+              className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
+            >
+              License
+            </Link>
+            <Link
+              href="/dmca"
+              className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
+            >
+              Copyright &amp; DMCA
+            </Link>
+            <Link
+              href="/privacy"
+              className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
+            >
+              Privacy
+            </Link>
+            <Link
               href={sponsorship.path}
               className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
             >
@@ -262,12 +305,6 @@ export default function TermsPage() {
               className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
             >
               About
-            </Link>
-            <Link
-              href="/privacy"
-              className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
-            >
-              Privacy
             </Link>
           </div>
 
@@ -280,8 +317,6 @@ export default function TermsPage() {
           </div>
         </article>
       </div>
-
-      <FooterSkyline className="mt-auto" />
     </div>
   );
 }

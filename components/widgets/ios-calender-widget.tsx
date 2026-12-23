@@ -54,15 +54,15 @@ export const IosCalenderWidget = forwardRef<
             {weekday}
           </p>
 
-          <div className="mt-auto flex items-baseline gap-1.5">
+          <div className="mt-auto flex min-w-0 items-baseline gap-1.5">
             <p
               key={day}
-              className="text-7xl leading-none font-medium tracking-tighter text-black tabular-nums opacity-100 transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] starting:translate-y-1 starting:opacity-0"
+              className="shrink-0 text-[58px] leading-none font-medium tracking-tighter text-black tabular-nums opacity-100 transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] starting:translate-y-1 starting:opacity-0"
             >
               {day}
             </p>
             <p
-              className="pb-1 text-[17px] leading-none font-normal tracking-[-0.01em]"
+              className="min-w-0 truncate pb-1 text-[13.5px] leading-none font-normal tracking-[-0.01em]"
               style={{ color: IOS_LABEL }}
             >
               {month}

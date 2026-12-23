@@ -1,24 +1,24 @@
 import { Github } from "@/icons/brands/github";
-import { cn } from "@/lib/cn";
+import { Sentry } from "@/icons/brands/sentry";
+import { Vercel } from "@/icons/brands/vercel";
 import { siteConfig } from "@/lib/site";
 
 const DEMO_BRAND = "Your brand";
 const DEMO_LINE = "Short product line goes here";
-const DEMO_DOMAIN = "yoursite.com";
 
 /** Placement previews — demo-only labels, nothing clickable. */
 export function SponsorPlacementPreviews() {
   return (
     <div className="mt-10 space-y-8">
       <div>
-        <p className="font-sans text-sm font-semibold text-neutral-900">
+        <p className="font-sans text-sm font-semibold text-stone-900">
           Silver · GitHub README
         </p>
-        <p className="mt-1 text-sm tracking-tight text-neutral-500">
+        <p className="mt-1 text-sm tracking-tight text-stone-500">
           Your name in the repo sponsors list.
         </p>
-        <div className="mt-4 overflow-hidden rounded-2xl border border-neutral-100 bg-[#0d1117]">
-          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+        <div className="mt-4 overflow-hidden rounded-2xl bg-[#0d1117]">
+          <div className="flex items-center gap-2 bg-white/[0.04] px-4 py-2.5">
             <Github size={14} className="text-neutral-400" aria-hidden />
             <span className="font-mono text-[11px] text-neutral-400">
               {siteConfig.name}/opensourceui · README.md
@@ -39,76 +39,71 @@ export function SponsorPlacementPreviews() {
       </div>
 
       <div>
-        <p className="font-sans text-sm font-semibold text-neutral-900">
-          Gold · Homepage Sponsors
+        <p className="font-sans text-sm font-semibold text-stone-900">
+          Gold · Homepage &amp; Components Bar
         </p>
-        <p className="mt-1 text-sm tracking-tight text-neutral-500">
-          Same row style as Resources &amp; Sponsors on the homepage — plus
-          Silver.
+        <p className="mt-1 text-sm tracking-tight text-stone-500">
+          Your logo chip beside Vercel &amp; Sentry in the hero and components
+          top bar — plus Silver.
         </p>
-        <ul className="mt-4 flex flex-col gap-2.5 rounded-2xl border border-neutral-100 bg-white p-4">
-          <li className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-dashed border-neutral-300">
-              <span className="font-sans text-[10px] text-neutral-400">+</span>
-            </div>
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <p className="min-w-0 flex-1 truncate font-sans text-sm leading-snug">
-                <span className="font-semibold text-neutral-400">
-                  {DEMO_BRAND}
-                </span>
-                <span className="text-neutral-300"> / </span>
-                <span className="text-neutral-400">{DEMO_LINE}</span>
-              </p>
-              <span className="shrink-0 font-mono text-sm text-neutral-300">
-                {DEMO_DOMAIN}
-              </span>
-            </div>
-          </li>
-        </ul>
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 rounded-2xl bg-stone-100/65 p-4">
+          <span className="text-xs tracking-tight text-stone-400">
+            Sponsored by
+          </span>
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-medium tracking-tight text-stone-800">
+            <Vercel size={12} aria-hidden />
+            Vercel
+          </span>
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-medium tracking-tight text-stone-800">
+            <Sentry size={14} aria-hidden />
+            Sentry
+          </span>
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-linear-to-r from-[#3982FE] to-[#0026ff] px-3 text-[13px] font-medium tracking-tight text-white">
+            <span className="size-2 rounded-full bg-white/85" aria-hidden />
+            {DEMO_BRAND}
+          </span>
+        </div>
       </div>
 
       <div>
-        <p className="font-sans text-sm font-semibold text-neutral-900">
-          Platinum · Docs sidebar
+        <p className="font-sans text-sm font-semibold text-stone-900">
+          Platinum · Docs Sidebar
         </p>
-        <p className="mt-1 text-sm tracking-tight text-neutral-500">
-          Sticky card beside the component TOC — plus Gold and Silver.
+        <p className="mt-1 text-sm tracking-tight text-stone-500">
+          Featured inside the collapsible components sidebar across every
+          component page — plus Gold and Silver.
         </p>
-        <div className="mt-4 flex overflow-hidden rounded-2xl border border-neutral-100 bg-white">
-          <div className="hidden w-24 shrink-0 border-r border-neutral-100 bg-neutral-50 p-3 md:block">
-            <p className="font-mono text-[9px] tracking-widest text-neutral-400 uppercase">
-              On this page
-            </p>
-            <div className="mt-2 space-y-1.5">
-              <div className="h-1.5 w-14 rounded-full bg-neutral-200" />
-              <div className="h-1.5 w-10 rounded-full bg-neutral-200" />
-              <div className="h-1.5 w-12 rounded-full bg-neutral-200" />
+        <div className="mt-4 flex overflow-hidden rounded-2xl bg-stone-100/65 p-2">
+          <div className="flex w-52 shrink-0 flex-col justify-between rounded-xl bg-stone-50 p-3">
+            <div className="space-y-2">
+              <div className="h-6 w-full rounded-lg bg-white" />
+              <div className="space-y-1.5 pt-1">
+                <div className="h-2 w-20 rounded-full bg-stone-200/80" />
+                <div className="h-2 w-28 rounded-full bg-stone-200/60" />
+                <div className="h-2 w-24 rounded-full bg-stone-200/60" />
+              </div>
             </div>
-          </div>
-          <div className="min-w-0 flex-1 p-3">
-            <div
-              className={cn(
-                "rounded-lg border-2 border-neutral-900 bg-neutral-900 p-3 text-white",
-              )}
-            >
+
+            <div className="mt-4 rounded-xl bg-white p-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[9px] tracking-[0.12em] text-neutral-400 uppercase">
-                  Platinum slot
+                <span className="font-sans text-[10px] font-medium text-stone-400">
+                  Sponsor
                 </span>
-                <span className="rounded-sm bg-rose-500 px-1.5 py-px font-sans text-[8px] font-medium tracking-wide uppercase">
-                  Demo
+                <span className="rounded-full bg-linear-to-r from-[#3982FE] to-[#0026ff] px-2 py-px font-sans text-[9px] font-medium text-white">
+                  Platinum
                 </span>
               </div>
-              <p className="mt-2 font-serif text-base leading-snug">
+              <p className="mt-1.5 font-sans text-xs font-semibold tracking-tight text-stone-900">
                 {DEMO_BRAND}
               </p>
-              <p className="mt-1 font-sans text-[11px] leading-relaxed text-neutral-400">
+              <p className="mt-0.5 font-sans text-[11px] leading-snug text-stone-500">
                 {DEMO_LINE}
               </p>
-              <span className="mt-3 inline-flex w-full items-center justify-center rounded-md bg-white px-2 py-1.5 font-sans text-[11px] font-semibold text-neutral-900">
-                Your CTA
-              </span>
             </div>
+          </div>
+
+          <div className="hidden min-w-0 flex-1 items-center justify-center rounded-xl bg-white p-6 md:flex">
+            <div className="h-24 w-40 rounded-xl bg-stone-50" />
           </div>
         </div>
       </div>

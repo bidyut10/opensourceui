@@ -6,26 +6,28 @@ This file is for **developers and coding agents** working in this repository —
 
 ## Stack
 
-| Layer       | Choice                                                          |
-| ----------- | --------------------------------------------------------------- |
-| Framework   | Next.js 16 (App Router), static export (`output: "export"`)     |
-| UI          | React 19, TypeScript, Tailwind CSS v4                           |
-| Class merge | `cn()` from `lib/cn.ts` (`clsx` + `tailwind-merge`)             |
-| Icons       | `icons/` (hand-written SVG) + `lucide-react` in many components |
-| Analytics   | PostHog (optional — no key = no tracking)                       |
-| Deploy      | Vercel or Cloudflare Pages (`out/`)                             |
+| Layer       | Choice                                                      |
+| ----------- | ----------------------------------------------------------- |
+| Framework   | Next.js 16 (App Router), static export (`output: "export"`) |
+| UI          | React 19, TypeScript, Tailwind CSS v4                       |
+| Class merge | `cn()` from `lib/cn.ts` (`clsx` + `tailwind-merge`)         |
+| Icons       | `icons/` (hand-written & dual-tone SVG icons)               |
+| Motion      | `motion` (`motion/react`) for interactive animations        |
+| Analytics   | PostHog (optional — no key = no tracking)                   |
+| Deploy      | Vercel or Cloudflare Pages (`out/`)                         |
 
 ## Repository layout
 
 ```
 app/
   (marketing)/          Homepage + about, contact, careers, sponsor, privacy, terms
-  (docs)/components/    Docs (/components, /components/category/[slug], /components/[slug])
+  (docs)/components/    Docs (/components, /components/[slug])
+  templates/            Templates (/templates, /templates/[slug])
   layout.tsx            Root fonts, SEO
   error.tsx, not-found.tsx, loading.tsx
   sitemap.ts, robots.ts, manifest.ts
 
-components/             Copy-paste library (200+ showcase entries, 30 categories)
+components/             Copy-paste library (100+ showcase entries)
   audio/, buttons/, calender/, docks/, dropdowns/, forms/, gallery/,
   inputs/, loaders/, mockups/, notifications/, socials/, table/,
   text/, travel/, underlines/, widgets/, wallet/, …
@@ -77,14 +79,14 @@ There is no npm package. Users copy files from `components/` into their own Next
 **Usually required:**
 
 1. The component file from `components/<category>/<name>.tsx`
-2. `lib/cn.ts` + `npm install clsx tailwind-merge`
+2. `lib/cn.ts` + `npm install clsx tailwind-merge motion`
 3. Any `@/icons/...` imports — copy matching files from `icons/`
 4. Keep `"use client"` when present
 
 **Component file rules:**
 
 - Self-contained — types, hooks, helpers in the same file
-- Allowed imports: `@/lib/cn`, `next/link`, `next/image`, `lucide-react`, `@/icons/...`
+- Allowed imports: `@/lib/cn`, `next/link`, `next/image`, `motion/react`, `@/icons/...`
 - `forwardRef` for interactive elements; props extend native HTML types
 - Tailwind utilities only — no `<style>`, no inline `style={{}}` in components
 - Responsive: base + `md:` only — never `sm:`
@@ -152,6 +154,4 @@ More icons: [nexticons.in](https://nexticons.in)
 
 ## Numbers (keep in sync when adding components)
 
-- **207** showcase slugs (~200+ in marketing copy)
-- **30** docs categories (from showcase folder segments)
-- **205** unique component files (some slugs share one file, e.g. analog clocks)
+- **100+** showcase components (currently **95** component files in `showcase.tsx`)

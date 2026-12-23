@@ -1,6 +1,6 @@
 # Contributing to Opensource UI
 
-Thanks for helping improve [opensourceui.in](https://opensourceui.in). This project is a free, MIT-licensed copy-paste React / Next.js component library (Tailwind CSS v4).
+Thanks for helping improve [opensourceui.in](https://opensourceui.in). This project is a source-available React / Next.js component library (Tailwind CSS v4) distributed under the [OpenSourceUI Personal & Non-Commercial License](./LICENSE).
 
 ## Code of Conduct
 
@@ -110,6 +110,10 @@ c(
 
 4. Update `skills/opensource-ui/references/source_inventory.txt` (and `catalog.md` when useful).
 5. Run `npm run check:showcase`, `npm run lint`, and `npm run build` before opening a PR.
+
+## Contributor ownership & licensing
+
+By submitting a pull request or code contribution, you confirm that the contribution is your original work (or that you hold the rights to submit it) and that you grant OpenSourceUI permission to include, modify, and distribute it under the repository's [LICENSE](./LICENSE) and future licensing terms. Do not submit third-party code without compatible rights. _(Note: before accepting external commercial-grade contributions, consider having an IP lawyer review a formal Contributor License Agreement.)_
 
 ## Pull request guidelines
 

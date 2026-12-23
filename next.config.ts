@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
   },
 
   skipTrailingSlashRedirect: true,
+
+  experimental: {
+    optimizePackageImports: ["motion", "motion/react"],
+  },
 };
 
 // Dev-only PostHog proxy (/ingest). Production: Vercel uses vercel.json rewrites;
@@ -97,8 +101,11 @@ const configuredNextConfig =
         sourcemaps: {
           enabled: true,
           deleteAfterUpload: true,
+          failOnError: false,
         },
       })
     : sentryConfig;
 
-export default configuredNextConfig;
+export default process.env.NODE_ENV === "production"
+  ? configuredNextConfig
+  : nextConfig;

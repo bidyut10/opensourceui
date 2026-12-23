@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
 import { Heading } from "@/app/(marketing)/_components/heading";
-import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { Paragraph } from "@/app/(marketing)/_components/paragraph";
 import { PolarCheckoutButton } from "@/app/(marketing)/_components/polar-checkout-button";
@@ -16,6 +13,7 @@ import { Sentry } from "@/icons/brands/sentry";
 import { Vercel } from "@/icons/brands/vercel";
 import { cn } from "@/lib/cn";
 import { getPolarCheckoutUrl } from "@/lib/polar";
+import { withReferralParams } from "@/lib/referral";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig, type PolarCheckoutKey } from "@/lib/site";
 
@@ -39,27 +37,27 @@ export default function SponsorPage() {
 
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col overflow-x-hidden selection:bg-neutral-800 selection:text-white">
-      <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-6 px-3 pt-4 md:px-4">
-        <div className="w-full max-w-xl px-4 md:px-0">
+      <div className="flex w-full min-w-0 flex-1 flex-col items-center px-4 pt-4 pb-20 md:px-6">
+        <div className="w-full max-w-xl">
           <MarketingSiteNav />
 
-          <MarketingGoBack>
+          <div className="mt-20">
             <Heading>Become a sponsor</Heading>
             <Paragraph>
               Pick a tier, pay on Polar, send your brand assets. We place you on
               GitHub, the homepage, and — for Platinum — the docs sidebar.{" "}
               {rateLabel}.
             </Paragraph>
-          </MarketingGoBack>
+          </div>
 
           <Suspense fallback={null}>
-            <div className="mt-8">
+            <div className="mt-6">
               <SponsorPaymentSuccess />
             </div>
           </Suspense>
         </div>
 
-        <div className="mt-10 w-full max-w-5xl px-4 md:px-0">
+        <div className="mt-10 w-full max-w-5xl">
           <div className="grid w-full grid-cols-1 gap-5 pt-2 md:grid-cols-3 md:items-stretch md:gap-6 md:pt-4">
             {tiers.map((tier) => {
               const checkoutUrl = getPolarCheckoutUrl(
@@ -81,78 +79,41 @@ export default function SponsorPage() {
                         : "md:order-3",
                   )}
                 >
-                  {isPlatinum ? (
-                    <div className="pointer-events-none absolute -top-1 right-4 z-20 flex flex-col items-center md:right-5">
-                      <span
-                        aria-hidden="true"
-                        className="h-3.5 w-px bg-neutral-300"
-                      />
-                      <span className="relative -rotate-2 border border-neutral-200 bg-white px-2.5 py-2 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.2)]">
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-1.5 left-1.5 size-1 rounded-full bg-rose-500"
-                        />
-                        <span className="block pl-2.5 font-mono text-[9px] leading-none tracking-[0.18em] text-neutral-800 uppercase">
-                          Recommended
-                        </span>
-                        <span className="mt-1 block pl-2.5 font-serif text-[11px] leading-none text-neutral-500 italic">
-                          full reach
-                        </span>
-                      </span>
-                    </div>
-                  ) : null}
-
                   <article
                     className={cn(
-                      "flex h-full flex-col overflow-hidden rounded-2xl border bg-white",
+                      "flex h-full flex-col rounded-3xl p-1.5 transition-all",
                       isPlatinum
-                        ? "border-neutral-200 bg-neutral-50/40 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.18)]"
-                        : "border-neutral-100",
+                        ? "bg-stone-100/90 shadow-[0_20px_48px_-20px_rgba(24,24,27,0.14),0_2px_8px_rgba(24,24,27,0.03)]"
+                        : "bg-stone-100/65",
                     )}
                   >
-                    <div className="relative h-32 shrink-0 overflow-hidden md:h-36">
-                      <Image
-                        src={tier.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className={cn(
-                          "object-cover",
-                          isPlatinum ? "opacity-80" : "opacity-45",
-                        )}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className={cn(
-                          "absolute inset-0",
-                          isPlatinum
-                            ? "bg-[linear-gradient(to_bottom,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.7)_55%,#fff_100%)]"
-                            : "bg-[linear-gradient(to_bottom,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.88)_55%,#fff_100%)]",
-                        )}
-                      />
-                    </div>
-
-                    <div className="relative flex flex-1 flex-col px-5 pt-1 pb-5 md:px-5 md:pb-5">
-                      <div className="min-w-0">
-                        <p className="font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">
+                    <div className="flex flex-1 flex-col rounded-[18px] bg-white p-6">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-sans text-xs font-medium tracking-tight text-stone-400">
                           {tier.summary}
                         </p>
-                        <h2 className="mt-1 font-serif text-2xl text-balance text-neutral-900">
-                          {tier.name}
-                        </h2>
+                        {isPlatinum ? (
+                          <span className="rounded-full bg-linear-to-r from-[#3982FE] to-[#0026ff] px-2.5 py-0.5 font-sans text-[11px] font-medium text-white">
+                            Recommended
+                          </span>
+                        ) : null}
                       </div>
 
-                      <p className="mt-4">
-                        <span className="font-sans text-2xl font-medium tracking-tight text-neutral-900">
+                      <h2 className="mt-2 font-sans text-2xl font-light tracking-tighter text-balance text-stone-900">
+                        {tier.name}
+                      </h2>
+
+                      <p className="mt-4 flex items-baseline gap-1">
+                        <span className="font-sans text-3xl font-light tracking-tighter text-stone-900 tabular-nums">
                           {formatMoney(tier.priceMonthly)}
                         </span>
-                        <span className="text-sm text-neutral-500"> / mo</span>
+                        <span className="text-sm text-stone-500">/ mo</span>
                       </p>
 
                       <p
                         className={cn(
                           "mt-3 min-h-11 text-sm leading-snug text-pretty",
-                          isPlatinum ? "text-neutral-600" : "text-neutral-500",
+                          isPlatinum ? "text-stone-600" : "text-stone-500",
                         )}
                       >
                         {isPlatinum
@@ -164,10 +125,10 @@ export default function SponsorPage() {
 
                       <ul
                         className={cn(
-                          "mt-4 space-y-2 text-sm leading-snug",
+                          "mt-5 space-y-2.5 rounded-xl bg-stone-50/90 p-4 text-sm leading-snug",
                           isPlatinum
-                            ? "font-medium text-neutral-800"
-                            : "text-neutral-500",
+                            ? "font-medium text-stone-800"
+                            : "text-stone-600",
                         )}
                       >
                         {tier.includes.map((item) => (
@@ -176,9 +137,7 @@ export default function SponsorPage() {
                               aria-hidden="true"
                               className={cn(
                                 "mt-2 size-1.5 shrink-0 rounded-full",
-                                isPlatinum
-                                  ? "bg-neutral-900"
-                                  : "bg-neutral-300",
+                                isPlatinum ? "bg-[#3982FE]" : "bg-stone-300",
                               )}
                             />
                             <span>{item}</span>
@@ -190,11 +149,7 @@ export default function SponsorPage() {
                         <PolarCheckoutButton
                           href={checkoutUrl}
                           theme={isPlatinum ? "dark" : "light"}
-                          className={
-                            isPlatinum
-                              ? "bg-neutral-900 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800"
-                              : "border border-neutral-200 bg-neutral-50 py-2.5 text-sm text-neutral-600 hover:border-neutral-300 hover:bg-white"
-                          }
+                          variant={isPlatinum ? "secondary" : "outline"}
                         >
                           {isPlatinum ? "Get Platinum" : "Choose plan"}
                         </PolarCheckoutButton>
@@ -219,17 +174,17 @@ export default function SponsorPage() {
           </p>
         </div>
 
-        <div className="mt-36 w-full max-w-xl px-4 md:px-0">
+        <div className="mt-20 w-full max-w-xl md:mt-24">
           <Heading>What you get from this audience</Heading>
           <Paragraph>
-            {`Launched ${launchLabel} — ${siteConfig.stats.pageViews} visits and ${siteConfig.stats.visitors} unique users since. More views means more people learn your name.`}
+            {`Launched ${launchLabel} — ${siteConfig.stats.pageViews} page views, ${siteConfig.stats.visitors} unique users, and ${siteConfig.stats.avgActiveUsers} average active users. More views means more people learn your name.`}
           </Paragraph>
-          <div className="mt-10">
+          <div className="mt-8">
             <SponsorTrafficChart />
           </div>
         </div>
 
-        <div className="mt-36 w-full max-w-xl px-4 md:px-0">
+        <div className="mt-20 w-full max-w-xl md:mt-24">
           <Heading>How your brand appears</Heading>
           <Paragraph>
             Each tier shows up in a different place. Gold adds the homepage row;
@@ -238,38 +193,41 @@ export default function SponsorPage() {
           <SponsorPlacementPreviews />
         </div>
 
-        <div className="mt-36 w-full max-w-xl px-4 md:px-0">
+        <div className="mt-20 w-full max-w-xl md:mt-24">
           <Heading>Open-source program sponsors</Heading>
           <Paragraph>
             Product credits that keep the site running. These are not the paid
             placements above.
           </Paragraph>
 
-          <ul className="mt-8 divide-y divide-neutral-100 border-y border-neutral-100">
+          <ul className="mt-7 space-y-3">
             <li>
               <a
-                href="https://vercel.com/open-source-program"
+                href={withReferralParams(
+                  "https://vercel.com/open-source-program",
+                  { medium: "sponsor", campaign: "sponsor_page" },
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 py-5 transition-colors"
+                className="group flex items-start gap-3.5 rounded-2xl bg-stone-100/65 p-4 transition-colors hover:bg-stone-100"
               >
-                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-neutral-100 bg-neutral-50 text-neutral-900">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-stone-900">
                   <Vercel size={16} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="font-sans text-sm font-semibold text-neutral-900 group-hover:text-neutral-700">
+                    <span className="font-sans text-sm font-semibold text-stone-900 group-hover:text-stone-700">
                       Vercel
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">
+                    <span className="font-sans text-xs text-stone-400">
                       OSS program
                     </span>
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-neutral-500">
+                  <span className="mt-1 block text-sm leading-relaxed text-stone-500">
                     Hosts opensourceui.in through the Vercel Open Source
                     Program.
                   </span>
-                  <span className="mt-2 inline-block font-mono text-xs text-neutral-400 underline decoration-neutral-200 underline-offset-2 group-hover:text-neutral-600 group-hover:decoration-neutral-400">
+                  <span className="mt-2 inline-block font-mono text-xs text-stone-400 underline decoration-stone-200 underline-offset-2 group-hover:text-stone-600 group-hover:decoration-stone-400">
                     vercel.com/open-source-program
                   </span>
                 </span>
@@ -277,27 +235,30 @@ export default function SponsorPage() {
             </li>
             <li>
               <a
-                href="https://sentry.io/for/open-source/"
+                href={withReferralParams("https://sentry.io/for/open-source/", {
+                  medium: "sponsor",
+                  campaign: "sponsor_page",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 py-5 transition-colors"
+                className="group flex items-start gap-3.5 rounded-2xl bg-stone-100/65 p-4 transition-colors hover:bg-stone-100"
               >
-                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-neutral-100 bg-neutral-50 text-neutral-900">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-stone-900">
                   <Sentry size={18} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="font-sans text-sm font-semibold text-neutral-900 group-hover:text-neutral-700">
+                    <span className="font-sans text-sm font-semibold text-stone-900 group-hover:text-stone-700">
                       Sentry
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">
+                    <span className="font-sans text-xs text-stone-400">
                       OSS program
                     </span>
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-neutral-500">
+                  <span className="mt-1 block text-sm leading-relaxed text-stone-500">
                     Error monitoring so production bugs get caught and fixed.
                   </span>
-                  <span className="mt-2 inline-block font-mono text-xs text-neutral-400 underline decoration-neutral-200 underline-offset-2 group-hover:text-neutral-600 group-hover:decoration-neutral-400">
+                  <span className="mt-2 inline-block font-mono text-xs text-stone-400 underline decoration-stone-200 underline-offset-2 group-hover:text-stone-600 group-hover:decoration-stone-400">
                     sentry.io/for/open-source
                   </span>
                 </span>
@@ -306,7 +267,7 @@ export default function SponsorPage() {
           </ul>
         </div>
 
-        <div className="mt-36 mb-8 w-full max-w-xl px-4 md:px-0">
+        <div className="mt-20 w-full max-w-xl md:mt-24">
           <Heading>After payment</Heading>
           <Paragraph>
             Polar sends you back here. A success panel asks for the assets for
@@ -322,8 +283,6 @@ export default function SponsorPage() {
           </Paragraph>
         </div>
       </div>
-
-      <FooterSkyline className="mt-auto" />
     </div>
   );
 }

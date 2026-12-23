@@ -5,7 +5,6 @@ import {
 } from "react";
 
 import { cn } from "@/lib/cn";
-import { Bookmark } from "lucide-react";
 
 export type NotepadCardProps = Readonly<
   {
@@ -46,7 +45,24 @@ export const NotepadCard = forwardRef<HTMLDivElement, NotepadCardProps>(
           data-slot="notepad-card-bookmark"
           className="absolute top-3 right-3 text-[#a39e76]"
         >
-          {bookmarkIcon ?? <Bookmark size={16} />}
+          {bookmarkIcon ?? (
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
+            >
+              <path
+                d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5v16l-5.5-3.4-5.5 3.4v-16Z"
+                fill="currentColor"
+                fillOpacity={0.18}
+                stroke="currentColor"
+                strokeWidth={1.85}
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
         </div>
 
         {/* Note title */}

@@ -1,21 +1,56 @@
-MIT License
+OpenSourceUI Personal & Non-Commercial License
+Version 1.0 — Effective December 2026
 
-Copyright (c) 2026 Bidyut Kundu
+Copyright (c) 2026 Bidyut Kundu (OpenSourceUI)
+Website: https://opensourceui.in
+Contact: bidyut.kundu.dev@gmail.com | https://opensourceui.in/contact
+Legal Entity / Service Address: [INSERT LEGAL ENTITY NAME AND PHYSICAL ADDRESS]
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+IMPORTANT NOTICE:
+This is a custom source-available license. It is NOT an Open Source Initiative (OSI)-approved open-source license.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Ownership
+All original materials in the OpenSourceUI repository and website—including component source code, website design and layout, documentation, written content, original illustrations and graphics, and OpenSourceUI branding and logos ("Original Materials")—are owned by Bidyut Kundu ("Licensor") and protected by copyright and applicable intellectual property laws.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Permitted Uses (Free Personal & Non-Commercial Use)
+Subject to full compliance with Section 3 (Mandatory Attribution) and Section 4 (Restrictions), Licensor grants you a revocable, non-exclusive, non-transferable, non-sublicensable license to:
+(a) Use individual components in personal projects;
+(b) Use individual components for learning and experimentation;
+(c) Use individual components in personal portfolio projects;
+(d) Use individual components in non-commercial hobby projects; and
+(e) Copy and modify individual components solely for use within permitted projects listed in (a)–(d).
+
+3. Mandatory Attribution
+Every permitted project that uses any OpenSourceUI component or material MUST provide clear, visible attribution to OpenSourceUI:
+- Attribution must name "OpenSourceUI".
+- Attribution must include the URL: https://opensourceui.in
+- Attribution must be visible in the project's README, credits, or acknowledgement section.
+
+4. Prohibited Uses Without Separate Written Permission
+You may NOT use, copy, modify, or distribute OpenSourceUI Original Materials for any of the following without obtaining separate prior written permission from Licensor:
+(a) Paid products and applications;
+(b) SaaS products or subscription services;
+(c) Company projects and internal business tools;
+(d) Employer-related development (including work performed as an employee or contractor for a business);
+(e) Client and freelance projects;
+(f) Commercial websites or business marketing sites;
+(g) Monetized applications or websites (including ad-supported or revenue-generating sites);
+(h) Paid templates, UI kits, or component collections;
+(i) Redistributing the complete repository or component collection (whether free or paid);
+(j) Creating competing UI libraries, component registries, or marketplaces using OpenSourceUI materials; or
+(k) Rebranding or claiming ownership of original OpenSourceUI materials.
+
+5. Commercial Licensing
+Commercial, client, freelance, company, employer, and SaaS usage requires a separate written commercial license or written permission from Licensor. Contact: bidyut.kundu.dev@gmail.com or https://opensourceui.in/contact.
+
+6. Third-Party Materials
+Third-party trademarks, brand icons, dependencies (such as React, Next.js, Tailwind CSS, and Motion), and external linked services remain the property of their respective owners and are governed by their own licenses. OpenSourceUI claims no ownership over third-party materials.
+
+7. Prior Releases
+Versions of this repository previously distributed under the MIT License remain governed by the MIT License solely for those prior releases already obtained under MIT. This License applies to all current and future releases from the effective date forward.
+
+8. Breach and Termination
+Your rights under this License terminate automatically and immediately if you fail to comply with any term or condition, including missing attribution or engaging in prohibited commercial usage. Exceeding the scope of this License or using Original Materials after termination constitutes copyright infringement in addition to breach of license conditions.
+
+9. Disclaimer of Warranty & Limitation of Liability
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.

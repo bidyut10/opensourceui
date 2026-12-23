@@ -63,14 +63,14 @@ Errors: `border-rose-500` + visible error text. Required fields: rose asterisk.
 - `cn` from `@/lib/cn`
 - `Link` from `next/link`
 - `Image` from `next/image` (when the component uses images)
-- Icons from `lucide-react` and/or `@/icons/...`
+- `motion` from `motion/react` (when the component uses animations)
+- Icons from `@/icons/...` or inline SVG
 
 Everything else — types, hooks, helpers, sub-components — lives **in the same file**.
 
 ```tsx
 // ✅ GOOD
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { Github } from "@/icons/brands/github";
 import { cn } from "@/lib/cn";
 

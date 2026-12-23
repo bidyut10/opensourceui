@@ -1,12 +1,16 @@
 "use client";
 
-import { Menu, Search } from "lucide-react";
+import { DuotoneMenuIcon, DuotoneSearchIcon } from "../shared/duotone-icons";
 
 import { cn } from "@/lib/cn";
 
 import { useDocsShell } from "./docs-shell-context";
 
-export function DocsMobileDock() {
+type DocsMobileDockProps = Readonly<{
+  hideMenu?: boolean;
+}>;
+
+export function DocsMobileDock({ hideMenu = false }: DocsMobileDockProps) {
   const shell = useDocsShell();
   const isSearchOpen = shell?.isSearchOpen ?? false;
   const isSidebarOpen = shell?.isSidebarOpen ?? false;
@@ -26,24 +30,28 @@ export function DocsMobileDock() {
           aria-label="Search components"
           className="inline-flex min-w-28 items-center gap-2 px-4 font-sans text-[15px] text-neutral-500 transition-colors active:bg-neutral-100/60 active:text-neutral-800"
         >
-          <Search size={16} strokeWidth={1.75} aria-hidden />
+          <DuotoneSearchIcon size={16} />
           <span>Find</span>
         </button>
 
-        <span
-          aria-hidden
-          className="my-auto h-4 w-px shrink-0 bg-neutral-300/70"
-        />
+        {!hideMenu ? (
+          <>
+            <span
+              aria-hidden
+              className="my-auto h-4 w-px shrink-0 bg-neutral-300/70"
+            />
 
-        <button
-          type="button"
-          onClick={shell?.toggleSidebar}
-          aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isSidebarOpen}
-          className="inline-flex w-11 items-center justify-center text-neutral-600 transition-colors active:bg-neutral-100/60 active:text-neutral-900"
-        >
-          <Menu size={18} strokeWidth={1.75} aria-hidden />
-        </button>
+            <button
+              type="button"
+              onClick={shell?.toggleSidebar}
+              aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isSidebarOpen}
+              className="inline-flex w-11 items-center justify-center text-neutral-600 transition-colors active:bg-neutral-100/60 active:text-neutral-900"
+            >
+              <DuotoneMenuIcon size={18} />
+            </button>
+          </>
+        ) : null}
       </div>
     </div>
   );

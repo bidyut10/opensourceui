@@ -30,7 +30,8 @@ When adding or matching UI, search the catalog first. Do not invent prop APIs wh
 - **Next.js 16** App Router, static export (`output: "export"`)
 - **React 19**, **TypeScript**, **Tailwind CSS v4** (`@import "tailwindcss"` in `globals.css`)
 - **`cn()`** from `@/lib/cn` (`clsx` + `tailwind-merge`)
-- **Icons:** hand-written SVGs in `icons/` (kebab-case files, PascalCase exports) and `lucide-react` in many components
+- **Icons:** hand-written & dual-tone SVGs in `icons/` (kebab-case files, PascalCase exports)
+- **Motion:** `motion` (`motion/react`) for interactive animations
 - **Fonts:** Instrument Serif (`font-serif`) for brand display; Geist (`font-sans`) for UI; Geist Mono (`font-mono`) for code chrome — loaded in `app/layout.tsx`
 - No shadcn, MUI, or Radix
 

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
-import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { CopyEmail } from "@/components/contact/copy-email";
@@ -24,18 +22,20 @@ export default function PrivacyPage() {
         <article className="w-full max-w-xl">
           <MarketingSiteNav />
 
-          <MarketingGoBack>
-            <h1 className="font-serif text-3xl text-neutral-900">
+          <div className="mt-20">
+            <h1 className="font-sans text-xl leading-[1.2] font-normal tracking-tighter text-stone-900 md:text-2xl">
               Privacy Policy
             </h1>
             <p className="mt-2 text-sm text-neutral-500">
-              Last updated: March 2026
+              Last updated: December 2026
             </p>
-          </MarketingGoBack>
+          </div>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700">
             <section>
-              <h2 className="font-semibold text-neutral-900">Overview</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Overview
+              </h2>
               <p className="mt-2">
                 {displayName} ({url}) is a free component library site. We
                 collect minimal data needed to operate the site and understand
@@ -44,7 +44,9 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Analytics</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Analytics
+              </h2>
               <p className="mt-2">
                 When configured, we use{" "}
                 <a
@@ -62,7 +64,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Error monitoring
               </h2>
               <p className="mt-2">
@@ -83,7 +85,9 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Contact</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Contact
+              </h2>
               <p className="mt-2">
                 If you email us about the site, we use your message only to
                 reply. We do not add you to marketing lists without consent.
@@ -111,7 +115,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Third-party hosting
               </h2>
               <p className="mt-2">
@@ -122,7 +126,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Open source components
               </h2>
               <p className="mt-2">
@@ -133,7 +137,9 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Changes</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Changes
+              </h2>
               <p className="mt-2">
                 We may update this policy. Continued use of the site after
                 changes means you accept the revised policy.
@@ -141,15 +147,38 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Related</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Related
+              </h2>
               <p className="mt-2">
-                Sponsorship rules, prohibited content, and refunds are covered
-                in our{" "}
+                Licensing terms, attribution rules, sponsorship terms, and
+                copyright reporting are covered in our{" "}
+                <Link
+                  href="/license"
+                  className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
+                >
+                  License
+                </Link>
+                ,{" "}
                 <Link
                   href="/terms"
                   className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
                 >
                   Terms of Use
+                </Link>
+                , and{" "}
+                <Link
+                  href="/dmca"
+                  className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
+                >
+                  Copyright &amp; DMCA
+                </Link>
+                . For privacy or legal questions, reach out via{" "}
+                <Link
+                  href="/contact"
+                  className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
+                >
+                  Contact
                 </Link>
                 .
               </p>
@@ -164,16 +193,22 @@ export default function PrivacyPage() {
               Browse components
             </Link>
             <Link
-              href="/about"
+              href="/license"
               className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
             >
-              About
+              License
             </Link>
             <Link
               href="/terms"
               className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
             >
               Terms
+            </Link>
+            <Link
+              href="/dmca"
+              className="text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500"
+            >
+              Copyright &amp; DMCA
             </Link>
           </div>
 
@@ -186,8 +221,6 @@ export default function PrivacyPage() {
           </div>
         </article>
       </div>
-
-      <FooterSkyline className="mt-auto" />
     </div>
   );
 }

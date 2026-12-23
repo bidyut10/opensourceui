@@ -2,13 +2,21 @@
 
 import { useEffect } from "react";
 
+import {
+  Button,
+  type ButtonSize,
+  type ButtonVariant,
+} from "@/components/buttons/glossy-action-button";
 import { cn } from "@/lib/cn";
+import { Tooltip } from "@/app/_shared/tooltip";
 
 type PolarCheckoutButtonProps = Readonly<{
   href: string;
   children: React.ReactNode;
   className?: string;
   theme?: "light" | "dark";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
 }>;
 
 /**
@@ -21,6 +29,8 @@ export function PolarCheckoutButton({
   children,
   className,
   theme = "light",
+  variant,
+  size = "md",
 }: PolarCheckoutButtonProps) {
   useEffect(() => {
     const existing = document.querySelector<HTMLScriptElement>(
@@ -37,31 +47,41 @@ export function PolarCheckoutButton({
     document.body.appendChild(script);
   }, []);
 
+  const resolvedVariant: ButtonVariant =
+    variant ?? (theme === "dark" ? "primary" : "outline");
+
   if (!href) {
     return (
-      <span
-        className={cn(
-          "inline-flex w-full cursor-not-allowed items-center justify-center rounded-md px-3 py-2 font-sans text-xs font-semibold opacity-50",
-          className,
-        )}
-        title="Add your Polar Checkout Link in lib/site.ts"
+      <Tooltip
+        label="Add your Polar Checkout Link in lib/site.ts"
+        side="top"
+        className="w-full"
       >
-        Checkout soon
-      </span>
+        <Button
+          type="button"
+          disabled
+          fullWidth
+          size={size}
+          variant={resolvedVariant}
+          className={cn("cursor-not-allowed opacity-50", className)}
+        >
+          Checkout soon
+        </Button>
+      </Tooltip>
     );
   }
 
   return (
-    <a
+    <Button
       href={href}
+      fullWidth
+      size={size}
+      variant={resolvedVariant}
       data-polar-checkout
       data-polar-checkout-theme={theme}
-      className={cn(
-        "inline-flex w-full items-center justify-center rounded-md px-3 py-2 font-sans text-xs font-semibold transition-colors",
-        className,
-      )}
+      className={className}
     >
       {children}
-    </a>
+    </Button>
   );
 }

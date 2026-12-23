@@ -3,7 +3,6 @@
 import { forwardRef, useState, type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/cn";
-import { Check } from "lucide-react";
 
 // Minimal daily agenda — tap rows to toggle done state with strikethrough animation.
 type AgendaItem = Readonly<{
@@ -103,14 +102,32 @@ export const MinimalAgendaWidget = forwardRef<
               <AgendaTitle done={item.done}>{item.title}</AgendaTitle>
 
               <span className="flex h-3 w-3 shrink-0 items-center justify-center">
-                <Check
-                  size={12}
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
                   aria-hidden
                   className={cn(
                     "text-emerald-500 transition-opacity duration-300 ease-out",
                     item.done ? "opacity-100" : "opacity-0",
                   )}
-                />
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    fill="currentColor"
+                    fillOpacity={0.18}
+                  />
+                  <path
+                    d="M8.5 12.5 11 15l4.8-5.5"
+                    stroke="currentColor"
+                    strokeWidth={2.2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </span>
             </button>
           </li>

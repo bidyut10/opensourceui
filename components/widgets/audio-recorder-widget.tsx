@@ -8,7 +8,6 @@ import {
 } from "react";
 
 import { cn } from "@/lib/cn";
-import { Pause, Play } from "lucide-react";
 
 const BAR_COUNT = 12;
 const BAR_IDS = Array.from({ length: BAR_COUNT }, (_, bar) => bar);
@@ -74,9 +73,48 @@ export const AudioRecorderWidget = forwardRef<
           )}
         >
           {recording ? (
-            <Pause size={14} fill="white" />
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
+            >
+              <rect
+                x="6"
+                y="4.5"
+                width="4.5"
+                height="15"
+                rx="1.2"
+                fill="white"
+              />
+              <rect
+                x="13.5"
+                y="4.5"
+                width="4.5"
+                height="15"
+                rx="1.2"
+                fill="white"
+                fillOpacity={0.55}
+              />
+            </svg>
           ) : (
-            <Play size={14} fill="white" />
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
+            >
+              <path
+                d="m7 4.5 12 7.5-12 7.5V4.5Z"
+                fill="white"
+                fillOpacity={0.9}
+                stroke="white"
+                strokeWidth={1.5}
+                strokeLinejoin="round"
+              />
+            </svg>
           )}
         </button>
       </div>

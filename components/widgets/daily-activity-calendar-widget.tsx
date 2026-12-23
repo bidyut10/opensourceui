@@ -3,7 +3,6 @@
 import { forwardRef, useMemo, type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/cn";
-import { Clock } from "lucide-react";
 
 /** Monthly activity calendar — highlight active days and a selected date. */
 const WEEKDAY_HEADERS = [
@@ -81,7 +80,31 @@ export const DailyActivityCalendarWidget = forwardRef<
       >
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-semibold">Daily Activity</p>
-          <Clock size={14} className="text-neutral-400" />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="text-neutral-400"
+            aria-hidden
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+              fill="currentColor"
+              fillOpacity={0.16}
+              stroke="currentColor"
+              strokeWidth={1.9}
+            />
+            <path
+              d="M12 7.5V12l3 2"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
         <div className="mb-2 flex items-center justify-between">

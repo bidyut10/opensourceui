@@ -10,7 +10,6 @@ import {
 } from "react";
 
 import { cn } from "@/lib/cn";
-import { Pause, Play } from "lucide-react";
 
 const ACCENT = "#FF453A";
 const MASCOT = "#6CA8FF";
@@ -125,9 +124,49 @@ export const RecorderFaceWidget = forwardRef<
 
       <span className="absolute top-3.5 right-3.5 z-10" aria-hidden>
         {recording ? (
-          <Pause size={14} color={ACCENT} fill={ACCENT} />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            style={{ color: ACCENT }}
+            aria-hidden
+          >
+            <rect
+              x="6"
+              y="4.5"
+              width="4.5"
+              height="15"
+              rx="1.2"
+              fill="currentColor"
+            />
+            <rect
+              x="13.5"
+              y="4.5"
+              width="4.5"
+              height="15"
+              rx="1.2"
+              fill="currentColor"
+              fillOpacity={0.45}
+            />
+          </svg>
         ) : (
-          <Play size={14} color="white" fill="white" />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden
+          >
+            <path
+              d="m7 4.5 12 7.5-12 7.5V4.5Z"
+              fill="white"
+              fillOpacity={0.9}
+              stroke="white"
+              strokeWidth={1.5}
+              strokeLinejoin="round"
+            />
+          </svg>
         )}
       </span>
 

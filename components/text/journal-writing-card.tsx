@@ -8,7 +8,6 @@ import {
 } from "react";
 
 import { cn } from "@/lib/cn";
-import { Signature } from "lucide-react";
 
 export type JournalWritingCardProps = Readonly<
   {
@@ -71,7 +70,29 @@ export const JournalWritingCard = forwardRef<
               {date}
             </p>
           </div>
-          <Signature size={14} className="mt-0.5 shrink-0 text-neutral-800" />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden
+            className="mt-0.5 shrink-0 text-neutral-800"
+          >
+            <path
+              d="M3 18.5h18"
+              stroke="currentColor"
+              strokeOpacity={0.28}
+              strokeWidth={1.8}
+              strokeLinecap="round"
+            />
+            <path
+              d="M4.5 15.5c2.2-5 4.2-8.5 5.4-8.5s-.8 6.5.8 6.5 2.7-3.5 3.8-3.5.3 3.5 1.8 3.5c1.1 0 2.1-.9 3.2-2"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
         <div

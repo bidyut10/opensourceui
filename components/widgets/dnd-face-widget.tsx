@@ -3,7 +3,6 @@
 import { forwardRef, useState, type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/cn";
-import { Moon } from "lucide-react";
 
 const MASCOT = "#A78BFA";
 const ACCENT = "#C4B5FD";
@@ -104,11 +103,22 @@ export const DndFaceWidget = forwardRef<HTMLButtonElement, DndFaceWidgetProps>(
         </svg>
 
         <span className="absolute top-3.5 right-3.5 z-10" aria-hidden>
-          <Moon
-            size={14}
-            color={on ? ACCENT : "#FFFFFF66"}
-            fill={on ? ACCENT : "#FFFFFF66"}
-          />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            style={{ color: on ? ACCENT : "#FFFFFF66" }}
+          >
+            <path
+              d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
+              fill="currentColor"
+              fillOpacity={0.28}
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinejoin="round"
+            />
+          </svg>
         </span>
 
         <div className="absolute inset-x-0 top-[32%] z-10 px-3 text-center">

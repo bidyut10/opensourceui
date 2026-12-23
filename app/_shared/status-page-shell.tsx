@@ -1,45 +1,62 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
+import { LogoIcon } from "@/app/(marketing)/_components/logo";
+import { PixelFadeBackground } from "@/components/background/pixel-fade-background";
 
 type StatusPageShellProps = Readonly<{
   mark: string;
-  title: string;
+  title: ReactNode;
   description: string;
   actions: ReactNode;
+  showLogo?: boolean;
 }>;
 
-/** Minimal status page — short copy in the middle, skyline below. */
 export function StatusPageShell({
   mark,
   title,
   description,
   actions,
+  showLogo = true,
 }: StatusPageShellProps) {
   return (
-    <div className="flex min-h-dvh w-full min-w-0 flex-col overflow-x-hidden bg-white selection:bg-neutral-800 selection:text-white">
-      <div className="flex w-full flex-1 flex-col items-center justify-center px-6 py-16 md:px-4">
-        <div className="w-full max-w-xl">
-          <p className="font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">
-            {mark}
-          </p>
-          <h1 className="mt-3 font-serif text-3xl tracking-tight text-pretty text-neutral-900">
-            {title}
-          </h1>
-          <p className="mt-2 max-w-md text-sm leading-relaxed tracking-tight text-pretty text-neutral-500">
-            {description}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">{actions}</div>
-        </div>
+    <div className="relative flex min-h-dvh w-full min-w-0 flex-col overflow-hidden bg-white selection:bg-neutral-800 selection:text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[55vh] overflow-hidden select-none"
+      >
+        <PixelFadeBackground fadeFrom="top" fadeSpan={0.48} />
       </div>
 
-      <FooterSkyline className="mt-auto" priority />
+      <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center px-6 py-16 md:px-4">
+        <div className="w-full max-w-2xl text-center">
+          {showLogo ? (
+            <Link
+              href="/"
+              aria-label="Opensource UI home"
+              className="mx-auto mb-6 inline-flex items-center justify-center"
+            >
+              <LogoIcon className="w-7" />
+            </Link>
+          ) : null}
+          <p className="sr-only">{mark}</p>
+          <h1 className="font-sans text-2xl leading-[1.2] font-normal tracking-tighter text-pretty text-stone-900 md:text-3xl">
+            {title}
+          </h1>
+          <p className="mx-auto mt-2.5 max-w-sm font-sans text-sm leading-relaxed font-normal tracking-tight text-pretty text-stone-500">
+            {description}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
+            {actions}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 export const statusLinkClassName =
-  "text-sm font-medium tracking-tight text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-500";
+  "cursor-pointer font-sans text-sm font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-[#3982FE] hover:decoration-[#3982FE]/50";
 
 export const statusMutedLinkClassName =
-  "text-sm tracking-tight text-neutral-500 underline decoration-neutral-200 underline-offset-4 transition-colors hover:text-neutral-700 hover:decoration-neutral-400";
+  "cursor-pointer font-sans text-sm font-normal text-stone-500 underline decoration-stone-200 underline-offset-4 transition-colors hover:text-stone-900 hover:decoration-stone-400";

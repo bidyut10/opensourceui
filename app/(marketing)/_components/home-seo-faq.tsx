@@ -2,13 +2,8 @@
 
 import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { Badge } from "@/app/(marketing)/_components/badge";
-import { Heading } from "@/app/(marketing)/_components/heading";
-import { Paragraph } from "@/app/(marketing)/_components/paragraph";
-import { AnnotatedText } from "@/components/underlines/annotated-text";
-import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/site";
 
 type FaqItem = Readonly<{
@@ -17,59 +12,57 @@ type FaqItem = Readonly<{
   answer: ReactNode;
 }>;
 
-const FAQ_ITEMS: FaqItem[] = [
+const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
+const INLINE_LINK_CLASS =
+  "font-medium text-stone-900 underline decoration-stone-300 underline-offset-[3px] transition-colors duration-200 hover:text-[#3982FE] hover:decoration-[#3982FE]/50";
+
+const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: "paid",
-    question: `Will ${siteConfig.displayName} ever be paid?`,
+    question: `Are ${siteConfig.displayName} components free to use?`,
     answer: (
       <>
-        No. Components stay free under the MIT license — personal and commercial
-        — for good. Not “free forever*” with a catch later. Sponsorships on the{" "}
-        <Link
-          href={siteConfig.sponsorship.path}
-          className="font-medium text-neutral-800 underline decoration-neutral-300 underline-offset-2"
-        >
-          sponsor page
-        </Link>{" "}
-        are optional support so the project can keep shipping. They do not
-        unlock components and they do not turn the library into a subscription
-        product.
+        Yes, for personal, learning, portfolio, and non-commercial hobby
+        projects with visible attribution to{" "}
+        <Link href="/license" className={INLINE_LINK_CLASS}>
+          {siteConfig.displayName}
+        </Link>
+        . Commercial, client, company, and SaaS usage requires separate written
+        permission.
       </>
     ),
   },
   {
-    id: "reuse",
-    question: "Are components reusable across projects?",
+    id: "install",
+    question: "Do I need to install an npm package?",
     answer: (
       <>
-        Yes. Every piece is copy-paste TypeScript you own after you paste it.
-        Drop the same button, mockup, or widget into multiple React or Next.js
-        apps, rename props, restyle with Tailwind — no vendor lock-in and no
-        Opensource UI npm package to keep in sync.
+        No. Open any piece under{" "}
+        <Link href="/components" className={INLINE_LINK_CLASS}>
+          components
+        </Link>
+        , copy the TypeScript file into your React or Next.js codebase, and own
+        it. Rename props, delete what you do not need, or restyle freely with
+        Tailwind CSS.
       </>
     ),
   },
   {
-    id: "features",
-    question: "What do I get in the library?",
+    id: "commercial",
+    question: "Can I use components in client, company, or SaaS projects?",
     answer: (
       <>
-        Live previews, copy-ready source, and production-minded UI across
-        categories: buttons, widgets, forms, social cards, loaders, tables, plus
-        Apple-style device mockups (iPhone, MacBook, iPad, Watch, browser
-        frames). Browse{" "}
-        <Link
-          href="/components"
-          className="font-medium text-neutral-800 underline decoration-neutral-300 underline-offset-2"
-        >
-          all components
+        Not under the free license. The{" "}
+        <Link href="/license" className={INLINE_LINK_CLASS}>
+          Personal &amp; Non-Commercial License
         </Link>{" "}
-        or jump to{" "}
-        <Link
-          href="/components/category/mockups"
-          className="font-medium text-neutral-800 underline decoration-neutral-300 underline-offset-2"
-        >
-          mockups
+        covers personal, learning, portfolio, and hobby projects with
+        attribution. Commercial, client, employer, and SaaS usage requires
+        separate written permission — reach out via{" "}
+        <Link href="/contact" className={INLINE_LINK_CLASS}>
+          contact
         </Link>
         .
       </>
@@ -80,97 +73,134 @@ const FAQ_ITEMS: FaqItem[] = [
     question: "Is the code clean enough for production?",
     answer: (
       <>
-        Yes. Source is TypeScript-first, readable props, Tailwind utility
-        classes in the file you paste — not a black-box package. Built for real
-        apps: clear structure, MIT license, no mystery runtime. You can edit,
-        delete, or restyle anything after it lands in your repo.
+        Yes. Everything is TypeScript-first with readable props, Tailwind CSS
+        utilities, and{" "}
+        <span className="font-mono text-[12px] text-stone-700">motion</span>{" "}
+        only where animations exist. No mystery runtime, and motion respects{" "}
+        <span className="font-mono text-[12px] text-stone-700">
+          prefers-reduced-motion
+        </span>
+        .
       </>
     ),
   },
   {
-    id: "principles",
-    question: "What design principles does it follow?",
+    id: "light",
+    question: "Why is the showcase light mode?",
     answer: (
       <>
-        Quiet neutral stage, clear type, hairline borders. Accents only where
-        state or demos need them. No purple-gradient dashboard chrome, no glow
-        for its own sake. Motion respects reduced-motion. Responsive with base
-        styles plus{" "}
-        <span className="font-mono text-[12px] text-neutral-700">md:</span> —
-        not <span className="font-mono text-[12px] text-neutral-700">sm:</span>.
-        Focus is border change, not colored rings. Goal: UI that feels shipped,
-        not demo-reel.
-      </>
-    ),
-  },
-  {
-    id: "dark",
-    question: "Why is there no dark mode?",
-    answer: (
-      <>
-        Craft Bench is intentionally light: paper white, ink text, quiet
-        borders. That stage keeps demos readable and consistent across the
-        catalog. Components you copy are yours — add dark variants in your app
-        if you need them. The library itself stays on one clear visual language
-        so previews do not fight each other.
-      </>
-    ),
-  },
-  {
-    id: "use",
-    question: "How do I use components in my project?",
-    answer: (
-      <>
-        Open anything under{" "}
-        <Link
-          href="/components"
-          className="font-medium text-neutral-800 underline decoration-neutral-300 underline-offset-2"
-        >
-          components
-        </Link>
-        , copy the TypeScript source, paste it into your React or Next.js app,
-        and fix imports. You own the file after that — no Opensource UI package
-        to install or update.
+        {siteConfig.displayName} stays on one quiet, paper-white stage so device
+        mockups, spacing, and subtle motion stay legible across the catalog.
+        Because the source lives in your repo, adding dark mode variants in your
+        own app takes minutes.
       </>
     ),
   },
   {
     id: "compare",
-    question: `Is ${siteConfig.displayName} the same as shadcn or Material UI?`,
+    question: `How is ${siteConfig.displayName} different from shadcn or Material UI?`,
     answer: (
       <>
-        No.{" "}
-        {`${siteConfig.displayName} is its own open-source project — copy-paste UI with a separate design system and components. Official site is only opensourceui.in.`}
+        It is not a primitive kit replacement. {siteConfig.displayName} focuses
+        on realistic hardware mockups, interactive widgets, and expressive UI
+        pieces that pair cleanly alongside shadcn/ui or any Tailwind setup.
       </>
     ),
   },
 ];
 
 /**
- * FAQ accordion — matches homepage section chrome (badge + heading).
- * No showcase; demos live higher on the page.
+ * Bare SVG plus-to-minus icon with no background wrapper.
+ * The vertical stroke rotates cleanly into the horizontal bar.
  */
-export function HomeSeoFaq() {
+function AnimatedPlusMinusIcon({
+  isOpen,
+  prefersReducedMotion,
+}: Readonly<{
+  isOpen: boolean;
+  prefersReducedMotion: boolean;
+}>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={`size-4 shrink-0 transition-colors duration-200 ${
+        isOpen
+          ? "text-[#3982FE]"
+          : "text-stone-400 group-hover/faq:text-stone-900"
+      }`}
+    >
+      <path
+        d="M3 8H13"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <motion.path
+        d="M8 3V13"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        initial={false}
+        animate={{
+          rotate: isOpen ? 90 : 0,
+          opacity: isOpen ? 0 : 1,
+        }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : {
+                rotate: { duration: 0.3, ease: EASE_DRAWER },
+                opacity: {
+                  duration: isOpen ? 0.16 : 0.2,
+                  delay: isOpen ? 0.08 : 0,
+                  ease: "easeOut",
+                },
+              }
+        }
+        style={{ transformBox: "fill-box", transformOrigin: "center" }}
+      />
+    </svg>
+  );
+}
+
+export function HomeSeoFaq({
+  className = "",
+}: Readonly<{ className?: string }>) {
   const baseId = useId();
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <section className="relative mt-36 max-w-xl px-4 md:px-0">
-      <Badge className="-top-7 -left-1 -rotate-3 text-cyan-600 max-[499px]:left-4">
-        faq
-      </Badge>
-      <Heading>
-        Questions people{" "}
-        <AnnotatedText variant="line" color="text-cyan-300">
-          actually ask.
-        </AnnotatedText>
-      </Heading>
-      <Paragraph>
-        Pricing forever free, design rules, clean code, and why the stage stays
-        light — straight answers.
-      </Paragraph>
+    <section
+      aria-labelledby="home-faq-heading"
+      className={`mx-auto mt-24 w-full max-w-7xl px-4 sm:mt-32 sm:px-6 ${className}`.trim()}
+    >
+      <div className="">
+        <h2
+          id="home-faq-heading"
+          className="text-center text-3xl leading-[1.2] font-light tracking-tighter text-stone-900 sm:text-4xl"
+        >
+          Common questions
+          <span className="block">
+            about the{" "}
+            <span className="bg-linear-to-r from-[#3982FE] to-[#0026ff] bg-clip-text font-serif font-normal tracking-normal text-transparent">
+              library
+            </span>{" "}
+            and its usage.
+          </span>
+        </h2>
 
-      <div className="mt-10 divide-y divide-neutral-100 border-y border-neutral-100">
+        <p className="mt-3 text-center text-[15px] leading-relaxed font-normal tracking-tight text-stone-500">
+          Clear answers on licensing, attribution, copy-paste usage, templates,
+          and how components are built.
+        </p>
+      </div>
+
+      {/* Single-column list with no backgrounds or card chrome */}
+      <div className="mt-10 divide-y divide-stone-100 border-y border-stone-100">
         {FAQ_ITEMS.map((item) => {
           const isOpen = openId === item.id;
           const panelId = `${baseId}-${item.id}-panel`;
@@ -189,38 +219,77 @@ export function HomeSeoFaq() {
                       current === item.id ? null : item.id,
                     )
                   }
-                  className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                  className="group/faq flex w-full cursor-pointer items-center justify-between gap-6 py-5.5 text-left outline-none focus-visible:text-[#3982FE] sm:py-6"
                 >
-                  <span className="pr-2 font-sans text-sm font-semibold text-neutral-900">
+                  <span
+                    className={`font-sans text-[15.5px] leading-snug tracking-[-0.012em] transition-colors duration-200 sm:text-[16.5px] ${
+                      isOpen
+                        ? "font-medium text-stone-950"
+                        : "font-normal text-stone-700 group-hover/faq:text-stone-950"
+                    }`}
+                  >
                     {item.question}
                   </span>
-                  <ChevronDown
-                    size={16}
-                    strokeWidth={2}
-                    aria-hidden
-                    className={cn(
-                      "ease-smooth shrink-0 text-neutral-400 transition-transform duration-300 motion-reduce:transition-none",
-                      isOpen && "rotate-180",
-                    )}
+
+                  <AnimatedPlusMinusIcon
+                    isOpen={isOpen}
+                    prefersReducedMotion={prefersReducedMotion}
                   />
                 </button>
               </h3>
 
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                className={cn(
-                  "ease-smooth grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
-                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                )}
-              >
-                <div className="overflow-hidden">
-                  <p className="pb-4 text-sm leading-relaxed text-neutral-600">
-                    {item.answer}
-                  </p>
-                </div>
-              </div>
+              <AnimatePresence initial={false}>
+                {isOpen ? (
+                  <motion.div
+                    key={panelId}
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    animate={
+                      prefersReducedMotion
+                        ? { opacity: 1, transition: { duration: 0.15 } }
+                        : {
+                            height: "auto",
+                            opacity: 1,
+                            transition: {
+                              height: { duration: 0.34, ease: EASE_DRAWER },
+                              opacity: {
+                                duration: 0.24,
+                                delay: 0.05,
+                                ease: EASE_OUT_EXPO,
+                              },
+                            },
+                          }
+                    }
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0, transition: { duration: 0.12 } }
+                        : {
+                            height: 0,
+                            opacity: 0,
+                            transition: {
+                              opacity: { duration: 0.14, ease: "easeIn" },
+                              height: {
+                                duration: 0.26,
+                                delay: 0.04,
+                                ease: EASE_DRAWER,
+                              },
+                            },
+                          }
+                    }
+                    className="overflow-hidden"
+                  >
+                    <p className="max-w-2xl pr-10 pb-6 font-sans text-[14px] leading-[1.68] font-normal text-stone-500 sm:text-[14.5px]">
+                      {item.answer}
+                    </p>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </div>
           );
         })}

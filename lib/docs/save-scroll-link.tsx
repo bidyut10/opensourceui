@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { forwardRef, type ComponentProps } from "react";
+import { forwardRef, useState, type ComponentProps } from "react";
 
 import { trackComponentClick } from "@/lib/analytics/client";
 import {
@@ -22,12 +22,26 @@ function slugFromHref(href: SaveScrollLinkProps["href"]): string | null {
 export const SaveScrollLink = forwardRef<
   HTMLAnchorElement,
   SaveScrollLinkProps
->(function SaveScrollLink({ href, onClick, ...props }, ref) {
+>(function SaveScrollLink(
+  { href, onClick, onMouseEnter, onFocus, prefetch = false, ...props },
+  ref,
+) {
+  const [hovered, setHovered] = useState(false);
+
   return (
     <Link
       {...props}
       ref={ref}
       href={href}
+      prefetch={prefetch === false ? (hovered ? undefined : false) : prefetch}
+      onMouseEnter={(event) => {
+        if (!hovered) setHovered(true);
+        onMouseEnter?.(event);
+      }}
+      onFocus={(event) => {
+        if (!hovered) setHovered(true);
+        onFocus?.(event);
+      }}
       onClick={(event) => {
         const path =
           typeof globalThis !== "undefined" ? globalThis.location.pathname : "";

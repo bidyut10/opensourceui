@@ -4,7 +4,10 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { ChevronRight, MoveRight } from "lucide-react";
+import {
+  DuotoneArrowRightIcon,
+  DuotoneChevronRightIcon,
+} from "../shared/duotone-icons";
 import { siteConfig } from "@/lib/site";
 
 import { useForwardWheelToDocsMain } from "@/app/_shared/scroll/docs-scroll";
@@ -50,14 +53,12 @@ export function DocsSidebarFooter() {
         >
           Sponsorship
           <span className="relative inline-flex size-3 shrink-0 items-center justify-center">
-            <ChevronRight
+            <DuotoneChevronRightIcon
               size={12}
-              strokeWidth={3}
               className="ease-smooth transition-[opacity,transform] duration-500 group-hover:translate-x-0.5 group-hover:scale-95 group-hover:opacity-0"
             />
-            <MoveRight
+            <DuotoneArrowRightIcon
               size={12}
-              strokeWidth={2.5}
               className="ease-smooth absolute -translate-x-0.5 scale-95 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
             />
           </span>

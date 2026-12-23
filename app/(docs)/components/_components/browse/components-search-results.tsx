@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { AnnotatedText } from "@/components/underlines/annotated-text";
+import { AnnotatedText } from "@/components/text/annotated-text";
 import { getShowcaseByCategory } from "@/lib/showcase/showcase";
 import { searchShowcaseEntries } from "@/lib/showcase/search-showcase";
 import { ComponentListRow } from "./component-list-row";

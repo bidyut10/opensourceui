@@ -11,7 +11,7 @@ The docs site, homepage grid, search, and `/components/[slug]` pages are driven 
 ## Adding a new component
 
 1. Create the file under `components/<category>/<kebab-name>.tsx`
-2. Add icons to `icons/` if needed (not already in lucide-react)
+2. Add icons to `icons/` or use inline SVGs if needed
 3. Import at the top of `showcase.tsx`
 4. Add a `c(...)` entry inside a `showcaseRows` inner array (1–3 items per row)
 

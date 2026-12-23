@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
-import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { CopyEmail } from "@/components/contact/copy-email";
@@ -37,16 +35,18 @@ export default function AboutPage() {
         <article className="w-full max-w-xl">
           <MarketingSiteNav />
 
-          <MarketingGoBack>
-            <h1 className="font-serif text-3xl text-neutral-900">About</h1>
+          <div className="mt-20">
+            <h1 className="font-sans text-xl leading-[1.2] font-normal tracking-tighter text-stone-900 md:text-2xl">
+              About
+            </h1>
             <p className="mt-2 text-sm text-neutral-500">
               Who runs {displayName}, and why it exists
             </p>
-          </MarketingGoBack>
+          </div>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700">
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Hey — I&apos;m Bidyut
               </h2>
               <p className="mt-2">
@@ -80,7 +80,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Why this exists
               </h2>
               <p className="mt-2">
@@ -101,19 +101,20 @@ export default function AboutPage() {
                 The idea was simple then, and it still is: copy the source,
                 paste it into your app, own it. No install lock-in. No
                 &quot;import thirty packages to get a card.&quot; React,
-                Next.js, TypeScript, Tailwind — the stack most of us already
-                live in.
+                Next.js, TypeScript, Tailwind, Motion — the stack most of us
+                already live in.
               </p>
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">What you get</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                What you get
+              </h2>
               <p className="mt-2">
                 A growing set of production-ready UI pieces across categories —
                 widgets, mockups (phones, laptops, watches), forms, social
                 cards, loaders, and more. Each one has a live preview and the
-                code sitting right there. MIT licensed. Free for personal and
-                commercial work. {license.shortNote}
+                code sitting right there. {license.shortNote}
               </p>
               <p className="mt-2">
                 {`Since launch the site has seen ${stats.pageViews} page views and ${stats.visitors} visitors. That still surprises me. It also means I care a lot about not shipping junk just to pad the count.`}
@@ -121,7 +122,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 How I like to build
               </h2>
               <p className="mt-2">
@@ -140,7 +141,9 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Support</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Support
+              </h2>
               <p className="mt-2">
                 The library stays free. If it saved you an afternoon and you
                 want to keep it alive, you can{" "}
@@ -164,7 +167,9 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Related</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Related
+              </h2>
               <p className="mt-2">
                 Practical rules for using the site and sponsorships live in the{" "}
                 <Link
@@ -241,8 +246,6 @@ export default function AboutPage() {
           </div>
         </article>
       </div>
-
-      <FooterSkyline className="mt-auto" />
     </div>
   );
 }

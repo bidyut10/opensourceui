@@ -4,11 +4,12 @@ export const siteConfig = {
   title:
     "Opensource UI — Free React UI Library & Next.js Components (Copy-Paste)",
   description:
-    "Opensource UI is a free UI library for React and Next.js — 200+ MIT-licensed copy-paste components, Tailwind CSS blocks, iPhone and MacBook mockups, and TypeScript source. Browse live previews at opensourceui.in.",
+    "Opensource UI is a source-available UI library for React and Next.js — 100+ copy-paste components, Tailwind CSS blocks, iPhone and MacBook mockups, and TypeScript source. Free for personal and non-commercial projects with attribution at opensourceui.in.",
   url: "https://opensourceui.in",
-  ogImage: "/opensourceui-banner.png",
+  ogImage: "/images/elements/opensourceui-banner.webp",
+  ogImageVersion: "20261224",
   launchedAt: "2026-07-09",
-  updatedAt: "2026-09-30",
+  updatedAt: "2026-12-23",
   github: {
     url: "https://github.com/bidyut10/opensourceui",
     sponsorsUrl: "https://github.com/sponsors/bidyut10",
@@ -39,7 +40,6 @@ export const siteConfig = {
         checkoutKey: "silverCheckoutUrl",
         featured: false,
         summary: "Name on GitHub",
-        image: "/background1.webp",
         includes: ["Listed by name in the GitHub README"],
       },
       {
@@ -49,7 +49,6 @@ export const siteConfig = {
         checkoutKey: "goldCheckoutUrl",
         featured: false,
         summary: "GitHub + homepage",
-        image: "/wallpaper-2.png",
         includes: ["GitHub README listing", "Homepage Sponsors row"],
       },
       {
@@ -59,7 +58,6 @@ export const siteConfig = {
         checkoutKey: "platinumCheckoutUrl",
         featured: true,
         summary: "All placements",
-        image: "/background6.webp",
         includes: [
           "Everything in Gold",
           "Docs right sidebar card",
@@ -69,8 +67,9 @@ export const siteConfig = {
     ],
   },
   stats: {
-    pageViews: "900K+",
+    pageViews: "1M+",
     visitors: "100K+",
+    avgActiveUsers: "4K+",
     avgVisitMinutes: 4,
   },
   keywords: [
@@ -116,7 +115,8 @@ export const siteConfig = {
     "copy paste ui",
     "copy paste react components",
     "copy paste next.js components",
-    "mit licensed ui components",
+    "source available ui components",
+    "non commercial ui components",
 
     // Stack
     "react.js ui library",
@@ -173,6 +173,59 @@ export const siteConfig = {
     "react device mockups",
     "ui device frames",
     "phone mockup component",
+
+    // Motion & interactive animations
+    "motion ui",
+    "motion react",
+    "motion.dev",
+    "motion components",
+    "motion ui library",
+    "framer motion",
+    "framer motion components",
+    "framer motion ui library",
+    "react motion components",
+    "next.js motion components",
+    "animated react components",
+    "animated ui components",
+    "micro interactions react",
+    "ui micro interactions",
+    "interactive ui components",
+    "smooth scroll animations",
+    "spring animation react",
+
+    // Templates & landing pages
+    "next.js templates",
+    "nextjs website templates",
+    "react website templates",
+    "tailwind css templates",
+    "saas landing page template",
+    "product docs template",
+    "portfolio website template",
+    "startup landing page template",
+    "modern website templates",
+    "free website templates",
+
+    // Design & engineering personas / AI & LLM discovery
+    "design engineer",
+    "design engineer ui",
+    "design engineering components",
+    "frontend engineer",
+    "frontend engineer ui kit",
+    "founding engineer",
+    "founding engineer ui library",
+    "product designer ui",
+    "designer website components",
+    "web designer ui library",
+    "indie hacker ui kit",
+    "startup ui components",
+    "design system components",
+    "minimal ui library",
+    "clean ui components",
+    "ai coding assistant ui",
+    "cursor ui components",
+    "claude code ui components",
+    "llm ready ui library",
+    "llms.txt ui library",
   ],
   author: {
     name: "Bidyut Kundu",
@@ -182,12 +235,14 @@ export const siteConfig = {
     email: "bidyut.kundu.dev@gmail.com",
   },
   license: {
-    name: "MIT",
-    url: "https://github.com/bidyut10/opensourceui/blob/main/LICENSE",
+    name: "OpenSourceUI Personal & Non-Commercial",
+    shortName: "Personal & Non-Commercial",
+    url: "https://opensourceui.in/license",
+    repoUrl: "https://github.com/bidyut10/opensourceui/blob/main/LICENSE",
     shortNote:
-      "Free for personal and commercial use. No UI attribution required.",
+      "Free for personal and non-commercial projects with attribution. Commercial usage requires written permission.",
     copyNote:
-      "Include the MIT copyright notice when copying component source into your project.",
+      "Free for personal and non-commercial projects. Attribution required. Commercial usage requires written permission.",
   },
 } as const;
 

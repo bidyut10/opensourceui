@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { getAllShowcaseSlugs, getShowcaseByCategory } from "@/lib/showcase";
-import { getCategoryPath } from "@/lib/showcase/category-slug";
+import { getAllShowcaseSlugs } from "@/lib/showcase";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -9,7 +8,6 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const slugs = getAllShowcaseSlugs();
-  const categories = getShowcaseByCategory();
 
   return [
     {
@@ -23,6 +21,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/templates`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/license`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${siteConfig.url}/dmca`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     {
       url: `${siteConfig.url}/privacy`,
@@ -60,12 +76,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    ...categories.map(({ category }) => ({
-      url: `${siteConfig.url}${getCategoryPath(category)}`,
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    })),
     ...slugs.map((slug) => ({
       url: `${siteConfig.url}/components/${slug}`,
       lastModified,

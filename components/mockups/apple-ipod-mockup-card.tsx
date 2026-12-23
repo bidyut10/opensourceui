@@ -3,7 +3,6 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
-import { FastForward, Pause, Play, Rewind } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
@@ -86,34 +85,92 @@ function ClickWheel({
       >
         Menu
       </span>
-      <Rewind
-        size={10}
-        fill="currentColor"
-        strokeWidth={0}
+      <svg
+        width="10"
+        height="10"
+        viewBox="0 0 24 24"
+        fill="none"
         aria-hidden
         className={cn(
           "absolute top-1/2 left-1.5 -translate-y-1/2",
           frame.label,
         )}
-      />
-      <FastForward
-        size={10}
-        fill="currentColor"
-        strokeWidth={0}
+      >
+        <path
+          d="M11.5 6.5 4.5 12l7 5.5v-11Z"
+          fill="currentColor"
+          fillOpacity={0.35}
+          stroke="currentColor"
+          strokeWidth={1.6}
+          strokeLinejoin="round"
+        />
+        <path
+          d="M19.5 6.5 12.5 12l7 5.5v-11Z"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth={1.6}
+          strokeLinejoin="round"
+        />
+      </svg>
+      <svg
+        width="10"
+        height="10"
+        viewBox="0 0 24 24"
+        fill="none"
         aria-hidden
         className={cn(
           "absolute top-1/2 right-1.5 -translate-y-1/2",
           frame.label,
         )}
-      />
+      >
+        <path
+          d="m4.5 6.5 7 5.5-7 5.5v-11Z"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth={1.6}
+          strokeLinejoin="round"
+        />
+        <path
+          d="m12.5 6.5 7 5.5-7 5.5v-11Z"
+          fill="currentColor"
+          fillOpacity={0.35}
+          stroke="currentColor"
+          strokeWidth={1.6}
+          strokeLinejoin="round"
+        />
+      </svg>
       <span
         className={cn(
           "absolute bottom-1.5 left-1/2 flex -translate-x-1/2 items-center gap-px",
           frame.label,
         )}
       >
-        <Play size={8} fill="currentColor" strokeWidth={0} aria-hidden />
-        <Pause size={8} fill="currentColor" strokeWidth={0} aria-hidden />
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path
+            d="m6.5 5 12 7-12 7V5Z"
+            fill="currentColor"
+            fillOpacity={0.85}
+          />
+        </svg>
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <rect
+            x="6"
+            y="5"
+            width="4.5"
+            height="14"
+            rx="1"
+            fill="currentColor"
+          />
+          <rect
+            x="13.5"
+            y="5"
+            width="4.5"
+            height="14"
+            rx="1"
+            fill="currentColor"
+            fillOpacity={0.45}
+          />
+        </svg>
       </span>
 
       <div

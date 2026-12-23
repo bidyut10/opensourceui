@@ -4,190 +4,104 @@ import {
   forwardRef,
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type SVGProps,
 } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/cn";
-import { ChevronDown, ChevronUp } from "lucide-react";
 
-// Tailwind-only scroll area — self-contained, no global CSS.
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+const TRACKER_SPRING = {
+  type: "spring" as const,
+  stiffness: 440,
+  damping: 36,
+  mass: 0.7,
+};
+
 const HIDE_SCROLLBAR =
   "[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden";
 
-type ScrollAxis = "y" | "x" | "both";
-type ThumbMetrics = { size: number; offset: number; active: boolean };
+/* -------------------------------------------------------------------------- */
+/* Types                                                                      */
+/* -------------------------------------------------------------------------- */
 
-function getScrollViewportClasses(axis: ScrollAxis): Readonly<{
-  overflowClass: string;
-  clipClass: string;
-}> {
-  if (axis === "x") {
-    return {
-      overflowClass: "overflow-x-scroll overflow-y-hidden",
-      clipClass: "-mb-4 pb-4",
-    };
-  }
-
-  if (axis === "both") {
-    return {
-      overflowClass: "overflow-scroll",
-      clipClass: "-mr-4 pr-4 -mb-4 pb-4",
-    };
-  }
-
-  return {
-    overflowClass: "overflow-y-scroll overflow-x-hidden",
-    clipClass: "-mr-4 pr-4",
-  };
-}
-
-function computeVerticalThumb(el: HTMLElement): ThumbMetrics {
-  const { scrollHeight, clientHeight, scrollTop } = el;
-  if (scrollHeight <= clientHeight + 1)
-    return { size: 0, offset: 0, active: false };
-  const thumbSize = Math.max(24, (clientHeight / scrollHeight) * clientHeight);
-  const maxOffset = clientHeight - thumbSize;
-  const offset =
-    maxOffset <= 0
-      ? 0
-      : (scrollTop / (scrollHeight - clientHeight)) * maxOffset;
-  return { size: thumbSize, offset, active: true };
-}
-
-function computeHorizontalThumb(el: HTMLElement): ThumbMetrics {
-  const { scrollWidth, clientWidth, scrollLeft } = el;
-  if (scrollWidth <= clientWidth + 1)
-    return { size: 0, offset: 0, active: false };
-  const thumbSize = Math.max(24, (clientWidth / scrollWidth) * clientWidth);
-  const maxOffset = clientWidth - thumbSize;
-  const offset =
-    maxOffset <= 0 ? 0 : (scrollLeft / (scrollWidth - clientWidth)) * maxOffset;
-  return { size: thumbSize, offset, active: true };
-}
-
-type LocalScrollHoverAreaProps = Readonly<
-  {
-    children: React.ReactNode;
-    viewportClassName?: string;
-    axis?: ScrollAxis;
-  } & React.ComponentPropsWithoutRef<"div">
->;
-
-const LocalScrollHoverArea = forwardRef<
-  HTMLDivElement,
-  LocalScrollHoverAreaProps
->(({ className, viewportClassName, children, axis = "y", ...props }, ref) => {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const [vertical, setVertical] = useState<ThumbMetrics>({
-    size: 0,
-    offset: 0,
-    active: false,
-  });
-  const [horizontal, setHorizontal] = useState<ThumbMetrics>({
-    size: 0,
-    offset: 0,
-    active: false,
-  });
-
-  const update = useCallback(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    if (axis === "y" || axis === "both") setVertical(computeVerticalThumb(el));
-    if (axis === "x" || axis === "both")
-      setHorizontal(computeHorizontalThumb(el));
-  }, [axis]);
-
-  useEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    for (const child of el.children) ro.observe(child);
-    el.addEventListener("scroll", update, { passive: true });
-    globalThis.addEventListener("resize", update);
-    return () => {
-      ro.disconnect();
-      el.removeEventListener("scroll", update);
-      globalThis.removeEventListener("resize", update);
-    };
-  }, [update, children]);
-
-  const { overflowClass, clipClass } = getScrollViewportClasses(axis);
-
-  return (
-    <div
-      ref={ref}
-      className={cn("group/scrollarea relative overflow-hidden", className)}
-      {...props}
-    >
-      <div
-        ref={viewportRef}
-        className={cn(
-          "h-full w-full",
-          HIDE_SCROLLBAR,
-          overflowClass,
-          clipClass,
-          viewportClassName,
-        )}
-      >
-        {children}
-      </div>
-      {vertical.active && (axis === "y" || axis === "both") && (
-        <div
-          className="pointer-events-none absolute top-0 right-1 bottom-0 z-10 w-1 opacity-0 transition-opacity duration-150 group-hover/scrollarea:opacity-100"
-          aria-hidden
-        >
-          <div
-            className="absolute right-0 w-1 rounded-full bg-neutral-400"
-            style={{ height: vertical.size, top: vertical.offset }}
-          />
-        </div>
-      )}
-      {horizontal.active && (axis === "x" || axis === "both") && (
-        <div
-          className="pointer-events-none absolute right-0 bottom-1 left-0 z-10 h-1 opacity-0 transition-opacity duration-150 group-hover/scrollarea:opacity-100"
-          aria-hidden
-        >
-          <div
-            className="absolute bottom-0 h-1 rounded-full bg-neutral-400"
-            style={{ width: horizontal.size, left: horizontal.offset }}
-          />
-        </div>
-      )}
-    </div>
-  );
-});
-LocalScrollHoverArea.displayName = "LocalScrollHoverArea";
-
-//GitHub-style contribution graph — pass a year + daily counts; grid and colors are derived.
 export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
 
 export type ContributionDay = Readonly<{
-  // ISO date — `YYYY-MM-DD`
+  /** ISO date — `YYYY-MM-DD` */
   date: string;
   count: number;
+  level?: ContributionLevel;
 }>;
 
 export type GithubContributionCardProps = Readonly<
   {
-    // Initial / controlled calendar year (defaults to current year).
-    year?: number;
-    // Years shown in the dropdown (newest first). Auto-derived from data when omitted.
-    years?: number[];
+    /** GitHub username to fetch live rolling 12-month contributions for. */
     username?: string;
+    /** Optional custom endpoint returning `{ contributions: { date, count, level? }[] }`. */
+    apiUrl?: string;
     /**
-     * Daily contribution counts — any year; graph filters by the selected year.
-     * Pass `Record<"YYYY-MM-DD", number>` or `{ date, count }[]`.
-     * Omit to use built-in demo data for the selected year.
+     * Optional manual daily contribution counts.
+     * When provided, live GitHub fetching is skipped.
      */
     contributions?: Record<string, number> | ContributionDay[];
+    /** Kept optional for prop backwards-compatibility. */
+    year?: number;
+    years?: number[];
     onYearChange?: (year: number) => void;
   } & ComponentPropsWithoutRef<"div">
 >;
+
+type ApiContributionItem = {
+  date: string;
+  count: number;
+  level?: number;
+};
+
+type ApiContributionResponse = {
+  total?: Record<string, number>;
+  contributions?: ApiContributionItem[];
+};
+
+type DayRecord = Readonly<{
+  count: number;
+  level?: ContributionLevel;
+}>;
+
+type DayMap = Map<string, DayRecord>;
+
+type GraphCell = Readonly<{
+  key: string;
+  level: ContributionLevel;
+  count: number;
+  date: Date;
+  inRange: boolean;
+}>;
+
+type MonthLabel = Readonly<{
+  label: string;
+  week: number;
+}>;
+
+type HorizonPoint = Readonly<{
+  x: number;
+  y: number;
+  total: number;
+}>;
+
+type LoadStatus = "loading" | "ready" | "error";
+
+type ThumbMetrics = { size: number; offset: number; active: boolean };
+
+/* -------------------------------------------------------------------------- */
+/* Constants                                                                  */
+/* -------------------------------------------------------------------------- */
 
 const MONTHS = [
   "Jan",
@@ -204,332 +118,471 @@ const MONTHS = [
   "Dec",
 ] as const;
 
-const DAY_LABELS: { row: number; label: string }[] = [
+const DAY_LABELS: ReadonlyArray<{ row: number; label: string }> = [
   { row: 1, label: "Mon" },
   { row: 3, label: "Wed" },
   { row: 5, label: "Fri" },
 ];
 
-const LEVEL_BG: Record<ContributionLevel, string> = {
-  0: "bg-[#ebedf0]",
-  1: "bg-[#9be9a8]",
-  2: "bg-[#40c463]",
-  3: "bg-[#30a14e]",
-  4: "bg-[#216e39]",
+const LEVEL_NAMES: Record<ContributionLevel, string> = {
+  0: "Quiet days",
+  1: "Light days",
+  2: "Steady days",
+  3: "Deep focus",
+  4: "Peak bloom",
 };
 
-const WEEKS = 53;
-const CELL = "h-[10px] w-[10px] rounded-[2px]";
-const GAP = 3;
-const COL = 10 + GAP;
+const LEVEL_COLORS: Record<ContributionLevel, string> = {
+  0: "#E4E1D9",
+  1: "#D7E3D2",
+  2: "#9BB996",
+  3: "#4E7858",
+  4: "#C8684D",
+};
 
-type GraphCell = Readonly<{
+const CELL_SIZE = 10;
+const GAP = 3;
+const COL = CELL_SIZE + GAP;
+const HORIZON_H = 34;
+const HORIZON_TOP = 6;
+const HORIZON_BASE = 30;
+const DAY_AXIS_W = 24;
+const AXIS_GAP = 8;
+
+function ArrowUpRightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 14 14"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <path
+        d="M4.25 9.75L9.75 4.25M9.75 4.25H5.5M9.75 4.25V8.5"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function RefreshIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <path
+        d="M12.2 6.25A4.6 4.6 0 0 0 4.05 5.9M3.8 9.75A4.6 4.6 0 0 0 11.95 10.1"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12.35 3.85V6.4H9.8M3.65 12.15V9.6H6.2"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Architectural Leaf-Cut Cell Mark                                           */
+/* -------------------------------------------------------------------------- */
+
+function CanopyMark({
+  level,
+  active = false,
+  dimmed = false,
+}: Readonly<{
   level: ContributionLevel;
-  count: number;
-  date: Date | null;
-  inYear: boolean;
-}>;
+  active?: boolean;
+  dimmed?: boolean;
+}>) {
+  if (level === 0) {
+    return (
+      <span
+        aria-hidden="true"
+        className={cn(
+          "block size-[2.5px] rounded-full transition-[background-color,opacity] duration-150",
+          active ? "bg-neutral-600" : "bg-[#E2DFD7]",
+          dimmed && "opacity-25",
+        )}
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      style={{ backgroundColor: LEVEL_COLORS[level] }}
+      className={cn(
+        "block size-[10px] rounded-tl-[4.5px] rounded-tr-[1.5px] rounded-br-[4.5px] rounded-bl-[1.5px] transition-[opacity,box-shadow] duration-150",
+        active &&
+          (level === 4
+            ? "shadow-[0_0_0_2px_rgba(200,104,77,0.3)]"
+            : "shadow-[0_0_0_2px_rgba(78,120,88,0.28)]"),
+        dimmed && "opacity-18",
+      )}
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Monotone Cubic Spline Helper (Zero Overshoot)                              */
+/* -------------------------------------------------------------------------- */
+
+function buildMonotoneSpline(
+  points: readonly HorizonPoint[],
+  baselineY: number,
+): { linePath: string; areaPath: string } {
+  const n = points.length;
+  if (n === 0) return { linePath: "", areaPath: "" };
+  if (n === 1) {
+    const p = points[0];
+    return {
+      linePath: `M ${p.x} ${p.y}`,
+      areaPath: `M ${p.x} ${baselineY} L ${p.x} ${p.y} L ${p.x} ${baselineY} Z`,
+    };
+  }
+
+  const slopes: number[] = new Array(n).fill(0);
+  const deltas: number[] = new Array(n - 1).fill(0);
+
+  for (let i = 0; i < n - 1; i += 1) {
+    const dx = points[i + 1].x - points[i].x;
+    deltas[i] = dx === 0 ? 0 : (points[i + 1].y - points[i].y) / dx;
+  }
+
+  for (let i = 1; i < n - 1; i += 1) {
+    const d0 = deltas[i - 1];
+    const d1 = deltas[i];
+    if (d0 * d1 <= 0) {
+      slopes[i] = 0;
+    } else {
+      slopes[i] = (2 * d0 * d1) / (d0 + d1);
+    }
+  }
+
+  let linePath = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i += 1) {
+    const p0 = points[i];
+    const p1 = points[i + 1];
+    const dx = (p1.x - p0.x) / 3;
+    const c1x = p0.x + dx;
+    const c1y = Math.min(
+      baselineY,
+      Math.max(HORIZON_TOP, p0.y + slopes[i] * dx),
+    );
+    const c2x = p1.x - dx;
+    const c2y = Math.min(
+      baselineY,
+      Math.max(HORIZON_TOP, p1.y - slopes[i + 1] * dx),
+    );
+    linePath += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+  }
+
+  const first = points[0];
+  const last = points[n - 1];
+  const areaPath = `${linePath} L ${last.x.toFixed(1)} ${baselineY} L ${first.x.toFixed(1)} ${baselineY} Z`;
+
+  return { linePath, areaPath };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Local Horizontal Scroll Area                                               */
+/* -------------------------------------------------------------------------- */
+
+function computeHorizontalThumb(el: HTMLElement): ThumbMetrics {
+  const { scrollWidth, clientWidth, scrollLeft } = el;
+  if (scrollWidth <= clientWidth + 1) {
+    return { size: 0, offset: 0, active: false };
+  }
+  const thumbSize = Math.max(28, (clientWidth / scrollWidth) * clientWidth);
+  const maxOffset = clientWidth - thumbSize;
+  const offset =
+    maxOffset <= 0 ? 0 : (scrollLeft / (scrollWidth - clientWidth)) * maxOffset;
+  return { size: thumbSize, offset, active: true };
+}
+
+type LocalScrollHoverAreaProps = Readonly<
+  {
+    children: React.ReactNode;
+    alignEndOnMount?: boolean;
+  } & ComponentPropsWithoutRef<"div">
+>;
+
+const LocalScrollHoverArea = forwardRef<
+  HTMLDivElement,
+  LocalScrollHoverAreaProps
+>(({ className, children, alignEndOnMount = false, ...props }, ref) => {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const hasAlignedRef = useRef(false);
+  const [horizontal, setHorizontal] = useState<ThumbMetrics>({
+    size: 0,
+    offset: 0,
+    active: false,
+  });
+
+  const update = useCallback(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    setHorizontal(computeHorizontalThumb(el));
+  }, []);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+
+    if (alignEndOnMount && !hasAlignedRef.current) {
+      el.scrollLeft = el.scrollWidth - el.clientWidth;
+      hasAlignedRef.current = true;
+    }
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    for (const child of el.children) ro.observe(child);
+    el.addEventListener("scroll", update, { passive: true });
+    globalThis.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", update);
+      globalThis.removeEventListener("resize", update);
+    };
+  }, [alignEndOnMount, update, children]);
+
+  return (
+    <div
+      ref={ref}
+      className={cn("group/scrollarea relative overflow-hidden", className)}
+      {...props}
+    >
+      <div
+        ref={viewportRef}
+        className={cn(
+          "-mb-4 h-full w-full overflow-x-scroll overflow-y-hidden pb-4",
+          HIDE_SCROLLBAR,
+        )}
+      >
+        {children}
+      </div>
+
+      {horizontal.active ? (
+        <div
+          className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-1 opacity-0 transition-opacity duration-200 group-hover/scrollarea:opacity-100"
+          aria-hidden="true"
+        >
+          <div
+            className="absolute bottom-0 h-1 rounded-full bg-neutral-300"
+            style={{ width: horizontal.size, left: horizontal.offset }}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+});
+LocalScrollHoverArea.displayName = "LocalScrollHoverArea";
+
+/* -------------------------------------------------------------------------- */
+/* Rolling Last-12-Months Data Helpers                                        */
+/* -------------------------------------------------------------------------- */
 
 function pad(n: number) {
   return n.toString().padStart(2, "0");
 }
 
-function toDateKey(year: number, month: number, day: number) {
-  return `${year}-${pad(month + 1)}-${pad(day)}`;
+function toDateKey(date: Date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-function parseYearFromDate(date: string): number | null {
-  const year = Number.parseInt(date.slice(0, 4), 10);
-  return Number.isFinite(year) ? year : null;
+function clampLevel(raw: unknown): ContributionLevel | undefined {
+  if (raw === 0 || raw === 1 || raw === 2 || raw === 3 || raw === 4) return raw;
+  return undefined;
 }
 
-function filterByYear(
-  contributions: Map<string, number>,
-  year: number,
-): Map<string, number> {
-  const prefix = `${year}-`;
-  const filtered = new Map<string, number>();
-  for (const [date, count] of contributions) {
-    if (date.startsWith(prefix)) filtered.set(date, count);
-  }
-  return filtered;
-}
-
-function deriveAvailableYears(
-  contributions: Map<string, number>,
-  selectedYear: number,
-  years?: number[],
-): number[] {
-  if (years?.length) {
-    return [...new Set(years)].sort((a, b) => b - a);
-  }
-
-  const fromData = new Set<number>();
-  for (const date of contributions.keys()) {
-    const y = parseYearFromDate(date);
-    if (y !== null) fromData.add(y);
-  }
-  fromData.add(selectedYear);
-
-  const sorted = [...fromData].sort((a, b) => b - a);
-  if (sorted.length > 1) return sorted;
-
-  const current = new Date().getFullYear();
-  return Array.from({ length: 5 }, (_, i) => current - i);
-}
-
-function normalizeContributions(
+function normalizeManualContributions(
   input?: Record<string, number> | ContributionDay[],
-): Map<string, number> {
-  const map = new Map<string, number>();
+): DayMap {
+  const map: DayMap = new Map();
   if (!input) return map;
 
   if (Array.isArray(input)) {
-    for (const { date, count } of input) {
-      if (count > 0) map.set(date, count);
+    for (const item of input) {
+      if (item.count > 0) {
+        map.set(item.date, {
+          count: item.count,
+          level: clampLevel(item.level),
+        });
+      }
     }
     return map;
   }
 
   for (const [date, count] of Object.entries(input)) {
-    if (count > 0) map.set(date, count);
+    if (count > 0) map.set(date, { count });
   }
   return map;
-}
-
-function getGraphStart(year: number): Date {
-  const jan1 = new Date(year, 0, 1);
-  const start = new Date(jan1);
-  start.setDate(jan1.getDate() - jan1.getDay());
-  start.setHours(0, 0, 0, 0);
-  return start;
-}
-
-function cellToDate(graphStart: Date, week: number, day: number): Date {
-  const date = new Date(graphStart);
-  date.setDate(graphStart.getDate() + week * 7 + day);
-  return date;
 }
 
 function countToLevel(count: number, max: number): ContributionLevel {
   if (count <= 0 || max <= 0) return 0;
   const ratio = count / max;
-  if (ratio <= 0.25) return 1;
-  if (ratio <= 0.5) return 2;
-  if (ratio <= 0.75) return 3;
+  if (ratio <= 0.2) return 1;
+  if (ratio <= 0.45) return 2;
+  if (ratio <= 0.72) return 3;
   return 4;
 }
 
-// Deterministic demo — sparse Q1, Apr–Jun cluster, lighter H2.
-function generateDemoContributions(year: number): Map<string, number> {
-  const map = new Map<string, number>();
+function buildRollingYearGraph(data: DayMap): {
+  grid: GraphCell[][];
+  monthLabels: MonthLabel[];
+  horizonPoints: HorizonPoint[];
+  peakWeekIndex: number;
+  peakWeekTotal: number;
+  total: number;
+  activeDays: number;
+  longestStreak: number;
+  levelCounts: Record<ContributionLevel, number>;
+} {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const windowStart = new Date(
+    today.getFullYear() - 1,
+    today.getMonth(),
+    today.getDate() + 1,
+  );
 
-  for (let month = 0; month < 12; month++) {
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const graphStart = new Date(windowStart);
+  graphStart.setDate(windowStart.getDate() - windowStart.getDay());
 
-    for (let day = 1; day <= daysInMonth; day++) {
-      const seed = year * 10_000 + month * 100 + day;
+  const totalDaysInSpan =
+    Math.round((today.getTime() - graphStart.getTime()) / 86_400_000) + 1;
+  const weeks = Math.ceil(totalDaysInSpan / 7);
 
-      if (month >= 3 && month <= 5) {
-        if (seed % 11 === 0) continue;
-        map.set(toDateKey(year, month, day), (seed % 10) + 1);
-        continue;
-      }
-
-      if (seed % 9 === 0 || seed % 13 === 0) {
-        map.set(toDateKey(year, month, day), (seed % 5) + 1);
-      }
-    }
+  let maxCount = 0;
+  for (const rec of data.values()) {
+    if (rec.count > maxCount) maxCount = rec.count;
   }
 
-  return map;
-}
-
-function buildGraph(
-  year: number,
-  contributions: Map<string, number>,
-): { grid: GraphCell[][]; total: number } {
-  const graphStart = getGraphStart(year);
-  const max = Math.max(0, ...contributions.values());
   let total = 0;
+  let activeDays = 0;
+  let runningStreak = 0;
+  let longestStreak = 0;
+  const levelCounts: Record<ContributionLevel, number> = {
+    0: 0,
+    1: 0,
+    2: 0,
+    3: 0,
+    4: 0,
+  };
 
-  const grid: GraphCell[][] = Array.from({ length: WEEKS }, (_, week) =>
+  const weekTotals: number[] = new Array(weeks).fill(0);
+
+  const grid: GraphCell[][] = Array.from({ length: weeks }, (_, week) =>
     Array.from({ length: 7 }, (_, day) => {
-      const date = cellToDate(graphStart, week, day);
-      const inYear = date.getFullYear() === year;
+      const date = new Date(
+        graphStart.getFullYear(),
+        graphStart.getMonth(),
+        graphStart.getDate() + week * 7 + day,
+      );
+      const key = toDateKey(date);
+      const inRange = date >= windowStart && date <= today;
 
-      if (!inYear) {
-        return { level: 0, count: 0, date, inYear: false };
+      if (!inRange) {
+        return { key, level: 0, count: 0, date, inRange: false };
       }
 
-      const key = toDateKey(
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate(),
-      );
-      const count = contributions.get(key) ?? 0;
-      total += count;
+      const record = data.get(key);
+      const count = record?.count ?? 0;
+      const level =
+        count <= 0 ? 0 : (record?.level ?? countToLevel(count, maxCount));
 
-      return {
-        level: countToLevel(count, max),
-        count,
-        date,
-        inYear: true,
-      };
+      total += count;
+      weekTotals[week] += count;
+      levelCounts[level] += 1;
+
+      if (count > 0) {
+        activeDays += 1;
+        runningStreak += 1;
+        if (runningStreak > longestStreak) longestStreak = runningStreak;
+      } else {
+        runningStreak = 0;
+      }
+
+      return { key, level, count, date, inRange: true };
     }),
   );
 
-  return { grid, total };
-}
+  let peakWeekTotal = 0;
+  let peakWeekIndex = -1;
+  for (let w = 0; w < weeks; w += 1) {
+    if (weekTotals[w] > peakWeekTotal) {
+      peakWeekTotal = weekTotals[w];
+      peakWeekIndex = w;
+    }
+  }
 
-function computeMonthLabels(year: number): { label: string; week: number }[] {
-  const start = getGraphStart(year);
-  const labels: { label: string; week: number }[] = [];
+  const safePeak = Math.max(1, peakWeekTotal);
+  const horizonPoints: HorizonPoint[] = weekTotals.map((weekTotal, w) => ({
+    x: w * COL + CELL_SIZE / 2,
+    y: HORIZON_BASE - (weekTotal / safePeak) * (HORIZON_BASE - HORIZON_TOP),
+    total: weekTotal,
+  }));
+
+  const monthLabels: MonthLabel[] = [];
   let lastMonth = -1;
+  let lastLabelWeek = -99;
 
-  for (let w = 0; w < WEEKS; w++) {
-    const date = new Date(start);
-    date.setDate(start.getDate() + w * 7);
-    const month = date.getMonth();
+  for (let w = 0; w < weeks; w += 1) {
+    const firstInRange = grid[w]?.find((cell) => cell.inRange);
+    if (!firstInRange) continue;
+    const month = firstInRange.date.getMonth();
     if (month !== lastMonth) {
-      labels.push({ label: MONTHS[month], week: w });
+      if (w - lastLabelWeek >= 2) {
+        monthLabels.push({ label: MONTHS[month], week: w });
+        lastLabelWeek = w;
+      } else if (monthLabels.length === 1 && lastLabelWeek === 0) {
+        monthLabels[0] = { label: MONTHS[month], week: w };
+        lastLabelWeek = w;
+      }
       lastMonth = month;
     }
   }
 
-  return labels;
+  return {
+    grid,
+    monthLabels,
+    horizonPoints,
+    peakWeekIndex,
+    peakWeekTotal,
+    total,
+    activeDays,
+    longestStreak,
+    levelCounts,
+  };
 }
 
-const LEVEL_FILL: Record<ContributionLevel, string> = {
-  0: "#ebedf0",
-  1: "#9be9a8",
-  2: "#40c463",
-  3: "#30a14e",
-  4: "#216e39",
-};
-
-function contributionCellSrc(
-  level: ContributionLevel,
-  inYear: boolean,
-): string {
-  const fill = inYear ? LEVEL_FILL[level] : "transparent";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" rx="2" fill="${fill}"/></svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
-
-function formatTooltip(date: Date, count: number, username: string) {
-  const label = date.toLocaleDateString("en-US", {
+function formatDateShort(date: Date): string {
+  return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
   });
-  if (count === 0) return `No contributions on ${label}`;
-  return `${count} contribution${count === 1 ? "" : "s"} on ${label} — ${username}`;
 }
 
-type YearDropdownProps = Readonly<{
-  years: readonly number[];
-  value: number;
-  onChange: (year: number) => void;
-}>;
-
-function YearDropdown({ years, value, onChange }: YearDropdownProps) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  const close = useCallback(() => setOpen(false), []);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) close();
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [close, open]);
-
-  const handleSelect = (year: number) => {
-    onChange(year);
-    close();
-  };
-
-  return (
-    <div
-      ref={rootRef}
-      data-slot="github-contribution-card-year-selector"
-      className="relative z-20 min-w-17 shrink-0"
-    >
-      <select
-        aria-label="Contribution years"
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="sr-only"
-        tabIndex={-1}
-      >
-        {years.map((year) => (
-          <option key={year} value={year}>
-            {year}
-          </option>
-        ))}
-      </select>
-
-      <button
-        type="button"
-        aria-haspopup="true"
-        aria-expanded={open}
-        aria-label={`Contribution year, ${value}`}
-        onClick={() => setOpen((current) => !current)}
-        className={cn(
-          "flex w-full items-center justify-between gap-2 border border-neutral-200 bg-white px-2 py-1 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50",
-          open
-            ? "relative z-10 rounded-t-md rounded-b-none border-b-transparent bg-neutral-50"
-            : "rounded-md",
-        )}
-      >
-        <span className="tabular-nums">{value}</span>
-        <span className="text-neutral-400" aria-hidden>
-          {open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-        </span>
-      </button>
-
-      {open ? (
-        <div className="absolute top-[calc(100%-1px)] right-0 left-0 z-10 overflow-hidden rounded-b-md border border-t-0 border-neutral-200 bg-white shadow-sm">
-          <ul className="max-h-32 scrollbar-thin overflow-y-auto py-0.5">
-            {years.map((year) => {
-              const selected = year === value;
-              return (
-                <li key={year}>
-                  <button
-                    type="button"
-                    onClick={() => handleSelect(year)}
-                    className={cn(
-                      "flex w-full px-2 py-1 text-left text-[11px] tabular-nums transition-colors",
-                      selected
-                        ? "bg-neutral-100 font-medium text-neutral-900"
-                        : "text-neutral-600 hover:bg-neutral-50",
-                    )}
-                  >
-                    {year}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ) : null}
-    </div>
-  );
-}
+/* -------------------------------------------------------------------------- */
+/* GithubContributionCard Component                                           */
+/* -------------------------------------------------------------------------- */
 
 export const GithubContributionCard = forwardRef<
   HTMLDivElement,
@@ -538,91 +591,470 @@ export const GithubContributionCard = forwardRef<
   (
     {
       className,
-      year: yearProp,
-      years: yearsProp,
       username = "bidyut10",
+      apiUrl,
       contributions: contributionsInput,
-      onYearChange,
+      year: _year,
+      years: _years,
+      onYearChange: _onYearChange,
       ...props
     },
     ref,
   ) => {
-    const [internalYear, setInternalYear] = useState(
-      () => yearProp ?? new Date().getFullYear(),
-    );
-    const selectedYear = yearProp ?? internalYear;
+    void _year;
+    void _years;
+    void _onYearChange;
 
-    const allContributions = useMemo(
-      () => normalizeContributions(contributionsInput),
+    const rawId = useId();
+    const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
+    const horizonGradId = `gh-horizon-grad-${safeId}`;
+    const reducedMotion = Boolean(useReducedMotion());
+    const hasManualData = contributionsInput !== undefined;
+
+    const [fetchedData, setFetchedData] = useState<DayMap>(() => new Map());
+    const [status, setStatus] = useState<LoadStatus>(() =>
+      hasManualData ? "ready" : "loading",
+    );
+    const [retryNonce, setRetryNonce] = useState(0);
+    const [inspected, setInspected] = useState<{
+      cell: GraphCell;
+      weekIndex: number;
+    } | null>(null);
+    const [filterLevel, setFilterLevel] = useState<ContributionLevel | null>(
+      null,
+    );
+
+    useEffect(() => {
+      if (hasManualData) {
+        const frame = requestAnimationFrame(() => setStatus("ready"));
+        return () => cancelAnimationFrame(frame);
+      }
+
+      const trimmedUser = username.trim();
+      if (!trimmedUser) {
+        const frame = requestAnimationFrame(() => {
+          setFetchedData(new Map());
+          setStatus("error");
+        });
+        return () => cancelAnimationFrame(frame);
+      }
+
+      const controller = new AbortController();
+      const endpoint =
+        apiUrl ??
+        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(trimmedUser)}?y=last`;
+
+      const loadingFrame = requestAnimationFrame(() => setStatus("loading"));
+
+      fetch(endpoint, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      })
+        .then(async (response) => {
+          cancelAnimationFrame(loadingFrame);
+          if (!response.ok) {
+            throw new Error(`Request failed (${response.status})`);
+          }
+          const payload = (await response.json()) as ApiContributionResponse;
+          const map: DayMap = new Map();
+
+          if (Array.isArray(payload.contributions)) {
+            for (const entry of payload.contributions) {
+              if (entry && typeof entry.date === "string" && entry.count > 0) {
+                map.set(entry.date, {
+                  count: entry.count,
+                  level: clampLevel(entry.level),
+                });
+              }
+            }
+          }
+
+          setFetchedData(map);
+          setStatus("ready");
+        })
+        .catch((err: unknown) => {
+          cancelAnimationFrame(loadingFrame);
+          if (err instanceof DOMException && err.name === "AbortError") return;
+          setFetchedData(new Map());
+          setStatus("error");
+        });
+
+      return () => {
+        cancelAnimationFrame(loadingFrame);
+        controller.abort();
+      };
+    }, [apiUrl, hasManualData, retryNonce, username]);
+
+    const manualData = useMemo(
+      () => normalizeManualContributions(contributionsInput),
       [contributionsInput],
     );
 
-    const hasUserData = contributionsInput !== undefined;
+    const activeData = hasManualData ? manualData : fetchedData;
 
-    const availableYears = useMemo(
-      () => deriveAvailableYears(allContributions, selectedYear, yearsProp),
-      [allContributions, selectedYear, yearsProp],
+    const {
+      grid,
+      monthLabels,
+      horizonPoints,
+      peakWeekIndex,
+      peakWeekTotal,
+      total,
+      activeDays,
+      longestStreak,
+      levelCounts,
+    } = useMemo(() => buildRollingYearGraph(activeData), [activeData]);
+
+    const { linePath, areaPath } = useMemo(
+      () => buildMonotoneSpline(horizonPoints, HORIZON_BASE),
+      [horizonPoints],
     );
 
-    const yearContributions = useMemo(() => {
-      if (!hasUserData) return generateDemoContributions(selectedYear);
-      return filterByYear(allContributions, selectedYear);
-    }, [allContributions, hasUserData, selectedYear]);
+    const graphWidth = grid.length * COL - GAP;
+    const isLoading = !hasManualData && status === "loading";
+    const isError = !hasManualData && status === "error";
 
-    const { grid, total } = useMemo(
-      () => buildGraph(selectedYear, yearContributions),
-      [selectedYear, yearContributions],
-    );
+    const activeHorizonPoint =
+      inspected !== null ? horizonPoints[inspected.weekIndex] : null;
+    const peakPoint =
+      peakWeekIndex >= 0 && peakWeekTotal > 0
+        ? horizonPoints[peakWeekIndex]
+        : null;
 
-    const monthLabels = useMemo(
-      () => computeMonthLabels(selectedYear),
-      [selectedYear],
-    );
-    const graphWidth = WEEKS * COL - GAP;
-
-    const handleYearSelect = (nextYear: number) => {
-      if (yearProp === undefined) setInternalYear(nextYear);
-      onYearChange?.(nextYear);
-    };
+    const handleRetry = useCallback(() => {
+      setRetryNonce((prev) => prev + 1);
+    }, []);
 
     return (
       <div
         ref={ref}
         data-slot="github-contribution-card"
+        data-status={status}
         className={cn(
-          "max-w-sm rounded-3xl border border-neutral-100 bg-white p-4 font-sans shadow-lg shadow-black/5 select-none",
+          "w-full max-w-[776px] rounded-[22px] bg-white px-6 py-5 font-sans select-none",
+          "shadow-[0_18px_48px_-18px_rgba(15,23,42,0.085),0_3px_12px_-3px_rgba(15,23,42,0.04),0_1px_2px_rgba(15,23,42,0.025)]",
           className,
         )}
         {...props}
       >
+        {/* Header — Pure Editorial Typography, Zero Icon/Pill Backgrounds */}
         <div
           data-slot="github-contribution-card-header"
-          className="relative z-10 mb-3 flex items-center justify-between gap-2"
+          className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2"
         >
-          <p className="text-sm text-neutral-700">
-            <span className="font-semibold text-neutral-900">
-              {total.toLocaleString("en-US")}
-            </span>{" "}
-            contributions in {selectedYear}
-          </p>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-[11.5px] text-neutral-400">
+              <a
+                href={`https://github.com/${encodeURIComponent(username)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-0.5 font-mono text-neutral-500 transition-colors duration-150 hover:text-neutral-950 focus-visible:outline-none"
+              >
+                <span>@{username}</span>
+                <ArrowUpRightIcon className="h-3 w-3 opacity-55 transition-opacity duration-150 group-hover:opacity-100" />
+              </a>
+              <span aria-hidden="true" className="text-neutral-300">
+                ·
+              </span>
+              <span>Last 12 months</span>
+            </div>
 
-          <YearDropdown
-            years={availableYears}
-            value={selectedYear}
-            onChange={handleYearSelect}
-          />
+            <div className="mt-1">
+              {isLoading ? (
+                <span className="inline-block h-6 w-36 animate-pulse rounded bg-[#F3F2EE]" />
+              ) : (
+                <motion.p
+                  key={`total-${total}`}
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { opacity: 0, y: 4, filter: "blur(3px)" }
+                  }
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.34, ease: EASE_OUT }}
+                  className="flex items-baseline gap-1.5"
+                >
+                  <span className="text-[22px] leading-none font-semibold tracking-[-0.03em] text-neutral-950 tabular-nums">
+                    {total.toLocaleString("en-US")}
+                  </span>
+                  <span className="text-[13px] font-normal text-neutral-400">
+                    contributions
+                  </span>
+                </motion.p>
+              )}
+            </div>
+          </div>
+
+          {/* Right Inspector — Pure Borderless/Backgroundless Morphing Readout */}
+          <div className="flex h-6 shrink-0 items-center justify-end text-[12px]">
+            <AnimatePresence mode="wait" initial={false}>
+              {inspected ? (
+                <motion.div
+                  key={inspected.cell.key}
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { opacity: 0, y: 3, filter: "blur(2px)" }
+                  }
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={
+                    reducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -3, filter: "blur(2px)" }
+                  }
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.16,
+                    ease: EASE_OUT,
+                  }}
+                  className="flex items-center gap-2 tracking-[-0.01em]"
+                >
+                  <span className="flex size-2.5 items-center justify-center">
+                    <CanopyMark level={inspected.cell.level} />
+                  </span>
+                  <span className="font-medium text-neutral-900 tabular-nums">
+                    {inspected.cell.count === 0
+                      ? "Quiet day"
+                      : `${inspected.cell.count} contribution${inspected.cell.count === 1 ? "" : "s"}`}
+                  </span>
+                  <span aria-hidden="true" className="text-neutral-300">
+                    ·
+                  </span>
+                  <span className="text-neutral-500">
+                    {formatDateShort(inspected.cell.date)}
+                  </span>
+                  {activeHorizonPoint ? (
+                    <>
+                      <span aria-hidden="true" className="text-neutral-200">
+                        /
+                      </span>
+                      <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
+                        {activeHorizonPoint.total} wk
+                      </span>
+                    </>
+                  ) : null}
+                </motion.div>
+              ) : filterLevel !== null && !isLoading ? (
+                <motion.div
+                  key={`filter-${filterLevel}`}
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { opacity: 0, y: 3, filter: "blur(2px)" }
+                  }
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={
+                    reducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -3, filter: "blur(2px)" }
+                  }
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.16,
+                    ease: EASE_OUT,
+                  }}
+                  className="flex items-center gap-2 tracking-[-0.01em]"
+                >
+                  <span className="flex size-2.5 items-center justify-center">
+                    <CanopyMark level={filterLevel} />
+                  </span>
+                  <span className="font-medium text-neutral-900">
+                    {LEVEL_NAMES[filterLevel]}
+                  </span>
+                  <span aria-hidden="true" className="text-neutral-300">
+                    ·
+                  </span>
+                  <span className="text-neutral-500 tabular-nums">
+                    {levelCounts[filterLevel]} day
+                    {levelCounts[filterLevel] === 1 ? "" : "s"}
+                  </span>
+                </motion.div>
+              ) : isError ? (
+                <motion.button
+                  key="retry"
+                  type="button"
+                  initial={reducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  onClick={handleRetry}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-red-600 transition-colors duration-150 hover:text-red-700 focus-visible:outline-none"
+                >
+                  <RefreshIcon className="h-3.5 w-3.5" />
+                  <span>Retry</span>
+                </motion.button>
+              ) : !isLoading ? (
+                <motion.div
+                  key="summary"
+                  initial={reducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex items-center gap-2.5 text-[11.5px] text-neutral-400"
+                >
+                  <span className="tabular-nums">
+                    <span className="font-medium text-neutral-800">
+                      {activeDays}
+                    </span>{" "}
+                    active days
+                  </span>
+                  <span aria-hidden="true" className="text-neutral-200">
+                    ·
+                  </span>
+                  <span className="tabular-nums">
+                    <span className="font-medium text-neutral-800">
+                      {longestStreak}d
+                    </span>{" "}
+                    streak
+                  </span>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </div>
         </div>
 
-        <LocalScrollHoverArea axis="x" className="w-full">
-          <div className="inline-flex min-w-max flex-col" style={{ gap: GAP }}>
+        {/* Synchronized Weekly Growth Horizon + 53-Week Leaf Canopy */}
+        <LocalScrollHoverArea alignEndOnMount className="w-full">
+          <div
+            className="inline-flex min-w-max flex-col"
+            onMouseLeave={() => setInspected(null)}
+          >
+            {/* 1. Weekly Botanical Horizon Curve (exact 53-week alignment) */}
             <div
-              className="relative h-4"
-              style={{ width: graphWidth, marginLeft: 27 }}
+              className="relative mb-1.5"
+              style={{
+                width: graphWidth,
+                height: HORIZON_H,
+                marginLeft: DAY_AXIS_W + AXIS_GAP,
+              }}
+            >
+              <svg
+                width={graphWidth}
+                height={HORIZON_H}
+                viewBox={`0 0 ${graphWidth} ${HORIZON_H}`}
+                fill="none"
+                aria-hidden="true"
+                className="overflow-visible"
+              >
+                <defs>
+                  <linearGradient
+                    id={horizonGradId}
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#4E7858" stopOpacity="0.16" />
+                    <stop offset="100%" stopColor="#4E7858" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+
+                {/* Quiet horizontal ground line */}
+                <line
+                  x1={0}
+                  y1={HORIZON_BASE}
+                  x2={graphWidth}
+                  y2={HORIZON_BASE}
+                  stroke="#EFECE6"
+                  strokeWidth="1"
+                />
+
+                {!isLoading && linePath ? (
+                  <>
+                    <motion.path
+                      key={`area-${total}`}
+                      d={areaPath}
+                      fill={`url(#${horizonGradId})`}
+                      initial={reducedMotion ? false : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{
+                        duration: reducedMotion ? 0 : 0.65,
+                        delay: reducedMotion ? 0 : 0.1,
+                        ease: EASE_OUT,
+                      }}
+                    />
+
+                    <motion.path
+                      key={`line-${total}`}
+                      d={linePath}
+                      stroke="#4E7858"
+                      strokeOpacity="0.72"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={
+                        reducedMotion ? false : { pathLength: 0, opacity: 0.4 }
+                      }
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{
+                        duration: reducedMotion ? 0 : 0.85,
+                        ease: EASE_OUT,
+                      }}
+                    />
+
+                    {/* Subtle terracotta seed resting at the year's highest crest */}
+                    {peakPoint && !activeHorizonPoint ? (
+                      <motion.circle
+                        cx={peakPoint.x}
+                        cy={peakPoint.y}
+                        r="2.4"
+                        fill="#C8684D"
+                        initial={reducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 0.9 }}
+                        transition={{
+                          duration: 0.3,
+                          delay: reducedMotion ? 0 : 0.55,
+                        }}
+                      />
+                    ) : null}
+
+                    {/* Live spring-gliding horizon crosshair + dot when inspecting a day */}
+                    {activeHorizonPoint ? (
+                      <motion.g
+                        initial={false}
+                        animate={{ x: activeHorizonPoint.x }}
+                        transition={
+                          reducedMotion ? { duration: 0.06 } : TRACKER_SPRING
+                        }
+                      >
+                        <line
+                          x1={0}
+                          y1={activeHorizonPoint.y}
+                          x2={0}
+                          y2={HORIZON_BASE + 2}
+                          stroke="#C8684D"
+                          strokeOpacity="0.35"
+                          strokeWidth="1"
+                          strokeDasharray="2 2"
+                        />
+                        <motion.circle
+                          cx={0}
+                          initial={false}
+                          animate={{ cy: activeHorizonPoint.y }}
+                          transition={
+                            reducedMotion ? { duration: 0.06 } : TRACKER_SPRING
+                          }
+                          r="3"
+                          fill="#FFFFFF"
+                          stroke="#C8684D"
+                          strokeWidth="1.6"
+                        />
+                      </motion.g>
+                    ) : null}
+                  </>
+                ) : null}
+              </svg>
+            </div>
+
+            {/* 2. Month Markers */}
+            <div
+              className="relative mb-1.5 h-3.5"
+              style={{
+                width: graphWidth,
+                marginLeft: DAY_AXIS_W + AXIS_GAP,
+              }}
             >
               {monthLabels.map(({ label, week }) => (
                 <span
                   key={`${label}-${week}`}
-                  className="absolute top-0 text-[10px] text-neutral-500"
+                  className="absolute top-0 text-[10px] font-medium tracking-[0.01em] text-neutral-400"
                   style={{ left: week * COL }}
                 >
                   {label}
@@ -630,83 +1062,166 @@ export const GithubContributionCard = forwardRef<
               ))}
             </div>
 
-            <div className="flex" style={{ gap: GAP }}>
+            {/* 3. Weekday Axis + 53×7 Leaf-Cut Canopy */}
+            <div className="flex" style={{ gap: AXIS_GAP }}>
               <div
-                className="relative shrink-0 text-[10px] text-neutral-500"
-                style={{ width: 24, height: 7 * COL - GAP }}
+                className="relative shrink-0 text-[9.5px] text-neutral-400/85"
+                style={{ width: DAY_AXIS_W, height: 7 * COL - GAP }}
               >
                 {DAY_LABELS.map(({ row, label }) => (
                   <span
                     key={label}
                     className="absolute leading-none"
-                    style={{ top: row * COL + 1 }}
+                    style={{ top: row * COL + 0.5 }}
                   >
                     {label}
                   </span>
                 ))}
               </div>
 
-              <div className="flex" style={{ gap: GAP }}>
-                {grid.map((week) => {
-                  const weekStart = week[0].date!;
-                  return (
-                    <div
-                      key={toDateKey(
-                        weekStart.getFullYear(),
-                        weekStart.getMonth(),
-                        weekStart.getDate(),
-                      )}
-                      className="flex flex-col"
-                      style={{ gap: GAP }}
-                      data-slot="github-contribution-card-week"
-                    >
-                      {week.map((cell) => {
-                        const cellDate = cell.date!;
-                        const tooltip = formatTooltip(
-                          cellDate,
-                          cell.count,
-                          username,
-                        );
-
+              <div className="relative flex" style={{ gap: GAP }}>
+                {grid.map((week, weekIndex) => (
+                  <motion.div
+                    key={
+                      isLoading
+                        ? `loading-${weekIndex}`
+                        : (week[0]?.key ?? `w-${weekIndex}`)
+                    }
+                    initial={
+                      reducedMotion || isLoading ? false : { opacity: 0, y: 3 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={
+                      reducedMotion || isLoading
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.32,
+                            delay: Math.min(weekIndex * 0.006, 0.32),
+                            ease: EASE_OUT,
+                          }
+                    }
+                    className="flex flex-col"
+                    style={{ gap: GAP }}
+                    data-slot="github-contribution-card-week"
+                  >
+                    {week.map((cell) => {
+                      if (!cell.inRange) {
                         return (
-                          // Data-URI SVG cells — native img+alt for a11y; not a Next.js LCP image.
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            key={toDateKey(
-                              cellDate.getFullYear(),
-                              cellDate.getMonth(),
-                              cellDate.getDate(),
-                            )}
-                            alt={tooltip || ""}
-                            aria-hidden={!tooltip}
-                            title={tooltip || undefined}
-                            src={contributionCellSrc(cell.level, cell.inYear)}
-                            width={10}
-                            height={10}
-                            className={cn(CELL, "block")}
+                          <span
+                            key={cell.key}
+                            aria-hidden="true"
+                            style={{ width: CELL_SIZE, height: CELL_SIZE }}
+                            className="block"
                           />
                         );
-                      })}
-                    </div>
-                  );
-                })}
+                      }
+
+                      if (isLoading) {
+                        return (
+                          <motion.span
+                            key={cell.key}
+                            aria-hidden="true"
+                            animate={
+                              reducedMotion
+                                ? undefined
+                                : { opacity: [0.28, 0.85, 0.28] }
+                            }
+                            transition={{
+                              duration: 1.35,
+                              repeat: Number.POSITIVE_INFINITY,
+                              delay: (weekIndex % 10) * 0.07,
+                              ease: "easeInOut",
+                            }}
+                            style={{ width: CELL_SIZE, height: CELL_SIZE }}
+                            className="flex items-center justify-center"
+                          >
+                            <span className="size-[2.5px] rounded-full bg-[#DCD8CE]" />
+                          </motion.span>
+                        );
+                      }
+
+                      const isCellActive = inspected?.cell.key === cell.key;
+                      const isDimmed =
+                        filterLevel !== null && cell.level !== filterLevel;
+
+                      return (
+                        <button
+                          key={cell.key}
+                          type="button"
+                          aria-label={`${cell.count === 0 ? "No contributions" : `${cell.count} contribution${cell.count === 1 ? "" : "s"}`} on ${formatDateShort(cell.date)}`}
+                          onMouseEnter={() => setInspected({ cell, weekIndex })}
+                          onFocus={() => setInspected({ cell, weekIndex })}
+                          onBlur={() =>
+                            setInspected((prev) =>
+                              prev?.cell.key === cell.key ? null : prev,
+                            )
+                          }
+                          onClick={() =>
+                            setInspected((prev) =>
+                              prev?.cell.key === cell.key
+                                ? null
+                                : { cell, weekIndex },
+                            )
+                          }
+                          style={{ width: CELL_SIZE, height: CELL_SIZE }}
+                          className="flex cursor-pointer items-center justify-center p-0 outline-none"
+                        >
+                          <CanopyMark
+                            level={cell.level}
+                            active={isCellActive}
+                            dimmed={isDimmed}
+                          />
+                        </button>
+                      );
+                    })}
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
         </LocalScrollHoverArea>
 
+        {/* Subtle Interactive Bottom Bar — Zero Clutter */}
         <div
           data-slot="github-contribution-card-footer"
-          className="mt-3 flex items-center justify-end gap-1 text-[10px] text-neutral-500"
+          className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[10.5px] text-neutral-400"
         >
-          <span>Less</span>
-          {([0, 1, 2, 3, 4] as ContributionLevel[]).map((level) => (
-            <div
-              key={level}
-              className={cn("h-2.5 w-2.5 rounded-xs", LEVEL_BG[level])}
-            />
-          ))}
-          <span>More</span>
+          <span className="tabular-nums">
+            {peakWeekTotal > 0 && !isLoading
+              ? `Peak week · ${peakWeekTotal} contributions`
+              : "Hover any day or stage to inspect"}
+          </span>
+
+          <div
+            className="flex items-center gap-2"
+            onMouseLeave={() => setFilterLevel(null)}
+          >
+            <span>Quiet</span>
+            <div className="flex items-center gap-1.5">
+              {([0, 1, 2, 3, 4] as ContributionLevel[]).map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  aria-label={`Highlight ${LEVEL_NAMES[level]}`}
+                  aria-pressed={filterLevel === level}
+                  onMouseEnter={() => setFilterLevel(level)}
+                  onFocus={() => setFilterLevel(level)}
+                  onBlur={() => setFilterLevel(null)}
+                  onClick={() =>
+                    setFilterLevel((prev) => (prev === level ? null : level))
+                  }
+                  className="flex size-3.5 cursor-pointer items-center justify-center p-0 outline-none"
+                >
+                  <CanopyMark
+                    level={level}
+                    active={filterLevel === level}
+                    dimmed={filterLevel !== null && filterLevel !== level}
+                  />
+                </button>
+              ))}
+            </div>
+            <span>Bloom</span>
+          </div>
         </div>
       </div>
     );

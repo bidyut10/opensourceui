@@ -1,29 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-
 import { AnalyticsTracker } from "@/components/system/analytics";
 import { NavigationLoader } from "@/app/_shared/navigation/navigation-loader";
 import { PathMemoryTracker } from "@/app/_shared/navigation/path-memory-tracker";
 import { ScrollMemory } from "@/app/_shared/scroll/scroll-memory";
-import { ScrollToTopButton } from "@/app/_shared/scroll/scroll-to-top-button";
 import { JsonLd, getRootSiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { Suspense } from "react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-serif-display",
-  weight: "400",
+const caveat = localFont({
+  src: "../public/fonts/caveat.woff2",
+  weight: "400 700",
+  variable: "--font-caveat",
   display: "swap",
 });
-const geistMono = Geist_Mono({
+
+const geistSans = localFont({
+  src: "../public/fonts/geist-sans.woff2",
+  weight: "100 900",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const instrumentSerif = localFont({
+  src: "../public/fonts/instrument-serif.woff2",
+  weight: "400",
+  variable: "--font-serif-display",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "../public/fonts/geist-mono.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
@@ -63,11 +74,11 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: siteConfig.ogImage,
+        url: `${siteConfig.url}${siteConfig.ogImage}?v=${siteConfig.ogImageVersion}`,
         width: 1200,
         height: 630,
         alt: `${siteConfig.displayName} — free React UI components`,
-        type: "image/png",
+        type: "image/webp",
       },
     ],
   },
@@ -79,7 +90,7 @@ export const metadata: Metadata = {
     site: siteConfig.author.twitter,
     images: [
       {
-        url: siteConfig.ogImage,
+        url: `${siteConfig.url}${siteConfig.ogImage}?v=${siteConfig.ogImageVersion}`,
         width: 1200,
         height: 630,
         alt: `${siteConfig.displayName} — free React UI components`,
@@ -110,10 +121,14 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased selection:bg-neutral-800 selection:text-white`}
+      className={`${geistSans.variable} ${caveat.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased selection:bg-neutral-800 selection:text-white`}
     >
       <head>
         <meta name="google-adsense-account" content="ca-pub-4335003979886463" />
+        <meta
+          name="dmca-site-verification"
+          content="RkUyN0VZb25ELzNIbU9hVmRnYVIwZz090"
+        />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4335003979886463"
@@ -132,7 +147,6 @@ export default function RootLayout({
           <ScrollMemory />
         </Suspense>
         <NavigationLoader />
-        <ScrollToTopButton />
       </body>
     </html>
   );

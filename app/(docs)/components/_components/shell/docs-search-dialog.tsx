@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Search, X } from "lucide-react";
+import {
+  DuotoneChevronRightIcon,
+  DuotoneClearIcon,
+  DuotoneSearchIcon,
+} from "../shared/duotone-icons";
 
 import { cn } from "@/lib/cn";
 import { getCategoryPath } from "@/lib/showcase/category-slug";
@@ -190,10 +194,9 @@ export function DocsSearchDialog({ categories }: DocsSearchDialogProps) {
         <div className="shrink-0 border-b border-neutral-200/40 p-3">
           <label className="relative block">
             <span className="sr-only">Search components</span>
-            <Search
+            <DuotoneSearchIcon
               size={16}
               className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
-              aria-hidden
             />
             <input
               ref={inputRef}
@@ -233,7 +236,7 @@ export function DocsSearchDialog({ categories }: DocsSearchDialogProps) {
                 aria-label="Clear search"
                 className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-white/60 hover:text-neutral-600"
               >
-                <X size={16} aria-hidden />
+                <DuotoneClearIcon size={16} />
               </button>
             ) : null}
           </label>
@@ -276,10 +279,9 @@ export function DocsSearchDialog({ categories }: DocsSearchDialogProps) {
                           / {item.detail}
                         </span>
                       </span>
-                      <ChevronRight
+                      <DuotoneChevronRightIcon
                         size={14}
                         className="shrink-0 text-neutral-300"
-                        aria-hidden
                       />
                     </button>
                   </li>
@@ -303,10 +305,9 @@ export function DocsSearchDialog({ categories }: DocsSearchDialogProps) {
                           / {item.category}
                         </span>
                       </span>
-                      <ChevronRight
+                      <DuotoneChevronRightIcon
                         size={14}
                         className="shrink-0 text-neutral-300"
-                        aria-hidden
                       />
                     </Link>
                   </li>
@@ -327,7 +328,7 @@ export function DocsSearchDialog({ categories }: DocsSearchDialogProps) {
                 onClick={() => finishWithQuery(value)}
                 className="inline-flex items-center gap-2 font-sans text-sm font-medium text-neutral-700 transition-colors active:text-neutral-500"
               >
-                <Search size={14} aria-hidden />
+                <DuotoneSearchIcon size={14} />
                 Search all for “{trimmed}”
               </button>
             ) : (

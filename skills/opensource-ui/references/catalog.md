@@ -73,8 +73,6 @@ Cherry Petal
 New
 Coral Glow
 New
-Dark Arc Bands
-New
 Dark Aurora
 New
 Dark Carbon Spotlight
@@ -631,11 +629,6 @@ Customers Table / Table
 
 D
 
-Dark Arc BandsNew / Background Gradient
-— Blended sky, teal, amber, and rose arcs on a midnight base — cinematic dark posters and event keynotes.
-
-A
-
 Dark AuroraNew / Background Gradient
 — Charcoal stage with soft teal, cyan, and emerald aurora blooms — premium dark hero sections and product launches.
 
@@ -1166,11 +1159,6 @@ Slow Living Polaroid / Gallery
 
 S
 
-Spin LoaderNew / Loaders
-— Minimal spinning loader built on a lucide icon — defaults to Loader, but pass any icon prop. Sizes: sm, md, lg.
-
-S
-
 Spotlight Bar / Docks
 — Spotlight-style command search in the frosted dock shell — keyboard nav and suggestions.
 
@@ -1237,7 +1225,7 @@ Team Member Profile Grid / Profile
 T
 
 Team Members Table / Table
-— Team members with profile photos, email, role, and status. Uses /profile-picture.png and /woman.png avatars.
+— Team members with profile photos, email, role, and status. Uses /images/avatars/profile-picture.webp and /images/avatars/woman.webp avatars.
 
 T
 

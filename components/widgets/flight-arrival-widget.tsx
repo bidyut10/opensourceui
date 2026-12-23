@@ -3,7 +3,6 @@
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/cn";
-import { PlaneTakeoff } from "lucide-react";
 
 // Flight arrival countdown card — departure and arrival airports with minutes remaining.
 export type FlightArrivalWidgetProps = Readonly<
@@ -64,7 +63,31 @@ export const FlightArrivalWidget = forwardRef<
         <div className="relative flex items-center">
           <div className="h-1 flex-1 rounded-full bg-orange-500" />
           <div className="absolute left-1/2 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-neutral-800">
-            <PlaneTakeoff size={12} className="text-orange-400" />
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-orange-400"
+              aria-hidden
+            >
+              <path
+                d="M2 22h20"
+                stroke="currentColor"
+                strokeOpacity={0.35}
+                strokeWidth={2}
+                strokeLinecap="round"
+              />
+              <path
+                d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"
+                fill="currentColor"
+                fillOpacity={0.22}
+                stroke="currentColor"
+                strokeWidth={1.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
           <div className="h-1 flex-1 rounded-full border border-dashed border-neutral-600 bg-transparent" />
         </div>

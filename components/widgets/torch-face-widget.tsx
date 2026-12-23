@@ -3,7 +3,6 @@
 import { forwardRef, useState, type ComponentPropsWithoutRef } from "react";
 
 import { cn } from "@/lib/cn";
-import { Flashlight } from "lucide-react";
 
 // Flashlight face widget — tap the mascot dial to toggle the torch on or off.
 const MASCOT = "#FACC15";
@@ -110,7 +109,23 @@ export const TorchFaceWidget = forwardRef<
       </svg>
 
       <span className="absolute top-3.5 right-3.5 z-10" aria-hidden>
-        <Flashlight size={14} color={on ? ACCENT : "#FFFFFF66"} />
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          style={{ color: on ? ACCENT : "#FFFFFF66" }}
+        >
+          <path
+            d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12v4Z"
+            fill="currentColor"
+            fillOpacity={0.18}
+            stroke="currentColor"
+            strokeWidth={1.9}
+            strokeLinejoin="round"
+          />
+          <path d="M6 6h12" stroke="currentColor" strokeWidth={1.9} />
+        </svg>
       </span>
 
       <p

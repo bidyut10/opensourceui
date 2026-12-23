@@ -8,7 +8,6 @@ import {
 } from "react";
 
 import { cn } from "@/lib/cn";
-import { Mic } from "lucide-react";
 
 const WAVEFORM_BAR_COUNT = 16;
 
@@ -90,7 +89,25 @@ export const VoiceAssistantWidget = forwardRef<
           active ? "bg-red-500 text-white" : "bg-neutral-900 text-white",
         )}
       >
-        <Mic size={18} />
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <rect
+            x="9"
+            y="2.5"
+            width="6"
+            height="11"
+            rx="3"
+            fill="currentColor"
+            fillOpacity={0.22}
+            stroke="currentColor"
+            strokeWidth={1.9}
+          />
+          <path
+            d="M19 10.5v1.5a7 7 0 0 1-14 0v-1.5M12 19v3"
+            stroke="currentColor"
+            strokeWidth={1.9}
+            strokeLinecap="round"
+          />
+        </svg>
       </button>
 
       <p className="text-[11px] font-normal text-neutral-600">

@@ -9,6 +9,7 @@
     Times, serif;
   --font-sans: var(--font-geist-sans);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-handwriting: var(--font-caveat);
 }
 
 @layer base {
@@ -74,6 +75,18 @@
       max-height: calc(100dvh - 57px) !important;
     }
 
+    [data-docs-shell][data-docs-no-header] [data-docs-body],
+    [data-docs-shell][data-docs-no-header] [data-docs-content],
+    [data-docs-shell][data-docs-no-header] [data-docs-scroll] {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+    }
+
+    [data-docs-shell][data-docs-no-header] aside {
+      height: calc(100dvh - 1rem) !important;
+      max-height: calc(100dvh - 1rem) !important;
+    }
+
     [data-docs-shell] aside {
       height: calc(100dvh - 57px) !important;
       max-height: calc(100dvh - 57px) !important;
@@ -121,6 +134,19 @@
   .scrollbar-hover:hover::-webkit-scrollbar-thumb:hover {
     background-color: #dfdfdf;
   }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes code-panel-shift {

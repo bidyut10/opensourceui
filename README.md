@@ -1,11 +1,11 @@
 # [Opensource UI](https://opensourceui.in)
 
 [![Live site](https://img.shields.io/badge/live-opensourceui.in-000000?style=flat-square)](https://opensourceui.in)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![License: Personal & Non-Commercial](https://img.shields.io/badge/License-Personal%20%26%20Non--Commercial-blue.svg?style=flat-square)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 
-Free React and Next.js UI you copy into your project. **200+ components** across **30 categories**, TypeScript, Tailwind CSS v4, and live previews. MIT for personal and commercial use — no package to install, and no paywall later.
+Source-available React and Next.js UI components you copy into your project. **100+ components** and **website templates**, built with TypeScript, Tailwind CSS v4, and live previews — free for personal and non-commercial projects with attribution. Commercial usage requires separate written permission.
 
 [![Vercel OSS Program](https://vercel.com/oss/program-badge-2026.svg)](https://vercel.com/oss)
 
@@ -29,7 +29,8 @@ npm run dev
 ```
 
 - Homepage: [http://localhost:3000](http://localhost:3000)
-- Catalog: [http://localhost:3000/components](http://localhost:3000/components)
+- Components: [http://localhost:3000/components](http://localhost:3000/components)
+- Templates: [http://localhost:3000/templates](http://localhost:3000/templates)
 
 | Command                | What it does                                                              |
 | ---------------------- | ------------------------------------------------------------------------- |
@@ -48,9 +49,13 @@ Husky runs Prettier and ESLint on commit, then `npm run verify` on push. GitHub 
 
 There is no `opensourceui` npm package. Copy the file from `components/`, then bring along whatever that file imports:
 
+```bash
+npm install clsx tailwind-merge motion
+```
+
 - `lib/cn.ts`, plus `clsx` and `tailwind-merge`
 - Matching files from `icons/`
-- `lucide-react`, when the source imports it
+- `motion`, when the source uses animations
 - `next/image`, when the source uses images
 
 Keep `"use client"` when the source has it. Each detail page at `/components/[slug]` shows a live preview and the copy-ready source.
@@ -119,13 +124,15 @@ import { Bell } from "@/icons/elements/bell";
 | Path                    | What it is                                      |
 | ----------------------- | ----------------------------------------------- |
 | `app/(marketing)/`      | Home, about, contact, careers, sponsor, legal   |
-| `app/(docs)/`           | Catalog, category, search, and detail pages     |
+| `app/(docs)/`           | Component catalog and detail preview pages      |
+| `app/templates/`        | Templates catalog and detail preview pages      |
 | `app/_shared/`          | Navigation and scroll helpers                   |
 | `components/`           | Copy-paste library                              |
 | `icons/`                | SVG icon components                             |
 | `lib/cn.ts`             | Class merge                                     |
 | `lib/site.ts`           | Site config, author, sponsorship tiers          |
 | `lib/showcase/`         | Registry — edit `showcase.tsx` to add a preview |
+| `lib/templates/`        | Template showcase registry                      |
 | `lib/seo/`              | Metadata and JSON-LD                            |
 | `skills/opensource-ui/` | Agent kit                                       |
 | `tests/unit/`           | Vitest                                          |
@@ -135,18 +142,19 @@ import { Bell } from "@/icons/elements/bell";
 
 `(marketing)` and `(docs)` are route groups. They do not appear in the URL.
 
-| Route                          | Page                         |
-| ------------------------------ | ---------------------------- |
-| `/`                            | Homepage                     |
-| `/components`                  | Full catalog                 |
-| `/components?q=iphone`         | Search                       |
-| `/components/category/mockups` | Category browse              |
-| `/components/[slug]`           | Preview, setup, and source   |
-| `/about`                       | Story                        |
-| `/contact`                     | Support, bugs, pull requests |
-| `/careers`                     | Open roles                   |
-| `/sponsor`                     | Brand placement              |
-| `/privacy` · `/terms`          | Legal                        |
+| Route                 | Page                                       |
+| --------------------- | ------------------------------------------ |
+| `/`                   | Homepage                                   |
+| `/components`         | Full catalog with search, filter, and sort |
+| `/components/[slug]`  | Component preview, setup, and source       |
+| `/templates`          | Templates catalog                          |
+| `/templates/[slug]`   | Template preview and live demo             |
+| `/about`              | Story                                      |
+| `/contact`            | Support, bugs, pull requests               |
+| `/careers`            | Open roles                                 |
+| `/sponsor`            | Brand placement                            |
+| `/privacy` · `/terms` | Privacy Policy and Terms of Use            |
+| `/license` · `/dmca`  | Personal & Non-Commercial License and DMCA |
 
 More detail: [tests/README.md](./tests/README.md), [scripts/README.md](./scripts/README.md), [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -193,7 +201,13 @@ Report sensitive issues using [SECURITY.md](./SECURITY.md). Do not file a public
 
 ## License
 
-[MIT](./LICENSE) — personal and commercial use. Credit is welcome and not required.
+Licensed under the [OpenSourceUI Personal & Non-Commercial License](./LICENSE) (a custom source-available license, not an OSI-approved open-source license).
+
+- **Allowed:** Personal projects, learning, portfolios, and non-commercial hobby projects (copying and modifying individual components for permitted projects).
+- **Attribution required:** Visible credit to **OpenSourceUI** with `https://opensourceui.in` in your project's README, credits, or acknowledgement section.
+- **Commercial usage:** Paid apps, SaaS, company/employer projects, client/freelance work, commercial or monetized sites, paid templates/UI kits, and full-collection redistribution require separate written permission. See [opensourceui.in/license](https://opensourceui.in/license) or [opensourceui.in/contact](https://opensourceui.in/contact).
+
+See [COPYRIGHT](./COPYRIGHT) and [opensourceui.in/dmca](https://opensourceui.in/dmca) for copyright ownership and infringement reporting.
 
 Maintained by [Bidyut](https://bidyut.cc) · [X](https://x.com/BidyutKundu12) · [GitHub](https://github.com/bidyut10/opensourceui)
 

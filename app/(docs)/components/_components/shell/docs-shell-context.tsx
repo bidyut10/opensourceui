@@ -5,7 +5,11 @@ import { createContext, useContext } from "react";
 type DocsShellContextValue = Readonly<{
   toggleSidebar: () => void;
   closeSidebar: () => void;
+  openSidebarWithSearch: () => void;
+  sidebarSearchFocusNonce: number;
   isSidebarOpen: boolean;
+  isDesktopSidebarCollapsed: boolean;
+  toggleDesktopSidebar: () => void;
   openSearch: () => void;
   closeSearch: () => void;
   isSearchOpen: boolean;

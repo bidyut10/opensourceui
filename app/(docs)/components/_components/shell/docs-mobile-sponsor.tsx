@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { ChevronRight, MoveRight } from "lucide-react";
+import {
+  DuotoneArrowRightIcon,
+  DuotoneChevronRightIcon,
+} from "../shared/duotone-icons";
 
 import { siteConfig } from "@/lib/site";
 
@@ -34,14 +37,12 @@ export function DocsMobileSponsor() {
         <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 font-sans text-[11px] font-semibold text-neutral-900 transition-colors group-hover:bg-neutral-50">
           Claim
           <span className="relative inline-flex size-3 items-center justify-center">
-            <ChevronRight
+            <DuotoneChevronRightIcon
               size={12}
-              strokeWidth={3}
               className="ease-smooth text-neutral-900 transition-[opacity,transform] duration-500 group-hover:translate-x-0.5 group-hover:scale-95 group-hover:opacity-0"
             />
-            <MoveRight
+            <DuotoneArrowRightIcon
               size={12}
-              strokeWidth={2.5}
               className="ease-smooth absolute -translate-x-0.5 scale-95 text-neutral-900 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
             />
           </span>

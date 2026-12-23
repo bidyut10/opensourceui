@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
-import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { CopyEmail } from "@/components/contact/copy-email";
 import { createPageMetadata } from "@/lib/seo";
@@ -37,16 +35,20 @@ export default function ContactPage() {
         <article className="w-full max-w-xl">
           <MarketingSiteNav />
 
-          <MarketingGoBack>
-            <h1 className="font-serif text-3xl text-neutral-900">Contact</h1>
+          <div className="mt-20">
+            <h1 className="font-sans text-xl leading-[1.2] font-normal tracking-tighter text-stone-900 md:text-2xl">
+              Contact
+            </h1>
             <p className="mt-2 text-sm text-neutral-500">
               How to reach me — and what to include so I can actually help
             </p>
-          </MarketingGoBack>
+          </div>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700">
             <section>
-              <h2 className="font-semibold text-neutral-900">Start here</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Start here
+              </h2>
               <p className="mt-2">
                 {`${displayName} is still in an early, hands-on phase.`} I
                 maintain the site, ship components, answer mail, and handle
@@ -63,7 +65,7 @@ export default function ContactPage() {
             </section>
 
             <section id="links">
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Ways to connect
               </h2>
               <ul className="mt-3 space-y-2">
@@ -117,15 +119,27 @@ export default function ContactPage() {
             </section>
 
             <section id="email">
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Why personal email
               </h2>
               <p className="mt-2">
                 {`There is no support desk behind ${displayName} yet.`} Early on
-                I tried to keep everything simple: ship components, keep the MIT
-                license clear, and stay reachable without building a ticket
-                system I cannot staff. So mail comes to me — {author.name} — at{" "}
-                <CopyEmail />.
+                I tried to keep everything simple: ship components, keep the{" "}
+                <Link
+                  href="/license"
+                  className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
+                >
+                  licensing terms
+                </Link>{" "}
+                clear, and stay reachable for commercial licensing,{" "}
+                <Link
+                  href="/dmca"
+                  className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
+                >
+                  copyright/DMCA notices
+                </Link>
+                , and support without building a ticket system I cannot staff.
+                So mail comes to me — {author.name} — at <CopyEmail />.
               </p>
               <p className="mt-2">
                 That also means reply time is not instant. Nights and weekends
@@ -136,7 +150,7 @@ export default function ContactPage() {
             </section>
 
             <section id="support">
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Support questions
               </h2>
               <p className="mt-2">
@@ -162,7 +176,7 @@ export default function ContactPage() {
             </section>
 
             <section id="sponsor">
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Sponsorships and brand placement
               </h2>
               <p className="mt-2">
@@ -182,7 +196,7 @@ export default function ContactPage() {
             </section>
 
             <section id="bugs">
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Found a bug or issue
               </h2>
               <p className="mt-2">
@@ -222,7 +236,9 @@ export default function ContactPage() {
             </section>
 
             <section id="pull-requests">
-              <h2 className="font-semibold text-neutral-900">Pull requests</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Pull requests
+              </h2>
               <p className="mt-2">
                 Fixes and small improvements are welcome. Before you open a PR,
                 check{" "}
@@ -259,7 +275,7 @@ export default function ContactPage() {
             </section>
 
             <section id="contribute">
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Want to contribute
               </h2>
               <p className="mt-2">
@@ -306,7 +322,9 @@ export default function ContactPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Related</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Related
+              </h2>
               <p className="mt-2">
                 Story and roadmap vibes:{" "}
                 <Link href="/about" className={linkClass}>
@@ -356,8 +374,6 @@ export default function ContactPage() {
           </div>
         </article>
       </div>
-
-      <FooterSkyline className="mt-auto" />
     </div>
   );
 }

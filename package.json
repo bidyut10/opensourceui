@@ -1,8 +1,8 @@
 {
-  "name": "appui",
-  "version": "0.1.0",
+  "name": "Opensource UI",
+  "version": "1.0.0",
   "description": "Free open-source UI components for React and Next.js — live at opensourceui.in",
-  "license": "MIT",
+  "license": "LicenseRef-OpenSourceUI-Personal-NonCommercial",
   "repository": {
     "type": "git",
     "url": "https://github.com/bidyut10/opensourceui.git"
@@ -54,7 +54,7 @@
     "@posthog/nextjs-config": "^1.11.1",
     "@sentry/nextjs": "^11.0.0",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.48.0",
+    "motion": "^15.0.3",
     "next": "^16.3.6",
     "postcss": "^8.5.28",
     "posthog-js": "^1.434.12",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check } from "lucide-react";
+import { DuotoneCheckIcon } from "@/app/(docs)/components/_components/shared/duotone-icons";
 
 import { CopyEmail } from "@/components/contact/copy-email";
 import { cn } from "@/lib/cn";
@@ -80,7 +80,7 @@ export function SponsorPaymentSuccess() {
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-neutral-900">
-          <Check size={14} strokeWidth={2.5} aria-hidden />
+          <DuotoneCheckIcon size={14} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-mono text-[10px] tracking-[0.12em] text-neutral-400 uppercase">

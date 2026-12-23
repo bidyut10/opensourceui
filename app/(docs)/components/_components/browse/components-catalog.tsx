@@ -8,7 +8,7 @@ import {
   type ShowcaseCategoryGroup,
 } from "@/lib/showcase/showcase";
 import { resolveShowcaseCategory } from "@/lib/showcase/resolve-category";
-import { AnnotatedText } from "@/components/underlines/annotated-text";
+import { AnnotatedText } from "@/components/text/annotated-text";
 
 import { ComponentPreviewCard } from "./component-preview-card";
 import { ShowcaseNewBadge } from "../shared/showcase-new-badge";

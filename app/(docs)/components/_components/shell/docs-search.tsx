@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { Command, Search } from "lucide-react";
+import { DuotoneCommandIcon, DuotoneSearchIcon } from "../shared/duotone-icons";
 
 import { useDocsSearchQuery } from "./use-docs-search-query";
 
@@ -68,10 +68,9 @@ export function DocsSearch() {
   return (
     <label className="relative block w-full md:max-w-sm">
       <span className="sr-only">Search components</span>
-      <Search
+      <DuotoneSearchIcon
         size={14}
         className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-rose-500"
-        aria-hidden
       />
       <input
         ref={inputRef}
@@ -101,7 +100,7 @@ export function DocsSearch() {
         className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 items-center gap-0.5 rounded border border-neutral-100 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-400 md:inline-flex"
       >
         {isApple ? (
-          <Command size={10} aria-hidden className="text-neutral-400" />
+          <DuotoneCommandIcon size={10} className="text-neutral-400" />
         ) : (
           <span aria-hidden>Ctrl</span>
         )}

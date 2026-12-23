@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import { BOX_PATTERN } from "@/lib/shared";
 import { SaveScrollLink } from "@/lib/docs";
 import { cn } from "@/lib/cn";
-import { ArrowRight } from "lucide-react";
+
+import { DuotoneArrowRightIcon } from "../shared/duotone-icons";
 
 import { ShowcasePreviewContent } from "../shared/showcase-preview-content";
 import { ShowcaseNewBadge } from "../shared/showcase-new-badge";
@@ -39,9 +39,7 @@ export function ComponentPreviewCard({
         backgroundSize: "cover",
         backgroundPosition: "center",
       }
-    : fullBleed
-      ? undefined
-      : BOX_PATTERN;
+    : undefined;
 
   return (
     <article className="group overflow-hidden rounded-xl border border-neutral-100 bg-white">
@@ -53,7 +51,7 @@ export function ComponentPreviewCard({
             ? flushPreview
               ? "min-h-96 bg-transparent p-0 md:min-h-120"
               : "min-h-96 bg-black p-0 md:min-h-120"
-            : "min-h-96 items-center justify-center p-7 md:min-h-120 md:p-9",
+            : "min-h-96 items-center justify-center bg-white p-7 md:min-h-120 md:p-9",
           backdropImage && "items-center justify-center p-7 md:p-9",
         )}
         style={stageStyle}
@@ -82,7 +80,7 @@ export function ComponentPreviewCard({
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900"
             aria-label={`View ${title}`}
           >
-            <ArrowRight size={14} className="-rotate-45" />
+            <DuotoneArrowRightIcon size={14} className="-rotate-45" />
           </SaveScrollLink>
         </div>
 

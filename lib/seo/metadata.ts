@@ -5,9 +5,10 @@ import { getCategoryPath } from "@/lib/showcase/category-slug";
 import { getMockupComponentKeywords } from "@/lib/seo/components-seo";
 
 const OG_IMAGE = {
-  url: siteConfig.ogImage,
+  url: `${siteConfig.url}${siteConfig.ogImage}?v=${siteConfig.ogImageVersion}`,
   width: 1200,
   height: 630,
+  type: "image/webp",
   alt: `${siteConfig.displayName} — free React UI library`,
 } as const;
 
@@ -67,6 +68,7 @@ export function createPageMetadata({
           url: OG_IMAGE.url,
           width: OG_IMAGE.width,
           height: OG_IMAGE.height,
+          type: OG_IMAGE.type,
           alt: title,
         },
       ],
@@ -82,6 +84,7 @@ export function createPageMetadata({
           url: OG_IMAGE.url,
           width: OG_IMAGE.width,
           height: OG_IMAGE.height,
+          type: OG_IMAGE.type,
           alt: title,
         },
       ],
@@ -99,7 +102,7 @@ export function createComponentMetadata(
   }>,
 ): Metadata {
   const title = `${entry.title} — Free React Component`;
-  const description = `${entry.description} Free reusable copy-paste ${entry.exportName} from the Opensource UI library for React and Next.js. MIT licensed, TypeScript, Tailwind CSS v4.`;
+  const description = `${entry.description} Copy-paste ${entry.exportName} from the Opensource UI library for React and Next.js. Free for personal and non-commercial projects with attribution, TypeScript, Tailwind CSS v4.`;
   const path = `/components/${entry.slug}`;
   const mockupKeywords =
     entry.category === "Mockups" ? getMockupComponentKeywords(entry.title) : [];
@@ -134,7 +137,7 @@ export function getRootSiteJsonLd() {
     "Copy-paste TypeScript source",
     "Tailwind CSS v4 blocks",
     "iPhone and MacBook device mockups",
-    "MIT license for commercial use",
+    "Personal & non-commercial source-available license",
     "Live component previews",
   ];
 
@@ -173,7 +176,7 @@ export function getRootSiteJsonLd() {
         url: siteConfig.url,
         logo: {
           "@type": "ImageObject",
-          url: `${siteConfig.url}/osui-logo.png`,
+          url: `${siteConfig.url}/images/background/background7.webp`,
           width: 512,
           height: 512,
         },
@@ -244,7 +247,7 @@ export function getRootSiteJsonLd() {
             name: "Will Opensource UI ever be paid?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "No. Opensource UI components stay free under the MIT license for personal and commercial use — permanently. Optional sponsorships support the project; they do not unlock components or turn the library into a paid product.",
+              text: "Components stay free for personal and non-commercial projects with attribution under the OpenSourceUI Personal & Non-Commercial License. Commercial usage requires separate written permission. Optional sponsorships support the project.",
             },
           },
           {
@@ -268,7 +271,7 @@ export function getRootSiteJsonLd() {
             name: "Is Opensource UI code clean enough for production?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Source is TypeScript-first with readable props and Tailwind utilities in the file you paste — not a black-box package. Edit, delete, or restyle anything after it lands in your repo under the MIT license.",
+              text: "Yes. Source is TypeScript-first with readable props and Tailwind utilities in the file you paste — not a black-box package. Modify or restyle components for permitted personal and non-commercial projects under our license.",
             },
           },
           {
@@ -380,7 +383,7 @@ export function getComponentJsonLd(
             name: `How do I use ${entry.title} in my project?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Copy the ${entry.exportName} source code from ${pageUrl}, add lib/cn.ts if needed, install clsx tailwind-merge and lucide-react, then import and render the component in your React or Next.js app.`,
+              text: `Copy the ${entry.exportName} source code from ${pageUrl}, add lib/cn.ts if needed, install clsx and tailwind-merge, then import and render the component in your React or Next.js app.`,
             },
           },
           {
@@ -388,7 +391,7 @@ export function getComponentJsonLd(
             name: `Can I use ${entry.title} in a commercial project?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Yes. ${siteConfig.displayName} is MIT licensed. You can use ${entry.exportName} in personal and commercial projects without UI attribution.`,
+              text: `${entry.exportName} is free for personal and non-commercial projects with attribution to ${siteConfig.displayName}. Commercial, client, company, and SaaS usage requires separate written permission — see ${siteConfig.url}/license.`,
             },
           },
         ],

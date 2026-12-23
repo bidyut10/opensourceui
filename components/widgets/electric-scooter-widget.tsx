@@ -4,7 +4,6 @@ import { forwardRef, type ComponentPropsWithoutRef } from "react";
 import Image from "next/image";
 
 import { cn } from "@/lib/cn";
-import { Leaf, Bike } from "lucide-react";
 
 export type ElectricScooterWidgetProps = Readonly<
   {
@@ -30,7 +29,7 @@ export const ElectricScooterWidget = forwardRef<
       distance = "3.2km",
       avgSpeed = "18.4km/h",
       duration = "22 min",
-      image = "/scooter.png",
+      image = "/images/elements/scooter.webp",
       ...props
     },
     ref,
@@ -60,7 +59,31 @@ export const ElectricScooterWidget = forwardRef<
             <p className="text-sm font-bold text-neutral-900">{title}</p>
             <p className="text-[10px] text-neutral-500">{date}</p>
           </div>
-          <Leaf size={14} className="text-emerald-500" aria-hidden />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="text-emerald-500"
+            aria-hidden
+          >
+            <path
+              d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+              fill="currentColor"
+              fillOpacity={0.2}
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
         <div className="grid grid-cols-3 gap-1 border-t border-neutral-100 pt-2">
@@ -75,7 +98,39 @@ export const ElectricScooterWidget = forwardRef<
           <div>
             <p className="text-[9px] text-neutral-400">Duration</p>
             <p className="flex items-center gap-0.5 text-[10px] font-semibold">
-              <Bike size={8} />
+              <svg
+                width="8"
+                height="8"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+              >
+                <circle
+                  cx="6"
+                  cy="17"
+                  r="3.5"
+                  fill="currentColor"
+                  fillOpacity={0.2}
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                />
+                <circle
+                  cx="18"
+                  cy="17"
+                  r="3.5"
+                  fill="currentColor"
+                  fillOpacity={0.2}
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                />
+                <path
+                  d="M6 17 10 9h4l4 8M10 9 7.5 6H5"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               {duration}
             </p>
           </div>

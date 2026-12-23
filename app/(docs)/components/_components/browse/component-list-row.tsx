@@ -1,6 +1,9 @@
 import { SaveScrollLink } from "@/lib/docs";
 import { shouldShowShowcaseItemNewBadge } from "@/lib/showcase/showcase";
-import { ChevronRight, MoveRight } from "lucide-react";
+import {
+  DuotoneArrowRightIcon,
+  DuotoneChevronRightIcon,
+} from "../shared/duotone-icons";
 import { cn } from "@/lib/cn";
 import type { ShowcaseEntry } from "@/lib/showcase";
 
@@ -73,17 +76,13 @@ export function ComponentListRow({
           </p>
 
           <span className="relative inline-flex size-3 shrink-0 items-center justify-center text-neutral-400 group-hover:text-neutral-700">
-            <ChevronRight
+            <DuotoneChevronRightIcon
               size={12}
-              strokeWidth={3}
               className="ease-smooth transition-[opacity,transform] duration-500 group-hover:translate-x-0.5 group-hover:scale-95 group-hover:opacity-0"
-              aria-hidden
             />
-            <MoveRight
+            <DuotoneArrowRightIcon
               size={12}
-              strokeWidth={2.5}
               className="ease-smooth absolute -translate-x-0.5 scale-95 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
-              aria-hidden
             />
           </span>
         </div>

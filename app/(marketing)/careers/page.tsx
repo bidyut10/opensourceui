@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { FooterSkyline } from "@/app/(marketing)/_components/footer-skyline";
-import { MarketingGoBack } from "@/app/(marketing)/_components/marketing-go-back";
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
 import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { CopyEmail } from "@/components/contact/copy-email";
@@ -30,16 +28,18 @@ export default function CareersPage() {
         <article className="w-full max-w-xl">
           <MarketingSiteNav />
 
-          <MarketingGoBack>
-            <h1 className="font-serif text-3xl text-neutral-900">Careers</h1>
+          <div className="mt-20">
+            <h1 className="font-sans text-xl leading-[1.2] font-normal tracking-tighter text-stone-900 md:text-2xl">
+              Careers
+            </h1>
             <p className="mt-2 text-sm text-neutral-500">
               No open roles — and why I&apos;m not faking any
             </p>
-          </MarketingGoBack>
+          </div>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-neutral-700">
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 No openings right now
               </h2>
               <p className="mt-2">
@@ -52,14 +52,15 @@ export default function CareersPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 How it actually works
               </h2>
               <p className="mt-2">
                 {`I built ${displayName} on nights and weekends.`} Components,
                 docs, the site, sponsorships, replies to email — that is mostly
-                me. The library is free and MIT licensed because that is the
-                point, not because there is a big company behind it.
+                me. The library is free for personal and non-commercial projects
+                because that is the point, not because there is a big company
+                behind it.
               </p>
               <p className="mt-2">
                 Growth has been real, and that is exciting. It is also why I am
@@ -70,7 +71,7 @@ export default function CareersPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 What the future might look like
               </h2>
               <p className="mt-2">
@@ -87,7 +88,7 @@ export default function CareersPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">
+              <h2 className="font-medium tracking-tight text-stone-900">
                 Want to stay close anyway?
               </h2>
               <p className="mt-2">
@@ -137,7 +138,9 @@ export default function CareersPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-neutral-900">Related</h2>
+              <h2 className="font-medium tracking-tight text-stone-900">
+                Related
+              </h2>
               <p className="mt-2">
                 More of the story is on the{" "}
                 <Link
@@ -181,8 +184,6 @@ export default function CareersPage() {
           </div>
         </article>
       </div>
-
-      <FooterSkyline className="mt-auto" />
     </div>
   );
 }

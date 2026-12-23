@@ -42,10 +42,10 @@ export function getCategorySeoDescription(
   const noun = itemCount === 1 ? "component" : "components";
 
   if (category === "Mockups") {
-    return `Browse ${itemCount} free Apple device mockup ${noun} for React and Next.js — iPhone, MacBook, iPad, Watch, iPod, and browser frames. MIT-licensed, copy-paste TypeScript with Tailwind CSS on ${siteConfig.displayName}.`;
+    return `Browse ${itemCount} Apple device mockup ${noun} for React and Next.js — iPhone, MacBook, iPad, Watch, iPod, and browser frames. Free for personal and non-commercial use with attribution on ${siteConfig.displayName}.`;
   }
 
-  return `Browse ${itemCount} free ${category.toLowerCase()} ${noun} for React and Next.js on ${siteConfig.displayName}. MIT-licensed, copy-paste TypeScript source with Tailwind CSS v4 and live previews.`;
+  return `Browse ${itemCount} ${category.toLowerCase()} ${noun} for React and Next.js on ${siteConfig.displayName}. Copy-paste TypeScript source with Tailwind CSS v4, free for personal and non-commercial use with attribution.`;
 }
 
 export function getCategorySeoTitle(category: string): string {

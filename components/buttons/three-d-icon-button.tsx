@@ -44,7 +44,7 @@ const VARIANT = {
   ),
 } as const;
 
-// Square 3D icon button — pass any lucide (or custom) icon as children.
+// Square 3D icon button — pass any SVG or custom icon as children.
 export const ThreeDIconButton = forwardRef<
   HTMLButtonElement,
   ThreeDIconButtonProps
