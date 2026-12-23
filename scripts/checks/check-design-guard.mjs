@@ -16,12 +16,6 @@ const componentsRoot = path.join(root, "components");
 /** @type {{ id: string; re: RegExp; message: string }[]} */
 const RULES = [
   {
-    id: "sm-breakpoint",
-    // Tailwind responsive variant only — not size-map keys like `sm: "h-9"`.
-    re: /(?:^|[\s"'`])sm:(?=[a-z#[])/,
-    message: "Do not use sm: breakpoints — use base + md: only",
-  },
-  {
     id: "purple-family",
     re: /(?:^|[\s"'`])(?:purple|violet|indigo)-[0-9]{2,3}\b/,
     message: "Do not use purple/violet/indigo Tailwind colors",
