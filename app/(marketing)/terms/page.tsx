@@ -56,10 +56,7 @@ export default function TermsPage() {
                 2. Intellectual property, license &amp; components
               </h2>
               <p className="mt-2">
-                All original component code, website design, layout,
-                documentation, graphics, and {displayName} branding are owned by{" "}
-                {author.name} ({displayName}). Individual components on{" "}
-                {displayName} are offered under the{" "}
+                {`All original component code, website design, layout, documentation, graphics, and ${displayName} branding are owned by ${author.name} (${displayName}). Individual components on ${displayName} are offered under the`}{" "}
                 <Link
                   href="/license"
                   className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"

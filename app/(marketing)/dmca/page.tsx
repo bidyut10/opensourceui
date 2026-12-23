@@ -59,7 +59,7 @@ export default function DmcaPage() {
                 <li>Website design, layout, and interactive page structure</li>
                 <li>Documentation, usage guides, and original written copy</li>
                 <li>Original SVG illustrations, icons, and visual assets</li>
-                <li>{displayName} name, logo mark, and brand identity</li>
+                <li>{`${displayName} name, logo mark, and brand identity`}</li>
               </ul>
             </section>
 
@@ -74,7 +74,7 @@ export default function DmcaPage() {
                 </li>
                 <li>
                   Selling paid UI kits, templates, or component bundles built
-                  from {displayName} materials
+                  {`from ${displayName} materials`}
                 </li>
                 <li>
                   Using components in commercial, client, company, or SaaS
@@ -83,7 +83,7 @@ export default function DmcaPage() {
                 </li>
                 <li>
                   Removing attribution, rebranding, or claiming authorship of
-                  original {displayName} code or designs
+                  {`original ${displayName} code or designs`}
                 </li>
               </ul>
             </section>
@@ -112,9 +112,7 @@ export default function DmcaPage() {
                 5. Submitting a copyright or takedown complaint
               </h2>
               <p className="mt-2">
-                If you believe material on {displayName} infringes your
-                copyright—or if you need to report unauthorized copying of{" "}
-                {displayName} materials—email{" "}
+                {`If you believe material on ${displayName} infringes your copyright—or if you need to report unauthorized copying of ${displayName} materials—email`}{" "}
                 <a
                   href={`mailto:${author.email}`}
                   className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"
@@ -168,13 +166,7 @@ export default function DmcaPage() {
                 policies.
               </p>
               <p className="mt-2">
-                Where United States law applies, takedown notices follow the
-                notice-and-takedown elements of the Digital Millennium Copyright
-                Act, 17 U.S.C. § 512 (US DMCA Section 512). {displayName} does
-                not claim to hold a separate US Copyright Office designated DMCA
-                agent registration unless explicitly filed and updated here.
-                Where Indian law applies, original works and infringement
-                remedies are governed by the{" "}
+                {`Where United States law applies, takedown notices follow the notice-and-takedown elements of the Digital Millennium Copyright Act, 17 U.S.C. § 512 (US DMCA Section 512). ${displayName} does not claim to hold a separate US Copyright Office designated DMCA agent registration unless explicitly filed and updated here. Where Indian law applies, original works and infringement remedies are governed by the`}{" "}
                 <strong className="font-medium text-neutral-900">
                   Indian Copyright Act, 1957
                 </strong>{" "}

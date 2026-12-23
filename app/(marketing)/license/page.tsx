@@ -52,8 +52,7 @@ export default function LicensePage() {
                 2. Permitted personal &amp; non-commercial use
               </h2>
               <p className="mt-2">
-                Subject to mandatory attribution, you may use, copy, and modify
-                individual {displayName} components at no cost for:
+                {`Subject to mandatory attribution, you may use, copy, and modify individual ${displayName} components at no cost for:`}
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
                 <li>Personal projects</li>
@@ -68,8 +67,7 @@ export default function LicensePage() {
                 3. Mandatory attribution
               </h2>
               <p className="mt-2">
-                Every permitted project that uses any {displayName} component or
-                material must provide visible attribution:
+                {`Every permitted project that uses any ${displayName} component or material must provide visible attribution:`}
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
                 <li>
@@ -119,7 +117,7 @@ export default function LicensePage() {
                 </li>
                 <li>
                   Creating competing UI libraries or marketplaces using{" "}
-                  {displayName} materials
+                  {`${displayName} materials`}
                 </li>
                 <li>
                   Rebranding or claiming ownership of original {displayName}{" "}
@@ -133,9 +131,7 @@ export default function LicensePage() {
                 5. Commercial licensing inquiries
               </h2>
               <p className="mt-2">
-                Need to use {displayName} components in a client project,
-                company app, SaaS product, or commercial website? Request
-                written commercial permission via{" "}
+                {`Need to use ${displayName} components in a client project, company app, SaaS product, or commercial website? Request written commercial permission via`}{" "}
                 <Link
                   href="/contact"
                   className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2"

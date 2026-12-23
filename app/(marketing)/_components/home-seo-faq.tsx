@@ -89,10 +89,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
     question: "Why is the showcase light mode?",
     answer: (
       <>
-        {siteConfig.displayName} stays on one quiet, paper-white stage so device
-        mockups, spacing, and subtle motion stay legible across the catalog.
-        Because the source lives in your repo, adding dark mode variants in your
-        own app takes minutes.
+        {`${siteConfig.displayName} stays on one quiet, paper-white stage so device mockups, spacing, and subtle motion stay legible across the catalog. Because the source lives in your repo, adding dark mode variants in your own app takes minutes.`}
       </>
     ),
   },
@@ -101,9 +98,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
     question: `How is ${siteConfig.displayName} different from shadcn or Material UI?`,
     answer: (
       <>
-        It is not a primitive kit replacement. {siteConfig.displayName} focuses
-        on realistic hardware mockups, interactive widgets, and expressive UI
-        pieces that pair cleanly alongside shadcn/ui or any Tailwind setup.
+        {`It is not a primitive kit replacement. ${siteConfig.displayName} focuses on realistic hardware mockups, interactive widgets, and expressive UI pieces that pair cleanly alongside shadcn/ui or any Tailwind setup.`}
       </>
     ),
   },
