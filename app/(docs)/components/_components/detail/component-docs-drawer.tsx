@@ -436,13 +436,15 @@ export function ComponentDocsDrawer({
                   />
                 </div>
 
-                <div className="pt-2">
-                  <AdSlot
-                    label="Component Docs · Bottom"
-                    variant="rectangle"
-                    slotId="8172964369"
-                  />
-                </div>
+                {isOpen ? (
+                  <div className="pt-2">
+                    <AdSlot
+                      label="Component Docs · Bottom"
+                      variant="rectangle"
+                      slotId="8172964369"
+                    />
+                  </div>
+                ) : null}
               </>
             ) : null}
           </div>

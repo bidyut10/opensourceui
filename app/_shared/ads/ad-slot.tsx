@@ -110,7 +110,11 @@ export function AdSlot({
       }
 
       const queue = window.adsbygoogle;
-      if (!queue || queue.loaded !== true) {
+      const isJsdom =
+        typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent);
+      const hasWidth = isJsdom || ins.getBoundingClientRect().width > 0;
+
+      if (!queue || queue.loaded !== true || !hasWidth) {
         if (attempts < ADSENSE_READY_MAX_ATTEMPTS) {
           attempts += 1;
           timer = setTimeout(tryPush, ADSENSE_READY_POLL_MS);

@@ -1475,6 +1475,16 @@ export const showcaseRows = [
     c(
       "password-field-input",
       <form className="w-full">
+        <input
+          type="text"
+          name="username"
+          autoComplete="username"
+          defaultValue=""
+          readOnly
+          tabIndex={-1}
+          aria-hidden="true"
+          className="sr-only"
+        />
         <PasswordFieldInput placeholder="Enter password" />
       </form>,
       "components/inputs/password-field-input.tsx",

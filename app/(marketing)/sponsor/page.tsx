@@ -37,7 +37,7 @@ export default function SponsorPage() {
 
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col overflow-x-hidden selection:bg-neutral-800 selection:text-white">
-      <div className="flex w-full min-w-0 flex-1 flex-col items-center px-4 pt-4 pb-20 md:px-6">
+      <div className="flex w-full min-w-0 flex-1 flex-col items-center px-5 pt-4 pb-20 md:px-6">
         <div className="w-full max-w-xl">
           <MarketingSiteNav />
 
