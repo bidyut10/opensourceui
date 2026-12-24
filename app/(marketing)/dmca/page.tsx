@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MarketingSiteNav } from "@/app/(marketing)/_components/marketing-site-nav";
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -174,6 +175,14 @@ export default function DmcaPage() {
                 fair dealing).
               </p>
             </section>
+          </div>
+
+          <div className="mt-10">
+            <AdSlot
+              label="DMCA · Pre-Footer"
+              variant="banner"
+              slotId="2632203935"
+            />
           </div>
         </article>
       </div>

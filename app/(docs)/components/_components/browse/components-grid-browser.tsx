@@ -10,6 +10,7 @@ import {
 } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { cn } from "@/lib/cn";
 import { Tooltip } from "@/app/_shared/tooltip";
 
@@ -224,23 +225,42 @@ export function ComponentsGridBrowser({
 
             {otherItems.length > 0 ? (
               <div>
+                <div className="mb-8">
+                  <AdSlot
+                    label="Components · Mid Break 1"
+                    variant="banner"
+                    slotId="2632203935"
+                  />
+                </div>
+
                 <h2 className="ml-1 font-sans text-sm font-medium tracking-tight text-stone-500">
                   More components
                 </h2>
                 <div className="mt-3 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {otherItems.map((item) => (
-                    <ComponentSquareCard
-                      key={item.slug}
-                      slug={item.slug}
-                      title={item.title}
-                      category={item.category}
-                      preview={item.preview}
-                      isNew={item.isNew}
-                      variant={item.variant}
-                      fullBleed={item.fullBleed}
-                      flushPreview={item.flushPreview}
-                      backdropImage={item.backdropImage}
-                    />
+                  {otherItems.map((item, idx) => (
+                    <div key={item.slug} className="contents">
+                      <ComponentSquareCard
+                        slug={item.slug}
+                        title={item.title}
+                        category={item.category}
+                        preview={item.preview}
+                        isNew={item.isNew}
+                        variant={item.variant}
+                        fullBleed={item.fullBleed}
+                        flushPreview={item.flushPreview}
+                        backdropImage={item.backdropImage}
+                      />
+                      {(idx === 17 || idx === 41) &&
+                      idx < otherItems.length - 1 ? (
+                        <div className="col-span-full my-2">
+                          <AdSlot
+                            label={`Components · In-Grid ${idx === 17 ? "18" : "42"}`}
+                            variant="banner"
+                            slotId="2632203935"
+                          />
+                        </div>
+                      ) : null}
+                    </div>
                   ))}
                 </div>
               </div>

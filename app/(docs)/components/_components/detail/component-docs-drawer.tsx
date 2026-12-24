@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { cn } from "@/lib/cn";
 import { Tooltip } from "@/app/_shared/tooltip";
 import { CopyCodeBlock, SaveScrollLink } from "@/lib/docs";
@@ -432,6 +433,14 @@ export function ComponentDocsDrawer({
                     compact
                     borderless
                     theme="light"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <AdSlot
+                    label="Component Docs · Bottom"
+                    variant="rectangle"
+                    slotId="2632203935"
                   />
                 </div>
               </>

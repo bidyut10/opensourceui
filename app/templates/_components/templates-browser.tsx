@@ -19,6 +19,7 @@ import {
   DuotoneSortDescIcon,
   HeroCursorUpRightIcon,
 } from "@/app/(docs)/components/_components/shared/duotone-icons";
+import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { cn } from "@/lib/cn";
 import { Tooltip } from "@/app/_shared/tooltip";
 
@@ -287,6 +288,14 @@ export function TemplatesBrowser() {
                 </p>
               )}
             </section>
+
+            <div className="mt-8">
+              <AdSlot
+                label="Templates · Bottom"
+                variant="banner"
+                slotId="2632203935"
+              />
+            </div>
           </div>
         </main>
       </div>
