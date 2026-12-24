@@ -229,7 +229,7 @@ export function ComponentsGridBrowser({
                   <AdSlot
                     label="Components · Mid Break 1"
                     variant="banner"
-                    slotId="2632203935"
+                    slotId="5157974124"
                   />
                 </div>
 
@@ -256,7 +256,7 @@ export function ComponentsGridBrowser({
                           <AdSlot
                             label={`Components · In-Grid ${idx === 17 ? "18" : "42"}`}
                             variant="banner"
-                            slotId="2632203935"
+                            slotId={idx === 17 ? "5157974124" : "2632203935"}
                           />
                         </div>
                       ) : null}

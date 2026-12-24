@@ -75,7 +75,7 @@ export default function Home() {
           <AdSlot
             label="Home · Post-Hero"
             variant="banner"
-            slotId="2632203935"
+            slotId="5157974124"
           />
         </div>
 

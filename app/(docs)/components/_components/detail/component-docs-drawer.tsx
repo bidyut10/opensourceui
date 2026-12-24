@@ -300,7 +300,7 @@ export function ComponentDocsDrawer({
 
       <aside
         aria-label="Component documentation and code"
-        aria-hidden={!isOpen ? true : undefined}
+        inert={!isOpen}
         className={cn(
           "fixed inset-y-0 right-0 z-50 flex h-dvh min-h-0 w-[min(32rem,94vw)] shrink-0 flex-col overflow-hidden bg-stone-50 transition-[transform,width,opacity,margin] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width,transform] md:static md:z-auto md:my-2 md:h-full md:max-h-full md:translate-x-0 md:rounded-2xl",
           isOpen ? "translate-x-0" : "translate-x-full md:translate-x-0",
@@ -440,7 +440,7 @@ export function ComponentDocsDrawer({
                   <AdSlot
                     label="Component Docs · Bottom"
                     variant="rectangle"
-                    slotId="2632203935"
+                    slotId="8172964369"
                   />
                 </div>
               </>

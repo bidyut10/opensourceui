@@ -34,13 +34,13 @@ const VARIANT_META: Record<
     sizeLabel: "Responsive Horizontal · max 728×90px",
     previewClass: "w-full min-h-[90px]",
     liveClass: "w-full max-h-[140px]",
-    format: "horizontal",
+    format: "auto",
   },
   "mobile-banner": {
     sizeLabel: "Mobile Leaderboard · 320×100px",
     previewClass: "w-full min-h-[100px]",
     liveClass: "w-full max-h-[140px]",
-    format: "horizontal",
+    format: "auto",
   },
   rectangle: {
     sizeLabel: "Medium Rectangle · ~272×250px",

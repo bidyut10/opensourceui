@@ -52,7 +52,7 @@ export function DocsSidebar({
       />
 
       <aside
-        aria-hidden={isCollapsed ? true : undefined}
+        inert={isCollapsed}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex h-dvh min-h-0 w-[min(20rem,88vw)] shrink-0 flex-col overflow-hidden bg-stone-50 transition-[transform,width,opacity,margin] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width,transform] md:static md:z-auto md:my-2 md:h-full md:max-h-full md:translate-x-0 md:rounded-2xl",
           isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
