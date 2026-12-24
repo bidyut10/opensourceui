@@ -3,10 +3,13 @@
 
 components/avatar/avatar-stack.tsx
 components/background/AsciiFieldBackground.tsx
+components/background/blossom-breeze-background.tsx
 components/background/dark-carbon-spotlight-background.tsx
 components/background/garden-butterflies-background.tsx
 components/background/KoiPondBackground.tsx
+components/background/paper-planes-background.tsx
 components/background/pixel-fade-background.tsx
+components/background/snowfall-background.tsx
 components/background/sunrise-horizon-background.tsx
 components/buttons/copy-button.tsx
 components/buttons/dimple-switch.tsx

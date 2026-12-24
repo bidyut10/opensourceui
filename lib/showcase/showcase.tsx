@@ -16,6 +16,11 @@ const AsciiFieldBackground = dynamic(() =>
     (m) => m.AsciiFieldBackground,
   ),
 );
+const BlossomBreezeBackground = dynamic(() =>
+  import("@/components/background/blossom-breeze-background").then(
+    (m) => m.BlossomBreezeBackground,
+  ),
+);
 const DarkCarbonSpotlightBackground = dynamic(() =>
   import("@/components/background/dark-carbon-spotlight-background").then(
     (m) => m.DarkCarbonSpotlightBackground,
@@ -31,9 +36,19 @@ const KoiPondBackground = dynamic(() =>
     (m) => m.KoiPondBackground,
   ),
 );
+const PaperPlanesBackground = dynamic(() =>
+  import("@/components/background/paper-planes-background").then(
+    (m) => m.PaperPlanesBackground,
+  ),
+);
 const PixelFadeBackground = dynamic(() =>
   import("@/components/background/pixel-fade-background").then(
     (m) => m.PixelFadeBackground,
+  ),
+);
+const SnowfallBackground = dynamic(() =>
+  import("@/components/background/snowfall-background").then(
+    (m) => m.SnowfallBackground,
   ),
 );
 const DndFaceWidget = dynamic(() =>
@@ -979,7 +994,6 @@ export const showcaseRows = [
         description:
           "Apple Watch frame with sport band and a rounded display slot for your UI. Pass variant for black, silver, titanium, starlight, blue, gold, or rose finishes.",
         usage: '<AppleWatchMockupCard variant="black" />',
-        isNew: true,
       },
     ),
   ],
@@ -1794,9 +1808,9 @@ export const showcaseRows = [
     ),
     c(
       "ascii-field-background",
-      <div className="relative flex h-full min-h-96 w-full items-center justify-center overflow-hidden bg-neutral-950 md:min-h-120">
-        <AsciiFieldBackground theme="dark" />
-        <p className="relative z-10 font-sans text-sm font-medium tracking-tight text-neutral-100/80">
+      <div className="relative flex h-full min-h-96 w-full items-center justify-center overflow-hidden bg-white md:min-h-120">
+        <AsciiFieldBackground theme="light" position="absolute" />
+        <p className="relative z-10 font-sans text-sm font-medium tracking-tight text-neutral-900/75">
           Your content
         </p>
       </div>,
@@ -1807,7 +1821,7 @@ export const showcaseRows = [
         description:
           "Interactive drifting ASCII character field with a spring-driven cursor wake and quiet center pocket â€” dark and light hero backdrops.",
         usage:
-          '<section className="relative min-h-screen overflow-hidden bg-neutral-950"><AsciiFieldBackground theme="dark" /></section>',
+          '<section className="relative min-h-screen overflow-hidden bg-white"><AsciiFieldBackground theme="light" position="absolute" /></section>',
         isNew: true,
       },
     ),
@@ -1827,6 +1841,72 @@ export const showcaseRows = [
           "Animated vector koi pond with swimming koi, lily pads, lotus blooms, and water ripples â€” calm hero and section backgrounds.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><KoiPondBackground /></section>',
+        isNew: true,
+      },
+    ),
+    c(
+      "snowfall-background",
+      <div className="relative flex h-full min-h-96 w-full flex-col items-center justify-center gap-1 overflow-hidden bg-neutral-950 md:min-h-120">
+        <SnowfallBackground position="absolute" theme="dark" />
+        <p className="relative z-10 font-sans text-sm font-medium tracking-tight text-neutral-100/85">
+          Your content
+        </p>
+        <p className="relative z-10 font-sans text-xs text-neutral-400">
+          Double-click for more snowfall
+        </p>
+      </div>,
+      "components/background/snowfall-background.tsx",
+      "SnowfallBackground",
+      {
+        title: "Snowfall",
+        description:
+          "Interactive canvas snowfall with soft drifting flakes, crystal snowflakes, cursor breeze, click bursts, and hold-to-swirl vortex for light or dark pages.",
+        usage:
+          '<section className="relative min-h-screen overflow-hidden"><SnowfallBackground position="absolute" /></section>',
+        isNew: true,
+      },
+    ),
+    c(
+      "paper-planes-background",
+      <div className="relative flex h-full min-h-96 w-full flex-col items-center justify-center gap-1 overflow-hidden bg-white md:min-h-120">
+        <PaperPlanesBackground contained />
+        <p className="relative z-10 font-sans text-sm font-medium tracking-tight text-neutral-900/75">
+          Your content
+        </p>
+        <p className="relative z-10 font-sans text-xs text-neutral-500">
+          Drag &amp; release to launch a paper plane
+        </p>
+      </div>,
+      "components/background/paper-planes-background.tsx",
+      "PaperPlanesBackground",
+      {
+        title: "Paper Planes",
+        description:
+          "Interactive 3D origami paper planes gliding across light or dark surfaces with contrails, thermal cursor updrafts, and drag-to-launch gestures.",
+        usage:
+          '<section className="relative min-h-screen overflow-hidden"><PaperPlanesBackground contained /></section>',
+        isNew: true,
+      },
+    ),
+    c(
+      "blossom-breeze-background",
+      <div className="relative flex h-full min-h-96 w-full flex-col items-center justify-center gap-1 overflow-hidden bg-white md:min-h-120">
+        <BlossomBreezeBackground contained />
+        <p className="relative z-10 font-sans text-sm font-medium tracking-tight text-neutral-900/75">
+          Your content
+        </p>
+        <p className="relative z-10 font-sans text-xs text-neutral-500">
+          Hover &amp; click to shake petals
+        </p>
+      </div>,
+      "components/background/blossom-breeze-background.tsx",
+      "BlossomBreezeBackground",
+      {
+        title: "Blossom Breeze",
+        description:
+          "Interactive botanical branch and petal canvas with cursor air currents, branch rustling, and click-to-shake blossoms for light or dark heroes and footers.",
+        usage:
+          '<section className="relative min-h-screen overflow-hidden"><BlossomBreezeBackground contained /></section>',
         isNew: true,
       },
     ),

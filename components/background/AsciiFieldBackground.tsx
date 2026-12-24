@@ -1123,13 +1123,18 @@ export const AsciiFieldBackground = forwardRef<
   }, [rawX, rawY, rawActive, springX, springY, springActive]);
 
   const positionClass = position === "absolute" ? "absolute" : "fixed";
+  const defaultBgClass = !/\bbg-/.test(className)
+    ? resolvedTheme === "light"
+      ? "bg-white"
+      : "bg-neutral-950"
+    : "";
 
   return (
     <canvas
       ref={setCanvasRef}
       aria-hidden="true"
       style={style}
-      className={`pointer-events-none ${positionClass} inset-0 z-0 h-full w-full ${className}`}
+      className={`pointer-events-none ${positionClass} inset-0 z-0 h-full w-full ${defaultBgClass} ${className}`.trim()}
       {...rest}
     />
   );
