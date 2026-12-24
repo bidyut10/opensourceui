@@ -33,13 +33,13 @@ const VARIANT_META: Record<
   banner: {
     sizeLabel: "Responsive Horizontal · max 728×90px",
     previewClass: "w-full min-h-[90px]",
-    liveClass: "w-full max-h-[120px]",
+    liveClass: "w-full max-h-[140px]",
     format: "horizontal",
   },
   "mobile-banner": {
     sizeLabel: "Mobile Leaderboard · 320×100px",
     previewClass: "w-full min-h-[100px]",
-    liveClass: "w-full max-h-[120px]",
+    liveClass: "w-full max-h-[140px]",
     format: "horizontal",
   },
   rectangle: {
@@ -173,9 +173,7 @@ export function AdSlot({
         data-ad-client={ADSENSE_CLIENT_ID}
         data-ad-slot={slotId}
         data-ad-format={meta.format}
-        data-full-width-responsive={
-          meta.format === "horizontal" ? "false" : "true"
-        }
+        data-full-width-responsive="true"
       />
     </aside>
   );
