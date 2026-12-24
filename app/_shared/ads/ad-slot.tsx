@@ -33,13 +33,13 @@ const VARIANT_META: Record<
   banner: {
     sizeLabel: "Responsive Horizontal · max 728×90px",
     previewClass: "w-full min-h-[90px]",
-    liveClass: "w-full",
+    liveClass: "w-full max-h-[120px]",
     format: "horizontal",
   },
   "mobile-banner": {
     sizeLabel: "Mobile Leaderboard · 320×100px",
     previewClass: "w-full min-h-[100px]",
-    liveClass: "w-full",
+    liveClass: "w-full max-h-[120px]",
     format: "horizontal",
   },
   rectangle: {
@@ -162,6 +162,7 @@ export function AdSlot({
   return (
     <aside
       aria-label={`Advertisement: ${label}`}
+      data-ad-slot-box=""
       className={cn("overflow-hidden", meta.liveClass, className)}
       style={{ contain: "layout" }}
     >

@@ -65,10 +65,16 @@
     max-height: 100dvh !important;
   }
 
-  [data-docs-shell] aside {
+  [data-docs-shell] aside:not([data-ad-slot-box]) {
     min-height: 0 !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
+  }
+
+  /* Collapse unfilled AdSense slots so they never leave empty white space. */
+  ins.adsbygoogle[data-ad-status="unfilled"],
+  aside[data-ad-slot-box]:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: none !important;
   }
 
   @media (min-width: 768px) {
@@ -85,12 +91,12 @@
       max-height: 100dvh !important;
     }
 
-    [data-docs-shell][data-docs-no-header] aside {
+    [data-docs-shell][data-docs-no-header] aside:not([data-ad-slot-box]) {
       height: calc(100dvh - 1rem) !important;
       max-height: calc(100dvh - 1rem) !important;
     }
 
-    [data-docs-shell] aside {
+    [data-docs-shell] aside:not([data-ad-slot-box]) {
       height: calc(100dvh - 57px) !important;
       max-height: calc(100dvh - 57px) !important;
     }
