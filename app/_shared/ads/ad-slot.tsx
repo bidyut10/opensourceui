@@ -18,6 +18,8 @@ type AdSlotProps = Readonly<{
   variant?: AdSlotVariant;
   /** 10-digit AdSense ad unit slot ID (data-ad-slot). */
   slotId?: string;
+  /** Skip viewport intersection gating (e.g. inside an intentionally opened drawer). */
+  eager?: boolean;
   className?: string;
 }>;
 
@@ -78,6 +80,7 @@ export function AdSlot({
   label,
   variant = "banner",
   slotId,
+  eager = false,
   className,
 }: AdSlotProps) {
   const meta = VARIANT_META[variant];
@@ -91,14 +94,21 @@ export function AdSlot({
     // next unfilled slot when it processes the queue. Pushing before the script
     // has loaded queues a request that can outlive this component (e.g. after a
     // client-side navigation), leaving more pushes than <ins> elements and
-    // triggering AdSense's "already have ads in them" TagError. So only push
-    // once the script is ready and while this slot is still mounted and empty.
+    // triggering AdSense's "already have ads in them" TagError. Also in Next.js
+    // SPA navigation, all routes share one AdSense pageview ID, so pushing
+    // off-screen slots burns the per-pageview quota. Only push once the slot is
+    // near the viewport, has layout width >= 200px, and adsbygoogle is ready.
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let attempts = 0;
 
+    const isJsdom =
+      typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent);
+    let inView =
+      isJsdom || eager || typeof IntersectionObserver === "undefined";
+
     const tryPush = () => {
-      if (cancelled || pushedRef.current) return;
+      if (cancelled || pushedRef.current || !inView) return;
 
       const ins = insRef.current;
       if (
@@ -110,9 +120,7 @@ export function AdSlot({
       }
 
       const queue = window.adsbygoogle;
-      const isJsdom =
-        typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent);
-      const hasWidth = isJsdom || ins.getBoundingClientRect().width > 0;
+      const hasWidth = isJsdom || ins.getBoundingClientRect().width >= 200;
 
       if (!queue || queue.loaded !== true || !hasWidth) {
         if (attempts < ADSENSE_READY_MAX_ATTEMPTS) {
@@ -130,13 +138,31 @@ export function AdSlot({
       }
     };
 
-    tryPush();
+    let observer: IntersectionObserver | undefined;
+    const node = insRef.current;
+    if (!inView && node) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            inView = true;
+            observer?.disconnect();
+            observer = undefined;
+            tryPush();
+          }
+        },
+        { rootMargin: "250px 0px" },
+      );
+      observer.observe(node);
+    } else {
+      tryPush();
+    }
 
     return () => {
       cancelled = true;
+      observer?.disconnect();
       if (timer !== undefined) clearTimeout(timer);
     };
-  }, [slotId]);
+  }, [slotId, eager]);
 
   if (!slotId) {
     if (!ADSENSE_PREVIEW_ENABLED) {

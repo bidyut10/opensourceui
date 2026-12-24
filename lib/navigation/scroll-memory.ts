@@ -54,6 +54,19 @@ export function readScrollPosition(key: string): number | null {
   return typeof y === "number" && Number.isFinite(y) ? y : null;
 }
 
+export function clearScrollPosition(key: string) {
+  if (typeof window === "undefined") return;
+  const all = readAll();
+  if (key in all) {
+    delete all[key];
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    } catch {
+      // Ignore quota/storage errors
+    }
+  }
+}
+
 export function getPageScroller(): HTMLElement | null {
   if (typeof document === "undefined") return null;
   return document.querySelector<HTMLElement>("[data-docs-scroll]");

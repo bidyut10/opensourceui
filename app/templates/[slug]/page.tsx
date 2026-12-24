@@ -55,11 +55,11 @@ export default async function TemplateDetailPage({
       <main
         id="main-content"
         data-docs-scroll
-        className="scrollbar-hover data-docs-scroll flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-y-auto overscroll-y-contain p-4 md:p-8"
+        className="scrollbar-hover data-docs-scroll flex min-h-0 min-w-0 flex-1 flex-col items-center overflow-y-auto overscroll-y-contain p-4 md:p-8"
       >
         <h1 className="sr-only">{item.title}</h1>
 
-        <div className="w-full max-w-5xl">
+        <div className="my-auto w-full max-w-5xl">
           <div className="overflow-hidden rounded-3xl bg-stone-100/80 p-2 md:p-3">
             <div className="overflow-hidden rounded-[18px] bg-white">
               {item.imageSrc ? (

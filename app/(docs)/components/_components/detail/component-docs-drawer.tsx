@@ -108,7 +108,7 @@ export function ComponentDocsDrawer({
   return (
     <>
       {!isOpen ? (
-        <div className="fixed inset-x-3 bottom-4 z-40 flex h-12 items-center justify-between gap-1.5 rounded-2xl bg-stone-100/90 p-1.5 backdrop-blur-xl md:inset-x-auto md:top-6 md:right-6 md:bottom-auto md:left-auto md:h-9 md:justify-start md:gap-1 md:rounded-xl md:bg-stone-100/85 md:p-1">
+        <div className="fixed inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-40 flex h-12 items-center justify-between gap-1.5 rounded-2xl bg-stone-100/90 p-1.5 backdrop-blur-xl md:inset-x-auto md:top-6 md:right-6 md:bottom-auto md:left-auto md:h-9 md:justify-start md:gap-1 md:rounded-xl md:bg-stone-100/85 md:p-1">
           <Tooltip
             label="Search components"
             side="top-mobile-bottom-desktop"
@@ -442,6 +442,7 @@ export function ComponentDocsDrawer({
                       label="Component Docs · Bottom"
                       variant="rectangle"
                       slotId="8172964369"
+                      eager
                     />
                   </div>
                 ) : null}

@@ -60,6 +60,7 @@ export function useLockDocsPageScroll() {
 
     html.style.overflow = "hidden";
     body.style.overflow = "hidden";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
     return () => {
       html.style.overflow = previousHtmlOverflow;

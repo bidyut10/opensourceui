@@ -57,7 +57,7 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
         className={
           isFullBleed
             ? "scrollbar-hover data-docs-scroll flex min-h-0 min-w-0 flex-1 overflow-hidden p-2"
-            : "scrollbar-hover data-docs-scroll flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-y-auto overscroll-y-contain p-4 md:p-8"
+            : "scrollbar-hover data-docs-scroll flex min-h-0 min-w-0 flex-1 flex-col items-center overflow-y-auto overscroll-y-contain p-4 md:p-8"
         }
       >
         <h1 className="sr-only">{entry.title}</h1>
@@ -65,7 +65,7 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
           className={
             isFullBleed
               ? "h-full w-full overflow-hidden rounded-2xl"
-              : "flex w-full max-w-4xl items-center justify-center rounded-2xl p-6 md:p-10"
+              : "my-auto flex w-full max-w-4xl items-center justify-center rounded-2xl p-6 md:p-10"
           }
         >
           <ShowcasePreviewContent

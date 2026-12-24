@@ -5,6 +5,11 @@ export function saveShowcaseScroll(): void {
   sessionStorage.setItem(SHOWCASE_SCROLL_KEY, String(window.scrollY));
 }
 
+export function clearShowcaseScroll(): void {
+  if (typeof window === "undefined") return;
+  sessionStorage.removeItem(SHOWCASE_SCROLL_KEY);
+}
+
 export function consumeShowcaseScroll(): number | null {
   if (typeof window === "undefined") return null;
 

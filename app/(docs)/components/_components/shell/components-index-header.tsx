@@ -9,6 +9,8 @@ import { LogoIcon } from "@/app/(marketing)/_components/logo";
 import { Sentry } from "@/icons/brands/sentry";
 import { Vercel } from "@/icons/brands/vercel";
 import { withReferralParams } from "@/lib/referral";
+import { clearScrollPosition } from "@/lib/navigation/scroll-memory";
+import { clearShowcaseScroll } from "@/lib/showcase/scroll-restoration";
 import { siteConfig } from "@/lib/site";
 
 import { DuotonePlusIcon } from "../shared/duotone-icons";
@@ -25,6 +27,10 @@ export function ComponentsIndexHeader({
       <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
         <Link
           href="/"
+          onClick={() => {
+            clearScrollPosition("/");
+            clearShowcaseScroll();
+          }}
           aria-label="Opensource UI home"
           className="inline-flex shrink-0 cursor-pointer items-center gap-2 py-1"
         >

@@ -3,6 +3,8 @@
 import Link from "next/link";
 
 import type { ShowcaseNavCategoryGroup } from "@/lib/showcase";
+import { clearScrollPosition } from "@/lib/navigation/scroll-memory";
+import { clearShowcaseScroll } from "@/lib/showcase/scroll-restoration";
 import { cn } from "@/lib/cn";
 import { withReferralParams } from "@/lib/referral";
 import { Tooltip } from "@/app/_shared/tooltip";
@@ -74,7 +76,11 @@ export function DocsSidebar({
             <div className="flex shrink-0 items-center justify-between gap-2 px-5 pt-4 pb-2">
               <Link
                 href="/"
-                onClick={closeSidebar}
+                onClick={() => {
+                  clearScrollPosition("/");
+                  clearShowcaseScroll();
+                  closeSidebar?.();
+                }}
                 aria-label="Opensource UI home"
                 className="inline-flex min-w-0 cursor-pointer items-center gap-2 py-0.5"
               >
