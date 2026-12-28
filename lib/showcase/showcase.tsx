@@ -16,6 +16,11 @@ const AsciiFieldBackground = dynamic(() =>
     (m) => m.AsciiFieldBackground,
   ),
 );
+const ExpandingImageAccordion = dynamic(() =>
+  import("@/components/accordions/expanding-image-accordion").then(
+    (m) => m.ExpandingImageAccordion,
+  ),
+);
 const BlossomBreezeBackground = dynamic(() =>
   import("@/components/background/blossom-breeze-background").then(
     (m) => m.BlossomBreezeBackground,
@@ -511,6 +516,27 @@ export function c(
     ...opts,
   };
 }
+
+const GALLERY_ITEMS = [
+  {
+    src: "/images/background/background7.webp",
+    alt: "Soft sunlit floral meadow backdrop",
+    title: "Sunlit Meadow",
+    meta: "01",
+  },
+  {
+    src: "/images/background/background5.webp",
+    alt: "Botanical leaves light study backdrop",
+    title: "Botanical Study",
+    meta: "02",
+  },
+  {
+    src: "/images/background/background6.webp",
+    alt: "Calm coastal horizon backdrop",
+    title: "Coastal Horizon",
+    meta: "03",
+  },
+] as const;
 
 // Each inner array is one homepage row.
 export const showcaseRows = [
@@ -1986,6 +2012,20 @@ export const showcaseRows = [
         description:
           "SaaS billing ledger table with animated year switcher, summary totals strip, pay-now status action, and stateful PDF download feedback.",
         usage: "<BillingInvoicesTable />",
+      },
+    ),
+  ],
+  [
+    c(
+      "expanding-image-accordion",
+      <ExpandingImageAccordion items={GALLERY_ITEMS} />,
+      "components/accordions/expanding-image-accordion.tsx",
+      "ExpandingImageAccordion",
+      {
+        title: "Expanding Image Accordion",
+        description:
+          "Horizontal expanding image accordion with critically damped spring flex transitions, keyboard navigation, and optional active captions.",
+        usage: "<ExpandingImageAccordion items={GALLERY_ITEMS} />",
       },
     ),
   ],
