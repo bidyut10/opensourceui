@@ -394,7 +394,7 @@ export const ForgotPasswordForm = forwardRef<
               duration: reducedMotion ? 0.12 : 0.34,
               ease: EASE_OUT,
             }}
-            className="rounded-[26px] bg-white p-7 shadow-[0_22px_50px_-16px_rgba(15,23,42,0.09),0_4px_14px_-3px_rgba(15,23,42,0.045),0_1px_2px_rgba(15,23,42,0.03)] md:p-8"
+            className="rounded-[28px] bg-white p-4 shadow-[0_22px_50px_-16px_rgba(15,23,42,0.09),0_4px_14px_-3px_rgba(15,23,42,0.045),0_1px_2px_rgba(15,23,42,0.03)] md:rounded-[26px] md:p-8"
           >
             <SuccessMailBadgeIcon
               reducedMotion={reducedMotion}
@@ -439,7 +439,7 @@ export const ForgotPasswordForm = forwardRef<
               duration: reducedMotion ? 0.1 : 0.24,
               ease: EASE_OUT,
             }}
-            className="rounded-[26px] bg-white p-6 shadow-[0_22px_50px_-16px_rgba(15,23,42,0.09),0_4px_14px_-3px_rgba(15,23,42,0.045),0_1px_2px_rgba(15,23,42,0.03)] md:p-8"
+            className="rounded-[28px] bg-white p-4 shadow-[0_22px_50px_-16px_rgba(15,23,42,0.09),0_4px_14px_-3px_rgba(15,23,42,0.045),0_1px_2px_rgba(15,23,42,0.03)] md:rounded-[26px] md:p-8"
             {...props}
           >
             <FormLink

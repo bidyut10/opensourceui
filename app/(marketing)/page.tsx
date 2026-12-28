@@ -65,7 +65,7 @@ export default function Home() {
           <SponsorSection />
         </div>
 
-        <div className="w-full max-w-7xl px-4 md:px-0">
+        <div className="w-full max-w-7xl px-0">
           <MacbookBrowserFrame path="/components">
             <HeroComponentPreviewDemo />
           </MacbookBrowserFrame>

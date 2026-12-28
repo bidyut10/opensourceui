@@ -21,6 +21,7 @@ import {
 } from "@/app/(docs)/components/_components/shared/duotone-icons";
 import { AdSlot } from "@/app/_shared/ads/ad-slot";
 import { cn } from "@/lib/cn";
+import { siteConfig } from "@/lib/site";
 import { Tooltip } from "@/app/_shared/tooltip";
 
 type SortDirection = "asc" | "desc";
@@ -208,6 +209,9 @@ export function TemplatesBrowser() {
             <h1 className="ml-1 font-sans text-2xl font-light tracking-tighter text-stone-900 md:text-3xl">
               All templates
             </h1>
+            <p className="mt-1.5 ml-1 font-sans text-xs text-neutral-400">
+              Last updated {siteConfig.lastUpdatedLabel}
+            </p>
             <p className="mt-2 ml-1 max-w-lg font-sans text-sm leading-relaxed text-stone-500">
               Responsive website and landing page templates built with Next.js,
               Tailwind CSS, and Motion, ready to customize and launch.

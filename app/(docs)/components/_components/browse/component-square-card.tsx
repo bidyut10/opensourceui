@@ -83,7 +83,7 @@ export const ComponentSquareCard = memo(function ComponentSquareCard({
 
   return (
     <article
-      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-neutral-100/70 p-2 transition-colors hover:bg-neutral-100"
+      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[20px] bg-neutral-100/70 p-2 transition-colors hover:bg-neutral-100"
       style={{
         contentVisibility: "auto",
         containIntrinsicSize: "auto 350px",
@@ -109,9 +109,11 @@ export const ComponentSquareCard = memo(function ComponentSquareCard({
                 ? "origin-top scale-[0.6] items-start pt-6"
                 : slug === "laptop" || slug === "browser"
                   ? "w-[560px] shrink-0 origin-center scale-[0.48] items-center"
-                  : variant === "form"
-                    ? "w-[480px] shrink-0 origin-center scale-[0.48] items-center"
-                    : cn("items-center", !fullBleed && "scale-[0.82]"),
+                  : category.toLowerCase() === "tables"
+                    ? "w-[680px] shrink-0 origin-center scale-[0.4] items-center"
+                    : variant === "form"
+                      ? "w-[480px] shrink-0 origin-center scale-[0.48] items-center"
+                      : cn("items-center", !fullBleed && "scale-[0.82]"),
             )}
           >
             <ShowcasePreviewContent variant={variant} fullBleed={fullBleed}>

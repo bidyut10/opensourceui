@@ -378,6 +378,31 @@ const PhoneMockupCard = dynamic(() =>
     (m) => m.PhoneMockupCard,
   ),
 );
+const AnalyticsDataTable = dynamic(() =>
+  import("@/components/tables/analytics-data-table").then(
+    (m) => m.AnalyticsDataTable,
+  ),
+);
+const ExpandableOrdersTable = dynamic(() =>
+  import("@/components/tables/expandable-orders-table").then(
+    (m) => m.ExpandableOrdersTable,
+  ),
+);
+const TeamPermissionsTable = dynamic(() =>
+  import("@/components/tables/team-permissions-table").then(
+    (m) => m.TeamPermissionsTable,
+  ),
+);
+const DeploymentLogsTable = dynamic(() =>
+  import("@/components/tables/deployment-logs-table").then(
+    (m) => m.DeploymentLogsTable,
+  ),
+);
+const BillingInvoicesTable = dynamic(() =>
+  import("@/components/tables/billing-invoices-table").then(
+    (m) => m.BillingInvoicesTable,
+  ),
+);
 const AppleNotificationBanner = dynamic(() =>
   import("@/components/notifications/apple-notification-banner").then(
     (m) => m.AppleNotificationBanner,
@@ -521,7 +546,6 @@ export const showcaseRows = [
           "Spring-animated slide-to-confirm pill â€” drag the handle across the track to trigger an action.",
         usage:
           '<SlideToConfirmButton onConfirm={() => console.log("Confirmed")} />',
-        isNew: true,
       },
     ),
     c(
@@ -1199,7 +1223,6 @@ export const showcaseRows = [
           "Incoming call card â€” large avatar, caller name, FaceTime label, Accept and Decline buttons.",
         usage:
           '<IncomingCallNotificationBanner caller="Sarah Chen" callType="FaceTime Audio" />',
-        isNew: true,
       },
     ),
   ],
@@ -1730,7 +1753,6 @@ export const showcaseRows = [
           "Animated text loader with a spinning color orb and smooth motion shimmer across the text. Pass text, variant, and textColor to match your UI.",
         usage:
           '<TextLoader text="Searching" variant="ocean" textColor="#171717" />',
-        isNew: true,
       },
     ),
   ],
@@ -1803,7 +1825,6 @@ export const showcaseRows = [
           "Interactive vector meadow with swaying wildflowers and solid-color butterflies that flutter, glide, and perch inside their container.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><GardenButterfliesBackground /></section>',
-        isNew: true,
       },
     ),
     c(
@@ -1822,7 +1843,6 @@ export const showcaseRows = [
           "Interactive drifting ASCII character field with a spring-driven cursor wake and quiet center pocket â€” dark and light hero backdrops.",
         usage:
           '<section className="relative min-h-screen overflow-hidden bg-white"><AsciiFieldBackground theme="light" position="absolute" /></section>',
-        isNew: true,
       },
     ),
     c(
@@ -1841,7 +1861,6 @@ export const showcaseRows = [
           "Animated vector koi pond with swimming koi, lily pads, lotus blooms, and water ripples â€” calm hero and section backgrounds.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><KoiPondBackground /></section>',
-        isNew: true,
       },
     ),
     c(
@@ -1863,7 +1882,6 @@ export const showcaseRows = [
           "Interactive canvas snowfall with soft drifting flakes, crystal snowflakes, cursor breeze, click bursts, and hold-to-swirl vortex for light or dark pages.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><SnowfallBackground position="absolute" /></section>',
-        isNew: true,
       },
     ),
     c(
@@ -1885,7 +1903,6 @@ export const showcaseRows = [
           "Interactive 3D origami paper planes gliding across light or dark surfaces with contrails, thermal cursor updrafts, and drag-to-launch gestures.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><PaperPlanesBackground contained /></section>',
-        isNew: true,
       },
     ),
     c(
@@ -1907,7 +1924,68 @@ export const showcaseRows = [
           "Interactive botanical branch and petal canvas with cursor air currents, branch rustling, and click-to-shake blossoms for light or dark heroes and footers.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><BlossomBreezeBackground contained /></section>',
-        isNew: true,
+      },
+    ),
+  ],
+  [
+    c(
+      "analytics-data-table",
+      <AnalyticsDataTable />,
+      "components/tables/analytics-data-table.tsx",
+      "AnalyticsDataTable",
+      {
+        title: "Analytics Data Table",
+        description:
+          "Sortable React data table with live search, animated SVG checkboxes, sliding pagination pill, and a floating bulk action bar.",
+        usage: "<AnalyticsDataTable pageSize={5} />",
+      },
+    ),
+    c(
+      "expandable-orders-table",
+      <ExpandableOrdersTable />,
+      "components/tables/expandable-orders-table.tsx",
+      "ExpandableOrdersTable",
+      {
+        title: "Expandable Orders Table",
+        description:
+          "Accordion order history table with animated status filter tabs and smooth expandable drawers for line items and shipping details.",
+        usage: "<ExpandableOrdersTable />",
+      },
+    ),
+    c(
+      "team-permissions-table",
+      <TeamPermissionsTable />,
+      "components/tables/team-permissions-table.tsx",
+      "TeamPermissionsTable",
+      {
+        title: "Team Permissions Table",
+        description:
+          "Workspace RBAC members table with animated inline role dropdowns, spring 2FA toggles, and confirm-to-remove row transitions.",
+        usage: "<TeamPermissionsTable />",
+      },
+    ),
+    c(
+      "deployment-logs-table",
+      <DeploymentLogsTable />,
+      "components/tables/deployment-logs-table.tsx",
+      "DeploymentLogsTable",
+      {
+        title: "Deployment Logs Table",
+        description:
+          "CI/CD deployments table with live pulsing build indicators, copyable commit SHAs, environment pill filter, and animated stage duration bars.",
+        usage: "<DeploymentLogsTable />",
+      },
+    ),
+    c(
+      "billing-invoices-table",
+      <BillingInvoicesTable />,
+      "components/tables/billing-invoices-table.tsx",
+      "BillingInvoicesTable",
+      {
+        title: "Billing Invoices Table",
+        description:
+          "SaaS billing ledger table with animated year switcher, summary totals strip, pay-now status action, and stateful PDF download feedback.",
+        usage: "<BillingInvoicesTable />",
       },
     ),
   ],
@@ -1947,6 +2025,10 @@ export function isInputShowcaseFile(file: string): boolean {
 
 export function isFormShowcaseFile(file: string): boolean {
   return file.startsWith("components/forms/");
+}
+
+export function isTableShowcaseFile(file: string): boolean {
+  return file.startsWith("components/tables/");
 }
 
 export function isNarrowShowcaseFile(file: string): boolean {

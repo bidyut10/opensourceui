@@ -281,6 +281,10 @@ export default function SponsorPage() {
             </Link>
             .
           </Paragraph>
+
+          <p className="mt-10 text-xs text-neutral-400">
+            Last updated {siteConfig.lastUpdatedLabel}
+          </p>
         </div>
       </div>
     </div>

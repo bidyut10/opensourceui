@@ -26,7 +26,8 @@ export default function LicensePage() {
               Personal &amp; Non-Commercial License
             </h1>
             <p className="mt-2 text-sm text-neutral-500">
-              Source-available license · Effective December 2026
+              Source-available license · Last updated{" "}
+              {siteConfig.lastUpdatedLabel}
             </p>
           </div>
 

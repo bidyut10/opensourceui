@@ -7,6 +7,7 @@ export {
   getShowcaseNavByCategory,
   isInputShowcaseFile,
   isFormShowcaseFile,
+  isTableShowcaseFile,
   isNarrowShowcaseFile,
   isBackgroundGradientShowcaseFile,
   isBackgroundPatternShowcaseFile,

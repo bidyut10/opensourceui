@@ -61,7 +61,7 @@ export default async function TemplateDetailPage({
 
         <div className="my-auto w-full max-w-5xl">
           <div className="overflow-hidden rounded-3xl bg-stone-100/80 p-2 md:p-3">
-            <div className="overflow-hidden rounded-[18px] bg-white">
+            <div className="overflow-hidden rounded-2xl bg-white md:rounded-xl">
               {item.imageSrc ? (
                 <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-50">
                   <Image

@@ -291,7 +291,7 @@ export const NewsletterForm = forwardRef<HTMLFormElement, NewsletterFormProps>(
         onSubmit={handleSubmit}
         onReset={handleReset}
         className={cn(
-          "w-full max-w-md rounded-[26px] bg-white p-6 font-sans shadow-[0_22px_50px_-16px_rgba(15,23,42,0.09),0_4px_14px_-3px_rgba(15,23,42,0.045),0_1px_2px_rgba(15,23,42,0.03)] md:p-8",
+          "w-full max-w-md rounded-[28px] bg-white p-4 font-sans shadow-[0_22px_50px_-16px_rgba(15,23,42,0.09),0_4px_14px_-3px_rgba(15,23,42,0.045),0_1px_2px_rgba(15,23,42,0.03)] md:rounded-[26px] md:p-8",
           className,
         )}
         {...props}

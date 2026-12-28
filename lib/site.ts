@@ -1,3 +1,16 @@
+const rawLastUpdated =
+  process.env.NEXT_PUBLIC_LAST_UPDATED_AT || "2026-12-28T00:00:00.000Z";
+const parsedLastUpdated = new Date(rawLastUpdated);
+const lastUpdatedIso = Number.isNaN(parsedLastUpdated.getTime())
+  ? "2026-12-28T00:00:00.000Z"
+  : parsedLastUpdated.toISOString();
+const lastUpdatedLabel = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(lastUpdatedIso));
+
 export const siteConfig = {
   name: "opensourceui",
   displayName: "Opensource UI",
@@ -9,7 +22,8 @@ export const siteConfig = {
   ogImage: "/images/elements/opensourceui-banner.webp",
   ogImageVersion: "20261224",
   launchedAt: "2026-07-09",
-  updatedAt: "2026-12-23",
+  updatedAt: lastUpdatedIso.slice(0, 10),
+  lastUpdatedLabel,
   github: {
     url: "https://github.com/bidyut10/opensourceui",
     sponsorsUrl: "https://github.com/sponsors/bidyut10",

@@ -325,6 +325,7 @@ export function SiteFooter({
         {/* Quiet copyright row aligned on max-w-7xl */}
         <div className="mt-14 flex flex-col gap-1 text-[12px] font-normal tracking-tight text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} OpenSourceUI. All rights reserved.</p>
+          <p>Last updated {siteConfig.lastUpdatedLabel}</p>
         </div>
       </div>
 

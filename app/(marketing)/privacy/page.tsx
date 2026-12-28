@@ -27,7 +27,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="mt-2 text-sm text-neutral-500">
-              Last updated: December 2026
+              Last updated: {siteConfig.lastUpdatedLabel}
             </p>
           </div>
 

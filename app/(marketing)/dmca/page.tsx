@@ -27,7 +27,7 @@ export default function DmcaPage() {
             </h1>
             <p className="mt-2 text-sm text-neutral-500">
               Intellectual property protection &amp; infringement reporting ·
-              December 2026
+              Last updated {siteConfig.lastUpdatedLabel}
             </p>
           </div>
 

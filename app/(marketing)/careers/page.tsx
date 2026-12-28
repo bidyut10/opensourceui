@@ -182,6 +182,10 @@ export default function CareersPage() {
               slotId="2632203935"
             />
           </div>
+
+          <p className="mt-10 pb-8 text-xs text-neutral-400">
+            Last updated {siteConfig.lastUpdatedLabel}
+          </p>
         </article>
       </div>
     </div>

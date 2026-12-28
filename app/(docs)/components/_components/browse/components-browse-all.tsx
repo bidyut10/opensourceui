@@ -9,6 +9,7 @@ import {
 } from "@/lib/showcase/showcase";
 
 import { AdSlot } from "@/app/_shared/ads/ad-slot";
+import { siteConfig } from "@/lib/site";
 import {
   ComponentsGridBrowser,
   type GridCategoryCount,
@@ -58,6 +59,9 @@ export function ComponentsBrowseAll({ categories }: ComponentsBrowseAllProps) {
         <p className="mt-2 ml-1 max-w-lg font-sans text-sm leading-relaxed text-stone-500">
           Copy-paste React and Next.js components built with Tailwind CSS and
           Motion, with interactive micro-interactions included.
+        </p>
+        <p className="mt-1.5 ml-1 font-sans text-xs text-neutral-400">
+          Last updated {siteConfig.lastUpdatedLabel}
         </p>
       </div>
 

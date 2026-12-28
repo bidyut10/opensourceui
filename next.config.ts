@@ -1,9 +1,27 @@
+import { execSync } from "node:child_process";
 import { withPostHogConfig } from "@posthog/nextjs-config";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
+function getLastUpdatedIso(): string {
+  try {
+    const commitIso = execSync("git log -1 --format=%cI", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (commitIso) return commitIso;
+  } catch {
+    // Fall back to current build timestamp when git history is unavailable.
+  }
+  return new Date().toISOString();
+}
+
 const nextConfig: NextConfig = {
   devIndicators: false,
+
+  env: {
+    NEXT_PUBLIC_LAST_UPDATED_AT: getLastUpdatedIso(),
+  },
 
   images: {
     unoptimized: true,

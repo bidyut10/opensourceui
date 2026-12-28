@@ -86,6 +86,8 @@ export function DocsSidebarFooter() {
         <span>
           © {year} {siteConfig.displayName}
         </span>
+        <span aria-hidden="true">·</span>
+        <span>Updated {siteConfig.lastUpdatedLabel}</span>
       </div>
     </div>
   );

@@ -81,6 +81,11 @@ components/socials/twitter-post-card.tsx
 components/socials/twitter-profile-card.tsx
 components/system/analytics/tracker.tsx
 components/system/loaders/page-loader-overlay.tsx
+components/tables/analytics-data-table.tsx
+components/tables/billing-invoices-table.tsx
+components/tables/deployment-logs-table.tsx
+components/tables/expandable-orders-table.tsx
+components/tables/team-permissions-table.tsx
 components/text/annotated-text-showcase.tsx
 components/text/annotated-text.tsx
 components/text/journal-writing-card.tsx
