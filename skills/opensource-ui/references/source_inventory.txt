@@ -1,6 +1,7 @@
 # Opensource UI — component file inventory
 # 199 showcase component files + 5 app/support files (contact-email, docks/Icons, system/*, annotated-text-showcase)
 
+components/accordions/expanding-image-accordion.tsx
 components/avatar/avatar-stack.tsx
 components/background/AsciiFieldBackground.tsx
 components/background/blossom-breeze-background.tsx
