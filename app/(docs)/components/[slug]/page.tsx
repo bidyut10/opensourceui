@@ -7,6 +7,7 @@ import {
   isFormShowcaseFile,
   isFullBleedShowcaseFile,
   isInputShowcaseFile,
+  isMapShowcaseFile,
   isTableShowcaseFile,
   readShowcaseSource,
 } from "@/lib/showcase";
@@ -47,6 +48,7 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
 
   const isFullBleed = isFullBleedShowcaseFile(entry.file);
   const isTable = isTableShowcaseFile(entry.file);
+  const isMap = isMapShowcaseFile(entry.file);
 
   const { cnSource, componentSource } = await readShowcaseSource(entry.file);
 
@@ -67,9 +69,11 @@ export default async function ComponentDetailPage({ params }: Readonly<Props>) {
           className={
             isFullBleed
               ? "h-full w-full overflow-hidden rounded-2xl"
-              : isTable
-                ? "my-auto flex w-full max-w-6xl items-center justify-center rounded-2xl p-1 md:p-6"
-                : "my-auto flex w-full max-w-4xl items-center justify-center rounded-2xl p-2 md:p-10"
+              : isMap
+                ? "my-auto flex w-full items-center justify-center rounded-2xl p-1 md:p-4"
+                : isTable
+                  ? "my-auto flex w-full max-w-6xl items-center justify-center rounded-2xl p-1 md:p-6"
+                  : "my-auto flex w-full max-w-4xl items-center justify-center rounded-2xl p-2 md:p-10"
           }
         >
           <ShowcasePreviewContent

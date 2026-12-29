@@ -4,7 +4,6 @@ import {
   isFormShowcaseFile,
   isFullBleedShowcaseFile,
   isInputShowcaseFile,
-  shouldShowShowcaseItemNewBadge,
   type ShowcaseCategoryGroup,
 } from "@/lib/showcase/showcase";
 
@@ -34,7 +33,7 @@ export function ComponentsBrowseAll({ categories }: ComponentsBrowseAllProps) {
         title: item.title,
         category: group.category,
         preview: item.preview,
-        isNew: shouldShowShowcaseItemNewBadge(item, group.isCategoryNew),
+        isNew: Boolean(item.isNew),
         variant: (isFormShowcaseFile(item.file)
           ? "form"
           : isInputShowcaseFile(item.file)

@@ -32,6 +32,7 @@ const CATEGORY_EXTRA_KEYWORDS: Record<string, readonly string[]> = {
   Socials: ["social media ui components", "react social cards"],
   Tables: ["react table components", "tailwind data tables"],
   Audio: ["react audio player", "music player ui components"],
+  Map: ["react world map", "pixel world map", "interactive map component"],
   Notifications: ["react toast notifications", "notification ui components"],
 };
 

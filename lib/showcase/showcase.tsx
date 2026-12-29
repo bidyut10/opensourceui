@@ -31,6 +31,11 @@ const DarkCarbonSpotlightBackground = dynamic(() =>
     (m) => m.DarkCarbonSpotlightBackground,
   ),
 );
+const DitherImageBackground = dynamic(() =>
+  import("@/components/background/dither-image-background").then(
+    (m) => m.DitherImageBackground,
+  ),
+);
 const GardenButterfliesBackground = dynamic(() =>
   import("@/components/background/garden-butterflies-background").then(
     (m) => m.GardenButterfliesBackground,
@@ -187,6 +192,12 @@ const TransformPlusFrame = dynamic(() =>
   import("@/components/frames/transform-plus-frame").then(
     (m) => m.TransformPlusFrame,
   ),
+);
+const PixelWorldGlobe = dynamic(() =>
+  import("@/components/map/pixel-world-globe").then((m) => m.PixelWorldGlobe),
+);
+const PixelWorldMap = dynamic(() =>
+  import("@/components/map/pixel-world-map").then((m) => m.PixelWorldMap),
 );
 const GitHubRepoCard = dynamic(() =>
   import("@/components/socials/github-repo-card").then((m) => m.GitHubRepoCard),
@@ -572,6 +583,7 @@ export const showcaseRows = [
           "Spring-animated slide-to-confirm pill â€” drag the handle across the track to trigger an action.",
         usage:
           '<SlideToConfirmButton onConfirm={() => console.log("Confirmed")} />',
+        isNew: true,
       },
     ),
     c(
@@ -1819,11 +1831,8 @@ export const showcaseRows = [
     ),
     c(
       "pixel-fade-background",
-      <div className="relative flex h-full min-h-96 w-full items-center justify-center overflow-hidden bg-white md:min-h-120">
-        <PixelFadeBackground />
-        <p className="relative z-10 font-sans text-sm font-medium tracking-tight text-neutral-900/75">
-          Your content
-        </p>
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-white">
+        <PixelFadeBackground squareSize={7} gap={3} fadeSpan={1} />
       </div>,
       "components/background/pixel-fade-background.tsx",
       "PixelFadeBackground",
@@ -1851,6 +1860,7 @@ export const showcaseRows = [
           "Interactive vector meadow with swaying wildflowers and solid-color butterflies that flutter, glide, and perch inside their container.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><GardenButterfliesBackground /></section>',
+        isNew: true,
       },
     ),
     c(
@@ -1887,6 +1897,7 @@ export const showcaseRows = [
           "Animated vector koi pond with swimming koi, lily pads, lotus blooms, and water ripples â€” calm hero and section backgrounds.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><KoiPondBackground /></section>',
+        isNew: true,
       },
     ),
     c(
@@ -1950,6 +1961,35 @@ export const showcaseRows = [
           "Interactive botanical branch and petal canvas with cursor air currents, branch rustling, and click-to-shake blossoms for light or dark heroes and footers.",
         usage:
           '<section className="relative min-h-screen overflow-hidden"><BlossomBreezeBackground contained /></section>',
+      },
+    ),
+    c(
+      "dither-image-background",
+      <DitherImageBackground
+        src="/images/background/background7.webp"
+        mode="luminance"
+        reveal="resolve"
+        hover="loupe"
+        pixelSize={2}
+        colorLevels={8}
+        className="flex h-full min-h-96 w-full items-center justify-center md:min-h-120"
+      />,
+      "components/background/dither-image-background.tsx",
+      "DitherImageBackground",
+      {
+        title: "Dither Image",
+        description:
+          "WebGL Bayer-dithered image and video background with luminance, color, and halftone modes, viewport reveal animations, and cursor loupe focus.",
+        usage: `<DitherImageBackground
+            src="/images/background/background7.webp"
+            mode="luminance"
+            reveal="resolve"
+            hover="loupe"
+            pixelSize={2}
+            colorLevels={8}
+            className="flex h-full min-h-96 w-full items-center justify-center md:min-h-120"
+      />`,
+        isNew: true,
       },
     ),
   ],
@@ -2029,6 +2069,44 @@ export const showcaseRows = [
       },
     ),
   ],
+  [
+    c(
+      "pixel-world-map",
+      <section className="mx-auto w-full">
+        <PixelWorldMap theme="light" pixelShape="square" />
+      </section>,
+      "components/map/pixel-world-map.tsx",
+      "PixelWorldMap",
+      {
+        title: "Pixel World Map",
+        description:
+          "Interactive pixel-grid world map with Robinson projection, morphing country flag pins, keyboard navigation, and light or dark themes.",
+        usage:
+          '<section className="mx-auto w-full"><PixelWorldMap theme="light" pixelShape="square" /></section>',
+        isNew: true,
+      },
+    ),
+    c(
+      "pixel-world-globe",
+      <div className="flex w-full items-center justify-center">
+        <PixelWorldGlobe
+          theme="dark"
+          pixelShape="square"
+          className="mx-auto max-w-[640px]"
+        />
+      </div>,
+      "components/map/pixel-world-globe.tsx",
+      "PixelWorldGlobe",
+      {
+        title: "Pixel World Globe",
+        description:
+          "Interactive 3D Fibonacci-sphere pixel world globe with drag-to-spin inertia, scroll rotation, morphing country flag pins, and light or dark themes.",
+        usage:
+          '<PixelWorldGlobe theme="dark" pixelShape="square" className="mx-auto max-w-[540px]" />',
+        isNew: true,
+      },
+    ),
+  ],
 ];
 
 // Catalog (auto â€” no need to edit)
@@ -2069,6 +2147,10 @@ export function isFormShowcaseFile(file: string): boolean {
 
 export function isTableShowcaseFile(file: string): boolean {
   return file.startsWith("components/tables/");
+}
+
+export function isMapShowcaseFile(file: string): boolean {
+  return file.startsWith("components/map/");
 }
 
 export function isNarrowShowcaseFile(file: string): boolean {

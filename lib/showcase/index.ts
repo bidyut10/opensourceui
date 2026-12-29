@@ -8,6 +8,7 @@ export {
   isInputShowcaseFile,
   isFormShowcaseFile,
   isTableShowcaseFile,
+  isMapShowcaseFile,
   isNarrowShowcaseFile,
   isBackgroundGradientShowcaseFile,
   isBackgroundPatternShowcaseFile,

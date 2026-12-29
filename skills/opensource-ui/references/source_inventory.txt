@@ -6,6 +6,7 @@ components/avatar/avatar-stack.tsx
 components/background/AsciiFieldBackground.tsx
 components/background/blossom-breeze-background.tsx
 components/background/dark-carbon-spotlight-background.tsx
+components/background/dither-image-background.tsx
 components/background/garden-butterflies-background.tsx
 components/background/KoiPondBackground.tsx
 components/background/paper-planes-background.tsx
@@ -53,6 +54,8 @@ components/inputs/switch-field-input.tsx
 components/inputs/text-field-input.tsx
 components/inputs/textarea-field-input.tsx
 components/loaders/text-loader.tsx
+components/map/pixel-world-globe.tsx
+components/map/pixel-world-map.tsx
 components/mockups/apple-ipod-mockup-card.tsx
 components/mockups/apple-watch-mockup-card.tsx
 components/mockups/browser-mockup-card.tsx
