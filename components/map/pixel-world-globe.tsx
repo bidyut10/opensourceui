@@ -1710,6 +1710,7 @@ export function PixelWorldGlobe({
       sphereCanvas.height = Math.round(height * dpr);
       sphereCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sphereCtx.clearRect(0, 0, width, height);
+      if (radius < 1) return;
 
       // Soft, airy floor shadow so the sphere floats cleanly
       sphereCtx.save();
@@ -1791,7 +1792,7 @@ export function PixelWorldGlobe({
         : "rgba(24, 24, 27, 0.08)";
       sphereCtx.lineWidth = 1;
       sphereCtx.beginPath();
-      sphereCtx.arc(cx, cy, radius - 0.5, 0, TWO_PI);
+      sphereCtx.arc(cx, cy, Math.max(0, radius - 0.5), 0, TWO_PI);
       sphereCtx.stroke();
     };
 
@@ -1813,6 +1814,7 @@ export function PixelWorldGlobe({
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
+      if (radius < 1) return;
       ctx.drawImage(sphereCanvas, 0, 0, width, height);
 
       const { yaw, pitch } = rotRef.current;
@@ -1828,7 +1830,7 @@ export function PixelWorldGlobe({
 
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, radius - 0.8, 0, TWO_PI);
+      ctx.arc(cx, cy, Math.max(0, radius - 0.8), 0, TWO_PI);
       ctx.clip();
 
       // 1. Ultra-delicate 30° latitude/longitude graticule
