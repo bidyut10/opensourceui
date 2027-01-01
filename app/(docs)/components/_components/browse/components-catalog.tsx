@@ -9,6 +9,7 @@ import {
 } from "@/lib/showcase/showcase";
 import { resolveShowcaseCategory } from "@/lib/showcase/resolve-category";
 import { AnnotatedText } from "@/components/text/annotated-text";
+import { getCategoryCatalogIntro } from "@/lib/seo/components-seo";
 
 import { ComponentPreviewCard } from "./component-preview-card";
 import { ShowcaseNewBadge } from "../shared/showcase-new-badge";
@@ -55,6 +56,9 @@ export function ComponentsCatalog({
           </AnnotatedText>{" "}
           into your React or Next.js project. Each includes setup steps, source
           code, and a live preview.
+        </p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-400">
+          {getCategoryCatalogIntro(activeGroup.category)}
         </p>
       </div>
 

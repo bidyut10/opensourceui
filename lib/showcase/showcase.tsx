@@ -1981,14 +1981,14 @@ export const showcaseRows = [
         description:
           "WebGL Bayer-dithered image and video background with luminance, color, and halftone modes, viewport reveal animations, and cursor loupe focus.",
         usage: `<DitherImageBackground
-            src="/images/background/background7.webp"
-            mode="luminance"
-            reveal="resolve"
-            hover="loupe"
-            pixelSize={2}
-            colorLevels={8}
-            className="flex h-full min-h-96 w-full items-center justify-center md:min-h-120"
-      />`,
+  src="/images/background/background7.webp"
+  mode="luminance"
+  reveal="resolve"
+  hover="loupe"
+  pixelSize={2}
+  colorLevels={8}
+  className="min-h-screen w-full"
+/>`,
         isNew: true,
       },
     ),

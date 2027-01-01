@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { siteConfig } from "@/lib/site";
 import { getCategoryPath } from "@/lib/showcase/category-slug";
-import { getMockupComponentKeywords } from "@/lib/seo/components-seo";
+import { getComponentExtraKeywords } from "@/lib/seo/components-seo";
 
 const OG_IMAGE = {
   url: `${siteConfig.url}${siteConfig.ogImage}?v=${siteConfig.ogImageVersion}`,
@@ -104,8 +104,7 @@ export function createComponentMetadata(
   const title = `${entry.title} — Free React Component`;
   const description = `${entry.description} Copy-paste ${entry.exportName} from the Opensource UI library for React and Next.js. Free for personal and non-commercial projects with attribution, TypeScript, Tailwind CSS v4.`;
   const path = `/components/${entry.slug}`;
-  const mockupKeywords =
-    entry.category === "Mockups" ? getMockupComponentKeywords(entry.title) : [];
+  const extraKeywords = getComponentExtraKeywords(entry.title, entry.category);
   const keywords = [
     entry.title,
     entry.exportName,
@@ -123,7 +122,7 @@ export function createComponentMetadata(
     "tailwind blocks",
     "tailblocks",
     "copy paste ui",
-    ...mockupKeywords,
+    ...extraKeywords,
     siteConfig.displayName,
   ];
 
@@ -137,6 +136,9 @@ export function getRootSiteJsonLd() {
     "Copy-paste TypeScript source",
     "Tailwind CSS v4 blocks",
     "iPhone and MacBook device mockups",
+    "Interactive 3D pixel globe and world map",
+    "WebGL dither and animated canvas backgrounds",
+    "Sortable SaaS data tables and accordions",
     "Personal & non-commercial source-available license",
     "Live component previews",
   ];
@@ -232,7 +234,7 @@ export function getRootSiteJsonLd() {
           "next.js ui library",
           "copy paste components",
           "tailwind ui",
-          ...siteConfig.keywords.slice(0, 40),
+          ...siteConfig.keywords,
         ].join(", "),
         author: { "@id": `${siteConfig.url}/#person` },
         publisher: { "@id": `${siteConfig.url}/#organization` },
@@ -280,6 +282,22 @@ export function getRootSiteJsonLd() {
             acceptedAnswer: {
               "@type": "Answer",
               text: "Quiet neutral stage, clear type, hairline borders. Accents only for state or demos. No purple-gradient dashboard chrome. Motion respects reduced-motion. Responsive with base styles plus md breakpoints. Focus uses border change, not colored rings.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What types of UI components are included in Opensource UI?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Opensource UI includes 105+ copy-paste React and Next.js components across 30+ categories: animated Motion buttons, inputs, OTP fields, forms, sortable SaaS data tables, 3D pixel globes, world maps, WebGL dither and canvas backgrounds, Apple device mockups (iPhone, MacBook, iPad, Watch, iPod, browser), macOS docks, notifications, loaders, widgets, calendars, galleries, accordions, social cards, and audio players.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I interact with working live demos and filter by component type?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Every component on opensourceui.in/components includes an interactive live working demo (not static screenshots), full TypeScript source code, copy-ready usage examples, and license details. You can search and filter the entire directory by component type and category.",
             },
           },
           {
@@ -369,11 +387,7 @@ export function getComponentJsonLd(
           name: siteConfig.author.name,
           url: siteConfig.author.url,
         },
-        keywords: `${entry.exportName}, ${entry.category}, React, React.js, Next.js, Tailwind CSS, free reusable components, copy paste UI${
-          entry.category === "Mockups"
-            ? ", iphone mockup, device mockup, macbook mockup"
-            : ""
-        }`,
+        keywords: `${entry.exportName}, ${entry.category}, React, React.js, Next.js, Tailwind CSS, free reusable components, copy paste UI, ${getComponentExtraKeywords(entry.title, entry.category).join(", ")}`,
       },
       {
         "@type": "FAQPage",

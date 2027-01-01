@@ -85,6 +85,37 @@ const FAQ_ITEMS: readonly FaqItem[] = [
     ),
   },
   {
+    id: "categories",
+    question: "What types of UI components are included?",
+    answer: (
+      <>
+        Over 105 copy-paste React and Next.js components across 30+ categories:
+        animated Motion buttons, inputs, OTP fields, forms, sortable SaaS data
+        tables, 3D pixel globes, Robinson-projection world maps, WebGL dither
+        and canvas backgrounds, Apple device mockups (iPhone, MacBook, iPad,
+        Watch, iPod, browser), macOS docks, notifications, loaders, widgets,
+        calendars, galleries, accordions, social cards, and audio players — all
+        built with TypeScript and Tailwind CSS v4.
+      </>
+    ),
+  },
+  {
+    id: "demos",
+    question: "Can I interact with working live demos before copying code?",
+    answer: (
+      <>
+        Yes. Every component page on{" "}
+        <Link href="/components" className={INLINE_LINK_CLASS}>
+          Opensource UI
+        </Link>{" "}
+        runs an interactive, live React demo alongside its full TypeScript
+        source code, usage snippet, and license details — not static
+        screenshots. You can also search and filter all components by category
+        or component type.
+      </>
+    ),
+  },
+  {
     id: "light",
     question: "Why is the showcase light mode?",
     answer: (

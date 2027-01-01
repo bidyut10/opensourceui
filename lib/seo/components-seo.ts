@@ -19,21 +19,125 @@ const MOCKUP_KEYWORDS = [
 
 const CATEGORY_EXTRA_KEYWORDS: Record<string, readonly string[]> = {
   Mockups: MOCKUP_KEYWORDS,
+  Background: [
+    "react animated backgrounds",
+    "interactive canvas backgrounds",
+    "webgl dither background",
+    "hero section backgrounds",
+    "tailwind background effects",
+    "ambient canvas background react",
+  ],
+  "Background-pattern": [
+    "css background patterns",
+    "tailwind background patterns",
+    "subtle grid background",
+    "svg dot grid pattern",
+  ],
   Buttons: [
     "free react buttons",
     "tailwind button components",
     "copy paste buttons",
+    "slide to confirm button react",
+    "slide to confirm button",
+    "3d icon button react",
+    "3d button ui",
+    "react split button component",
+    "react button group",
+    "copy to clipboard button",
+    "quantity stepper ui",
+    "pill switch ui",
   ],
-  Widgets: ["react widgets", "free ui widgets", "dashboard widgets"],
+  Widgets: [
+    "react widgets",
+    "free ui widgets",
+    "dashboard widgets",
+    "ios style widgets react",
+    "react ui widgets",
+    "react clock component",
+  ],
   Forms: ["react form components", "tailwind form blocks", "free form ui"],
-  Inputs: ["react input components", "tailwind inputs"],
+  Inputs: [
+    "react input components",
+    "tailwind inputs",
+    "react input group components",
+    "react textbox component",
+  ],
   Loaders: ["react loaders", "tailwind loading spinners"],
-  Gallery: ["react gallery components", "image gallery ui"],
-  Socials: ["social media ui components", "react social cards"],
-  Tables: ["react table components", "tailwind data tables"],
-  Audio: ["react audio player", "music player ui components"],
-  Map: ["react world map", "pixel world map", "interactive map component"],
-  Notifications: ["react toast notifications", "notification ui components"],
+  Gallery: [
+    "react gallery components",
+    "image gallery ui",
+    "gallery component",
+  ],
+  Socials: [
+    "social media ui components",
+    "react social cards",
+    "twitter post ui",
+  ],
+  Tables: [
+    "react table components",
+    "tailwind data tables",
+    "sortable react data table",
+    "saas billing table react",
+  ],
+  Audio: [
+    "react audio player",
+    "music player ui components",
+    "music player component react",
+    "react audio player component",
+    "audio recorder component",
+  ],
+  Map: [
+    "react world map",
+    "pixel world map",
+    "interactive map component",
+    "3d pixel globe react",
+    "interactive world globe component",
+  ],
+  Accordions: [
+    "react accordion component",
+    "expanding image accordion",
+    "tailwind accordion ui",
+  ],
+  Avatar: [
+    "react avatar stack",
+    "overlapping avatar group",
+    "tailwind avatar component",
+  ],
+  Calender: [
+    "react calendar component",
+    "date range picker react",
+    "react date range picker",
+    "month picker ui",
+    "event countdown widget",
+  ],
+  Docks: [
+    "macos dock react",
+    "floating app dock",
+    "floating pill ui",
+    "dock components",
+    "react dock component",
+    "macos ui library",
+    "spotlight command bar react",
+  ],
+  Frames: [
+    "polaroid photo frame react",
+    "image frame components",
+    "transform box ui",
+  ],
+  Otp: ["react otp input", "verification code input", "tailwind otp field"],
+  Resources: ["resource links panel", "documentation link cards"],
+  Text: [
+    "annotated text react",
+    "journal writing card",
+    "animated text highlight",
+  ],
+  Notifications: [
+    "react toast notifications",
+    "notification ui components",
+    "apple notification ui",
+    "ios notification ui",
+    "chat bubble template",
+  ],
 };
 
 export function getCategorySeoDescription(
@@ -75,11 +179,11 @@ export function getCategorySeoKeywords(category: string): string[] {
 }
 
 export function getBrowseAllSeoDescription(totalCount: number): string {
-  return `Browse ${totalCount}+ free UI components in the Opensource UI library — React and Next.js copy-paste blocks, Tailwind CSS components, iPhone and MacBook mockups, widgets, and TypeScript source with live previews.`;
+  return `Browse ${totalCount}+ free UI components in Opensource UI — copy-paste React, Next.js, Tailwind CSS v4 & Motion buttons, inputs, forms, SaaS tables, 3D globes, world maps, WebGL backgrounds, notifications, widgets, and Apple device mockups.`;
 }
 
 export function getBrowseAllSeoTitle(): string {
-  return "Free UI Library — React & Next.js Components | Opensource UI";
+  return "Free UI Components — React, Next.js, Tailwind & Motion Library";
 }
 
 export function getBrowseAllSeoKeywords(): string[] {
@@ -114,7 +218,12 @@ export function getMockupComponentKeywords(title: string): string[] {
     specific.push("apple watch mockup", "watch mockup react");
   }
   if (lower.includes("ipod")) {
-    specific.push("ipod mockup", "apple ipod mockup");
+    specific.push(
+      "ipod mockup",
+      "apple ipod mockup",
+      "ipod ui",
+      "ipod classic ui",
+    );
   }
   if (lower.includes("browser")) {
     specific.push(
@@ -125,4 +234,76 @@ export function getMockupComponentKeywords(title: string): string[] {
   }
 
   return [...specific, ...MOCKUP_KEYWORDS];
+}
+
+export function getComponentExtraKeywords(
+  title: string,
+  category: string,
+): string[] {
+  if (category === "Mockups") {
+    return getMockupComponentKeywords(title);
+  }
+
+  const categoryKeywords = CATEGORY_EXTRA_KEYWORDS[category] ?? [];
+  const lowerTitle = title.toLowerCase();
+  const specific: string[] = [];
+
+  if (lowerTitle.includes("dither")) {
+    specific.push(
+      "webgl dither background",
+      "bayer dither react",
+      "dither image effect",
+    );
+  }
+  if (lowerTitle.includes("globe")) {
+    specific.push(
+      "3d pixel globe",
+      "interactive 3d globe react",
+      "fibonacci sphere globe",
+    );
+  }
+  if (lowerTitle.includes("world map")) {
+    specific.push(
+      "pixel world map",
+      "robinson projection map react",
+      "interactive world map",
+    );
+  }
+
+  return [...specific, ...categoryKeywords];
+}
+
+const CATEGORY_CATALOG_INTROS: Record<string, string> = {
+  Mockups:
+    "Interactive Apple device frames for React and Next.js — iPhone, MacBook, iPad, Apple Watch, iPod, and Safari browser mockups ready to drop into landing pages and product demos.",
+  Buttons:
+    "Tactile, Motion-animated React buttons including slide-to-confirm, 3D icon buttons, glossy CTAs, quantity steppers, dimple switches, and copy-to-clipboard triggers.",
+  Background:
+    "GPU-accelerated WebGL dithered image/video backgrounds and interactive HTML5 canvas scenes — koi pond, garden butterflies, snowfall, blossom breeze, paper planes, and ASCII fields.",
+  Map: "Interactive pixel-grid world maps and 3D Fibonacci-sphere globes with Robinson projection, drag-to-spin inertia, and morphing country flag pins.",
+  Tables:
+    "Production-ready SaaS React data tables with sorting, live search, status filter pills, expandable order drawers, inline RBAC role dropdowns, and animated progress bars.",
+  Widgets:
+    "Compact dashboard and iOS-inspired React widgets — analog clocks, battery rings, daily activity calendars, audio recorders, map cards, and lockscreen-style status tiles.",
+  Notifications:
+    "Animated toast and banner notifications inspired by Apple, iOS, chat bubbles, deploy alerts, incoming calls, calendar reminders, and payment confirmations.",
+  Docks:
+    "Floating macOS-style app docks, pill navigation bars, and Spotlight command search bars built with Motion spring physics.",
+  Forms:
+    "Clean, accessible React login, signup, forgot-password, contact, and newsletter forms styled with Tailwind CSS v4.",
+  Inputs:
+    "Accessible React form controls — floating labels, comboboxes, password strength fields, phone inputs, file uploads, date fields, and input groups.",
+  Audio:
+    "Interactive React music players, live audio room cards, and compact media controls with smooth Motion transitions.",
+  Calender:
+    "Interactive React date range pickers and event countdown cards with clean keyboard and pointer support.",
+  Accordions:
+    "Spring-animated expanding image accordions with keyboard navigation and smooth flex transitions.",
+};
+
+export function getCategoryCatalogIntro(category: string): string {
+  return (
+    CATEGORY_CATALOG_INTROS[category] ??
+    `Copy-paste ${category.toLowerCase()} components built with React, TypeScript, Tailwind CSS v4, and Motion — each with a live interactive demo and full source code.`
+  );
 }
