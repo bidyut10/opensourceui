@@ -138,6 +138,12 @@ const CATEGORY_EXTRA_KEYWORDS: Record<string, readonly string[]> = {
     "ios notification ui",
     "chat bubble template",
   ],
+  Navbar: [
+    "react navbar component",
+    "liquid glass navbar",
+    "floating bottom navbar react",
+    "tailwind navbar",
+  ],
 };
 
 export function getCategorySeoDescription(

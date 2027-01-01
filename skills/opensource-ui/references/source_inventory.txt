@@ -62,6 +62,7 @@ components/mockups/browser-mockup-card.tsx
 components/mockups/laptop-mockup-card.tsx
 components/mockups/phone-mockup-card.tsx
 components/mockups/tablet-mockup-card.tsx
+components/navbar/liquid-bottom-navbar.tsx
 components/notifications/apple-notification-banner.tsx
 components/notifications/calendar-reminder-notification-banner.tsx
 components/notifications/chat-bubble-notification-banner.tsx

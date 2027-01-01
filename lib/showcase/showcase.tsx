@@ -10,6 +10,7 @@
  */
 import { cloneElement, type ReactElement, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const AsciiFieldBackground = dynamic(() =>
   import("@/components/background/AsciiFieldBackground").then(
@@ -198,6 +199,11 @@ const PixelWorldGlobe = dynamic(() =>
 );
 const PixelWorldMap = dynamic(() =>
   import("@/components/map/pixel-world-map").then((m) => m.PixelWorldMap),
+);
+const LiquidBottomNavbarPreview = dynamic(() =>
+  import("@/app/(docs)/components/_components/shared/liquid-bottom-navbar-preview").then(
+    (m) => m.LiquidBottomNavbarPreview,
+  ),
 );
 const GitHubRepoCard = dynamic(() =>
   import("@/components/socials/github-repo-card").then((m) => m.GitHubRepoCard),
@@ -583,7 +589,6 @@ export const showcaseRows = [
           "Spring-animated slide-to-confirm pill â€” drag the handle across the track to trigger an action.",
         usage:
           '<SlideToConfirmButton onConfirm={() => console.log("Confirmed")} />',
-        isNew: true,
       },
     ),
     c(
@@ -2107,6 +2112,83 @@ export const showcaseRows = [
       },
     ),
   ],
+  [
+    c(
+      "liquid-bottom-navbar",
+      <div className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-stone-100 pt-6 pb-4 md:pt-10 md:pb-6">
+        <Image
+          src="/images/background/background5.webp"
+          alt="Botanical leaves backdrop"
+          fill
+          sizes="(max-width: 768px) 100vw, 900px"
+          className="pointer-events-none select-none"
+        />
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-1 px-4 text-center"></div>
+        <div className="relative z-10 w-full px-2">
+          <LiquidBottomNavbarPreview />
+        </div>
+      </div>,
+      "components/navbar/liquid-bottom-navbar.tsx",
+      "LiquidBottomNavbar",
+      {
+        title: "Liquid Bottom Navbar",
+        description:
+          "Apple-inspired frosted glass bottom navigation pill with fluid Dynamic-Island-style spring expansion, glare sheen, and light or dark themes.",
+        usage: `"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  LiquidBottomNavbar,
+  type LiquidNavLink,
+} from "@/components/navbar/liquid-bottom-navbar";
+
+const NAV_LINKS: LiquidNavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Components", href: "/components" },
+  { label: "Templates", href: "/templates" },
+  { label: "Settings", href: "/settings" },
+];
+
+export default function NavbarDemoPage() {
+  const [activeHref, setActiveHref] = useState("/components");
+
+  return (
+    <main className="relative min-h-dvh w-full overflow-hidden bg-stone-100 font-sans">
+      <div className="pointer-events-none fixed inset-0 select-none">
+        <Image
+          src="/images/background/background7.webp"
+          alt="Background"
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
+
+      <LiquidBottomNavbar
+        logo={
+          <Link href="/" className="flex shrink-0 items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-600 bg-linear-to-br from-blue-400 via-blue-600 to-[#3982FE] text-white">
+              O
+            </span>
+          </Link>
+        }
+        links={NAV_LINKS}
+        activeHref={activeHref}
+        theme="light"
+        onNavigate={(link) => setActiveHref(link.href)}
+      />
+    </main>
+  );
+}`,
+        isNew: true,
+      },
+    ),
+  ],
 ];
 
 // Catalog (auto â€” no need to edit)
@@ -2172,8 +2254,14 @@ export function isFlushPreviewBackgroundShowcaseFile(file: string): boolean {
   );
 }
 
+export function isNavbarShowcaseFile(file: string): boolean {
+  return file.startsWith("components/navbar/");
+}
+
 export function isFullBleedShowcaseFile(file: string): boolean {
-  return isFlushPreviewBackgroundShowcaseFile(file);
+  return (
+    isFlushPreviewBackgroundShowcaseFile(file) || isNavbarShowcaseFile(file)
+  );
 }
 
 export function getShowcasePreviewBackdrop(_file: string): string | undefined {
