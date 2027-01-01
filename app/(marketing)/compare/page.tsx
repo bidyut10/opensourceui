@@ -80,9 +80,7 @@ export default function ComparePage() {
               </span>
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-              How {siteConfig.displayName} compares to traditional npm UI
-              libraries and component kits — built for React, Next.js, Tailwind
-              CSS v4, and Motion.
+              {`How ${siteConfig.displayName} compares to traditional npm UI libraries and component kits — built for React, Next.js, Tailwind CSS v4, and Motion.`}
             </p>
           </div>
 
