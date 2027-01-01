@@ -84,6 +84,7 @@
     "serve": "^14.2.6",
     "tailwindcss": "^4.3.3",
     "typescript": "~5.9.3",
+    "vibegarden": "^0.6.23",
     "vite": "^8.3.1",
     "vitest": "^5.0.1",
     "wrangler": "^4.139.0"
