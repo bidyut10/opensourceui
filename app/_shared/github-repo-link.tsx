@@ -97,7 +97,6 @@ export function GithubRepoLink({ className }: GithubRepoLinkProps) {
       <span className="inline-flex h-7 items-center overflow-hidden rounded-lg bg-white/90 transition-colors group-hover:bg-white">
         <span className="flex items-center gap-1.5 px-2.5 font-sans text-xs font-medium text-neutral-700">
           <Github size={14} className="text-neutral-800" aria-hidden />
-          GitHub
         </span>
 
         <span aria-hidden className="h-3.5 w-px bg-neutral-200/80" />

@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 
 import { GithubRepoLink } from "@/app/_shared/github-repo-link";
+import { Tooltip } from "@/app/_shared/tooltip";
 import { LogoIcon } from "@/app/(marketing)/_components/logo";
 import { Button } from "@/components/buttons/glossy-action-button";
 import { siteConfig } from "@/lib/site";
@@ -216,7 +217,9 @@ export function MarketingSiteNav() {
                 }
                 className="col-start-1 row-start-1"
               >
-                <GithubRepoLink />
+                <Tooltip label="Star on GitHub" side="bottom">
+                  <GithubRepoLink />
+                </Tooltip>
               </motion.div>
             )}
           </AnimatePresence>
