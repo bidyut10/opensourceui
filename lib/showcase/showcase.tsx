@@ -2115,7 +2115,7 @@ export const showcaseRows = [
   [
     c(
       "liquid-bottom-navbar",
-      <div className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-stone-100 pt-6 pb-4 md:pt-10 md:pb-6">
+      <div className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-stone-100 pt-6 pb-24 md:pt-10 md:pb-8">
         <Image
           src="/images/background/background5.webp"
           alt="Botanical leaves backdrop"
